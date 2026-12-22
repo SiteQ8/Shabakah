@@ -7,7 +7,7 @@
 </p>
 <!-- /logo -->
 
-# Shabakah (شبكة)
+# Shabakah | شبكة
 
 A network security lab you SSH into. It runs on your own machine as one Docker image, and a guide in English and Arabic takes you through <!--n:lessons-->17<!--/n--> hands-on lessons against services that run inside it. Each lesson ends with a challenge that the guide checks on the spot, and <!--n:flags-->6<!--/n--> hidden flags worth <!--n:points-->110<!--/n--> points are there for whoever goes looking.
 
@@ -209,7 +209,7 @@ netsec lang ar
 
 ### الأمان
 
-خدمات التدريب ضعيفة عمدا، فلا تستقبل اتصالا إلا من داخل المختبر، ولا تنشر منافذها على شبكة حقيقية، ويكفيك منفذ SSH كما في ملف docker-compose.yml.
+خدمات التدريب ضعيفة عمدا، فلا تستقبل اتصالا إلا من داخل المختبر، ولا تنشر منافذها على شبكة حقيقية، ويكفيك منفذ SSH كما في ملف `docker-compose.yml`.
 
 </div>
 
@@ -257,6 +257,6 @@ The [About page](https://shabakah.3li.info/about/) shows where each of these lan
 </div>
 <!-- /about -->
 
-## License
+## Licence
 
 MIT. See [LICENSE](LICENSE).
