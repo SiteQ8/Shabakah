@@ -14,7 +14,7 @@ challenge_hint: UDP needs netcat in UDP mode. Try printf 'PING' | nc -u -w1 127.
 
 Most of what you have scanned so far speaks TCP, which announces itself with a
 handshake. UDP does not. It is connectionless, so a port can be wide open and
-still answer a scanner with complete silence. That silence is the whole lesson.
+still answer a scanner with complete silence. This lesson is about that silence.
 
 ## Why UDP is awkward to scan
 

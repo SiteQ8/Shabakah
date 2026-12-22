@@ -95,7 +95,7 @@ class HouseRules(unittest.TestCase):
                 self.assertIsNone(MID_STOP.search(text), "full stop mid sentence: %s" % text[:100])
 
     def test_arabic_readme_has_no_mid_sentence_full_stop(self):
-        text = read(README).split("## عن شبكة", 1)[1]
+        text = read(README).split("## شبكة بالعربية", 1)[1]
         text = re.sub(r"```.*?```", "", text, flags=re.S)
         for para in re.split(r"\n\s*\n", text):
             if para.lstrip().startswith(("#", "|", "<!--table")):

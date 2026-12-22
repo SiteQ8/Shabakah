@@ -5,7 +5,7 @@ tag: defense
 objective: Tie the lessons together into a defender mindset and a repeatable routine.
 est_min: 10
 challenge_type: static
-challenge_answer: (least\s*privilege|default[\s-]*deny|deny\s*by\s*default|أقل\s*الامتيازات|المنع\s*الافتراضي|أقل\s*امتياز)
+challenge_answer: (least\s*privilege|default[\s-]*deny|deny\s*by\s*default|الحد\s*الأدنى\s*من\s*الصلاحيات|أقل\s*الصلاحيات|أقل\s*الامتيازات|المنع\s*الافتراضي|أقل\s*امتياز)
 challenge_match: regex
 challenge_prompt: What is the security principle of granting only the access that is needed and refusing everything else called? Any common name for it is accepted.
 challenge_hint: It has two common names. One talks about the smallest set of rights, the other talks about a firewall style base posture. Either is accepted.
@@ -13,9 +13,9 @@ challenge_hint: It has two common names. One talks about the smallest set of rig
 
 # Detection and hardening
 
-You have scanned, captured, enumerated and inspected. This last lesson turns
-those skills into a way of working, because security is a routine, not a one time
-event.
+You have scanned, captured, enumerated and inspected. This lesson turns those
+skills into a way of working, because the same checks have to be run again every
+time something changes.
 
 ## A repeatable routine for any host
 
