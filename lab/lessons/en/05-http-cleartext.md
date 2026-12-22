@@ -12,9 +12,9 @@ challenge_hint: Request http://127.0.0.1:8080/login and read the response body, 
 
 # HTTP recon and cleartext exposure
 
-HTTP without TLS sends everything as readable text. That makes it a perfect
-teacher. Anything the client and server say to each other can be read by anyone
-on the path.
+HTTP without TLS sends everything as readable text, which makes it good to learn
+from: anything the client and server say to each other can be read by anyone on
+the path.
 
 ## Reading an HTTP service
 
@@ -59,5 +59,5 @@ system, cleartext transport of anything sensitive is a finding on its own.
 ## Try it
 
 Find the password that the login page leaks, either from the response body or
-from your capture. Then compare with the next lesson, where the same kind of
+from your capture. Then compare with lesson seven, where the same kind of
 service is protected by TLS.

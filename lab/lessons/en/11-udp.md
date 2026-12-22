@@ -51,7 +51,7 @@ banner.
 ## Why a defender cares
 
 UDP carries DNS, NTP, SNMP, syslog, and plenty of other services that attackers
-love and defenders forget. Because UDP hides from a careless scan, a forgotten
+know well and defenders forget. Because UDP hides from a careless scan, a forgotten
 UDP service can sit exposed for a long time. Scan UDP on your own hosts on
 purpose, and remember that no reply is not the same as no service.
 

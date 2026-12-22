@@ -81,7 +81,7 @@ STR = {
         "m_targets": "Lab targets status",
         "m_cheat": "Command cheat sheet",
         "m_ctf": "Capture the flag",
-        "m_achievements": "Achievements",
+        "m_achievements": "Badges",
         "m_lang": "Language: English",
         "m_shell": "Drop to a shell",
         "m_quit": "Quit",
@@ -98,7 +98,7 @@ STR = {
         "completed_n": "Lessons completed: %d of %d",
         "score_line": "Points: %d of %d, flags found: %d of %d",
         "score_short": "Points: %d of %d",
-        "ach_count": "Achievements: %d of %d",
+        "ach_count": "Badges: %d of %d",
         "cheat_title": "COMMAND CHEAT SHEET",
         "targets_title": "LAB TARGETS",
         "up": "UP",
@@ -106,7 +106,7 @@ STR = {
         "check_usage": "usage: netsec check <lesson-id> <your answer>",
         "correct": "Correct. Lesson marked complete.",
         "incorrect": "Not correct yet. Read the hint and try again.",
-        "no_challenge": "This lesson has no auto checked challenge.",
+        "no_challenge": "This lesson has no challenge to check.",
         "press_enter": "Press Enter to continue",
         "shell_note": "Type 'netsec' any time to come back to the guide.",
         "authorized": "Only scan the local lab targets or systems you own. Nothing here reaches the outside world.",
@@ -130,8 +130,8 @@ STR = {
         "ctf_unknown": "That is not a valid flag. Keep hunting.",
         "ctf_hint_usage": "usage: netsec ctf hint <flag-id>",
         "ctf_ids": "Flag ids: %s",
-        "ach_title": "ACHIEVEMENTS",
-        "ach_new": "Achievement unlocked:",
+        "ach_title": "BADGES",
+        "ach_new": "New badge:",
         "reset_confirm": "This erases your lessons and flags. Type yes to continue: ",
         "reset_done": "Progress erased. Your language setting was kept.",
         "reset_cancel": "Nothing was erased.",
@@ -170,8 +170,8 @@ STR = {
         "m_progress": "تقدمي",
         "m_targets": "حالة خدمات التدريب",
         "m_cheat": "الأوامر السريعة",
-        "m_ctf": "التحديات",
-        "m_achievements": "الإنجازات",
+        "m_ctf": "الرموز السرية",
+        "m_achievements": "الشارات",
         "m_lang": "اللغة: العربية",
         "m_shell": "الخروج إلى الطرفية",
         "m_quit": "خروج",
@@ -188,14 +188,14 @@ STR = {
         "completed_n": "الدروس المكتملة: %d من %d",
         "score_line": "نقاطك: %d من %d، والرموز السرية المكشوفة: %d من %d",
         "score_short": "نقاطك: %d من %d",
-        "ach_count": "الإنجازات: %d من %d",
+        "ach_count": "الشارات: %d من %d",
         "cheat_title": "الأوامر السريعة",
         "targets_title": "خدمات التدريب",
         "up": "يعمل",
         "down": "متوقف",
         "check_usage": "الصيغة: netsec check <رقم الدرس> <إجابتك>",
         "correct": "إجابتك صحيحة، وصار الدرس في قائمة ما أنجزته.",
-        "incorrect": "الإجابة غير صحيحة بعد، فاقرأ التلميح ثم حاول مرة أخرى.",
+        "incorrect": "الإجابة غير صحيحة، فاقرأ التلميح ثم حاول مرة أخرى.",
         "no_challenge": "ليس في هذا الدرس تحد يصححه المرشد.",
         "press_enter": "اضغط Enter للمتابعة",
         "shell_note": "اكتب netsec في أي وقت لتعود إلى المرشد.",
@@ -210,7 +210,7 @@ STR = {
         "next_up": "الدرس التالي: %s، %s",
         "next_cmd": "(netsec next)",
         "all_done": "أنهيت الدروس كلها، فنفذ netsec certificate لتستلم شهادتك.",
-        "ctf_title": "التحديات",
+        "ctf_title": "الرموز السرية",
         "ctf_intro": "في المختبر رموز سرية تعرف بالأعلام، مخبأة حيث يتركها مشرف مهمل، فاكشف كل رمز بأدوات المختبر ثم أرسله لتكسب نقاطه.",
         "ctf_found": "مكشوف",
         "ctf_hidden": "لم يكشف بعد",
@@ -220,10 +220,10 @@ STR = {
         "ctf_unknown": "هذا ليس رمزا صحيحا، فواصل البحث.",
         "ctf_hint_usage": "الصيغة: netsec ctf hint <معرف الرمز>",
         "ctf_ids": "معرفات الرموز: %s",
-        "ach_title": "الإنجازات",
-        "ach_new": "إنجاز جديد:",
+        "ach_title": "الشارات",
+        "ach_new": "شارة جديدة:",
         "reset_confirm": "سيحذف هذا دروسك المكتملة ورموزك المكشوفة، فاكتب yes للمتابعة: ",
-        "reset_done": "صار تقدمك صفرا وبقيت اللغة كما هي.",
+        "reset_done": "عاد تقدمك إلى الصفر وبقيت اللغة كما هي.",
         "reset_cancel": "لم يحذف شيء.",
         "reset_need_yes": "الصيغة: netsec reset --yes",
         "cert_title": "شهادة إتمام",
@@ -246,7 +246,7 @@ STR = {
         "fb_dns": "استعلم عن web.shabakah.lab من خادم أسماء المختبر على المنفذ %d.",
         "fb_udp_down": "خدمة UDP على المنفذ %d لم ترد، فأرسل إليها PING بالأمر nc -u.",
         "fb_udp": "أرسل PING إلى منفذ UDP رقم %d واقرأ الكلمة الوحيدة في الرد.",
-        "fb_console_down": "لم نصل إلى وحدة التحكم على المنفذ %d.",
+        "fb_console_down": "تعذر الوصول إلى وحدة التحكم على المنفذ %d.",
         "fb_console": "سجل الدخول إلى وحدة التحكم على المنفذ %d ثم نفذ HOSTNAME.",
         "fb_headers_down": "خدمة HTTPS على المنفذ %d لا تستجيب.",
         "fb_headers": "اقرأ ترويسات الاستجابة من المنفذ %d ثم احسب الغائب منها بين الترويسات الأربع.",
@@ -357,7 +357,7 @@ FLAGS = [
     {"id": "html",    "sha256": "9e907698261d612c7c9b52886501ece5c8803974d9190cac78ab22b7709e115a",
      "points": 10, "title_en": "Source reader", "title_ar": "قارئ المصدر",
      "where_en": "Read the HTML source of the web home page, not just the rendered text.",
-     "where_ar": "اقرأ مصدر HTML في صفحة الويب الرئيسة لا النص الظاهر وحده."},
+     "where_ar": "اقرأ مصدر HTML في الصفحة الرئيسية لخدمة الويب لا النص الظاهر وحده."},
     {"id": "backup",  "sha256": "86927e0e933ba08faeb8eea8bb7471e227aa670a48eed5e16850a5f7affef7e4",
      "points": 20, "title_en": "Left the door open", "title_ar": "باب لم يغلق",
      "where_en": "robots.txt points at paths that should not be public. One of them holds a config backup.",
@@ -450,6 +450,11 @@ def _ach_defs():
 def lessons_dir(lang=None):
     return os.path.join(LESSON_ROOT, lang or get_lang())
 
+# An option such as -i lo loses its order in an Arabic line on GitHub, so the
+# Arabic lessons write it as <code dir="ltr">. In the terminal it is code like
+# any other.
+LTR_CODE = re.compile(r'<code dir="ltr">(.*?)</code>')
+
 def parse_lesson(path):
     """Parse a lesson file: a simple key: value front matter between two
     '---' fences, then a markdown body. No external yaml needed."""
@@ -472,7 +477,7 @@ def parse_lesson(path):
                     k, v = line.split(":", 1)
                     meta[k.strip()] = v.strip()
             body = "\n".join(lines[end + 1:]).strip("\n")
-    return meta, body
+    return meta, LTR_CODE.sub(r"`\1`", body)
 
 def load_lessons(lang=None):
     d = lessons_dir(lang)
@@ -1062,7 +1067,7 @@ TARGETS = [
     ("HTTP, cleartext web", "banners, headers and cleartext",
      "HTTP، ويب بنص صريح", "اللافتات والترويسات والنص الصريح", TARGET_HTTP, "tcp"),
     ("HTTPS, TLS web", "certificates and security headers",
-     "HTTPS، ويب عبر TLS", "الشهادات وترويسات الأمان", TARGET_HTTPS, "tcp"),
+     "HTTPS، ويب بتشفير TLS", "الشهادات وترويسات الأمان", TARGET_HTTPS, "tcp"),
     ("ENUM, raw TCP banner", "service enumeration",
      "ENUM، لافتة TCP", "تعداد الخدمات", TARGET_ENUM, "tcp"),
     ("CONSOLE, cleartext login", "a reused password",
@@ -1345,7 +1350,7 @@ HELP = [
     ("netsec targets", "show lab target status", "اعرض حالة خدمات التدريب"),
     ("netsec cheat", "command cheat sheet", "اعرض الأوامر السريعة"),
     ("netsec progress", "show your progress and score", "اعرض تقدمك ونقاطك"),
-    ("netsec ctf", "show the capture the flag board", "اعرض لوحة التحديات"),
+    ("netsec ctf", "show the capture the flag board", "اعرض لوحة الرموز السرية"),
     ("netsec ctf hint <id>", "show where a flag is hidden", "اعرض مكان رمز سري"),
     ("netsec submit flag{...}", "submit a flag you found", "أرسل رمزا كشفته"),
     ("netsec achievements", "show your badges", "اعرض شاراتك"),

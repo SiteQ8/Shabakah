@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shabakah (شبكة): a network security lab you SSH into</title>
-<meta name="description" content="A network security lab in Docker that you SSH into: 17 hands on lessons, 6 practice services, 6 hidden flags and a guide that checks your answers, in English and Arabic.">
+<meta name="description" content="A network security lab in Docker that you SSH into: 17 hands-on lessons, 6 practice services, 6 hidden flags and a guide that checks your answers, in English and Arabic.">
 <meta name="theme-color" content="#EEF2F8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shabakah (شبكة): a network security lab you SSH into">
@@ -69,6 +69,7 @@ p{margin:0;text-wrap:pretty}
 section{padding:88px 0}
 section.tint{background:var(--tint)}
 .lead{font-size:1.125rem;color:var(--ink-2);max-width:58ch;margin-top:16px}
+p code{white-space:nowrap}
 
 /* header */
 header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
@@ -162,7 +163,7 @@ main[lang="ar"] .shot-tabs span{line-height:1.7}
 main[lang="ar"] .lt{line-height:1.7;padding-top:2px}
 .lt a{color:var(--ink);text-decoration-color:var(--wire)}
 .lt a:hover{color:var(--blue);text-decoration-color:currentColor}
-.ld{display:block;font-weight:350;color:var(--ink-2);font-size:.9375rem;margin-top:2px}
+.ld{display:block;font-weight:350;color:var(--ink-2);font-size:.9375rem;margin-top:2px;text-wrap:pretty}
 .lmeta{font-size:.875rem;color:var(--ink-3);padding-top:6px;white-space:nowrap}
 .lrow:target .lid{background:var(--blue);color:var(--on-blue)}
 
@@ -172,7 +173,7 @@ main[lang="ar"] .lt{line-height:1.7;padding-top:2px}
 .board td{padding:14px 0;border-bottom:1px solid var(--wire);vertical-align:top}
 .board td:not(:first-child),.board th:not(:first-child){padding-inline-start:28px}
 .board td b{display:block;font-weight:500}
-.board td span{display:block;color:var(--ink-2);font-size:.9375rem;margin-top:2px}
+.board td span{display:block;color:var(--ink-2);font-size:.9375rem;margin-top:2px;text-wrap:pretty}
 .board .num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .board th:last-child,.board td:last-child{text-align:end}
 .board .pts{font-weight:600;color:var(--amber)}
@@ -278,7 +279,7 @@ footer{padding:32px 0;border-top:1px solid var(--rule)}
   <nav>
     <a class="navlink part" href="#screens" data-nav="screens" data-en="Screens" data-ar="الشاشات">Screens</a>
     <a class="navlink part" href="#lessons" data-nav="lessons" data-en="Lessons" data-ar="الدروس">Lessons</a>
-    <a class="navlink part" href="#ctf" data-nav="ctf" data-en="Flags" data-ar="التحديات">Flags</a>
+    <a class="navlink part" href="#ctf" data-nav="ctf" data-en="Flags" data-ar="الرموز السرية">Flags</a>
     <a class="navlink part" href="#start" data-nav="start" data-en="Run it" data-ar="التشغيل">Run it</a>
     <a class="navlink sq-l" href="about/"><span data-l="ar" lang="ar">عن المختبر</span><span data-l="en" lang="en">About</span></a>
     <button type="button" class="navlink sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
@@ -291,7 +292,7 @@ footer{padding:32px 0;border-top:1px solid var(--rule)}
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
     <h1>A network security lab you SSH into</h1>
-    <p class="lead">Shabakah runs on your own machine as one Docker image. You log in over SSH, and a guide in English and Arabic takes you through <!--n:lessons-->17<!--/n--> hands on lessons against services that run inside the lab. Each one ends with a challenge, and the guide checks your answer on the spot.</p>
+    <p class="lead">Shabakah runs on your own machine as one Docker image. You log in over SSH, and a guide in English and Arabic takes you through <!--n:lessons-->17<!--/n--> hands-on lessons against services that run inside the lab. Each one ends with a challenge, and the guide checks your answer on the spot.</p>
     <div class="cta"><a class="btn btn-primary" href="#start">Run the lab</a><a class="btn btn-quiet" href="https://github.com/SiteQ8/Shabakah">Code on GitHub</a></div>
   </div>
   <figure class="map" data-map>
@@ -309,7 +310,7 @@ footer{padding:32px 0;border-top:1px solid var(--rule)}
         <button type="button" class="port" role="tab" id="t-9001" aria-controls="p-9001" aria-selected="false"><b>9001</b><span>UDP service</span></button>
       </div>
       <div class="pdetail" role="tabpanel" id="p-8080" aria-labelledby="t-8080"><h2>Cleartext web <code>tcp 8080</code></h2><p>An HTTP service with a telling banner, hidden paths and a page it should never show.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-02">02</a><a href="#l-03">03</a><a href="#l-04">04</a><a href="#l-05">05</a><a href="#l-12">12</a><a href="#l-16">16</a><a href="#l-17">17</a></div></div><div><h3>Flags hidden here</h3><ul><li>Recon rookie <span>10 pts</span></li><li>Source reader <span>10 pts</span></li><li>Left the door open <span>20 pts</span></li></ul></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-8443" aria-labelledby="t-8443"><h2>TLS web <code>tcp 8443</code></h2><p>The same service over TLS, with a self signed certificate to inspect.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-02">02</a><a href="#l-03">03</a><a href="#l-07">07</a><a href="#l-16">16</a><a href="#l-17">17</a></div></div><div><h3>Flags hidden here</h3><ul><li>Hidden in plain sight <span>20 pts</span></li></ul></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-8443" aria-labelledby="t-8443"><h2>TLS web <code>tcp 8443</code></h2><p>The same service over TLS, with a self-signed certificate to inspect.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-02">02</a><a href="#l-03">03</a><a href="#l-07">07</a><a href="#l-16">16</a><a href="#l-17">17</a></div></div><div><h3>Flags hidden here</h3><ul><li>Hidden in plain sight <span>20 pts</span></li></ul></div></div></div>
       <div class="pdetail" role="tabpanel" id="p-9000" aria-labelledby="t-9000"><h2>Enumeration service <code>tcp 9000</code></h2><p>A raw TCP service with a chatty banner and a command it does not list.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-03">03</a><a href="#l-04">04</a><a href="#l-09">09</a><a href="#l-17">17</a></div></div><div><h3>Flags hidden here</h3><ul><li>Undocumented <span>20 pts</span></li></ul></div></div></div>
       <div class="pdetail" role="tabpanel" id="p-2323" aria-labelledby="t-2323"><h2>Cleartext console <code>tcp 2323</code></h2><p>A forgotten admin console that reuses a password, which is how one leak becomes three.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-03">03</a><a href="#l-12">12</a><a href="#l-17">17</a></div></div><div><h3>Flags hidden here</h3><ul><li>One leak, three doors <span>30 pts</span></li></ul></div></div></div>
       <div class="pdetail" role="tabpanel" id="p-5353" aria-labelledby="t-5353"><h2>Lab DNS resolver <code>udp 5353</code></h2><p>A resolver for the shabakah.lab zone, with A, MX and TXT records to query.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-06">06</a></div></div><div><h3>Flags hidden here</h3><p>No flag here, but the lessons need it</p></div></div></div>
@@ -410,7 +411,7 @@ docker compose up -d --build</pre></div>
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
     <h1>مختبر لأمن الشبكات على&nbsp;جهازك</h1>
-    <p class="lead">يعمل مختبر «شبكة» في بيئة Docker معزولة على جهازك وحده، فتدخل إليه عبر SSH ليسير بك مرشد بالعربية والإنجليزية في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات تعمل داخل المختبر، وينتهي كل درس بتحد يتحقق المرشد من إجابتك عنه في الحال.</p>
+    <p class="lead">يعمل مختبر «شبكة» في بيئة Docker معزولة على جهازك وحده، فتدخل إليه ببروتوكول SSH ويأخذك مرشد بالعربية والإنجليزية في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات تعمل داخل المختبر، وينتهي كل درس بتحد يتحقق المرشد من إجابتك عنه في الحال.</p>
     <div class="cta"><a class="btn btn-primary" href="#start-ar">شغل المختبر</a><a class="btn btn-quiet" href="https://github.com/SiteQ8/Shabakah">الشيفرة على GitHub</a></div>
   </div>
   <figure class="map" data-map>
@@ -421,14 +422,14 @@ docker compose up -d --build</pre></div>
       <div class="box-head"><b>مختبر شبكة</b><span>ومعه المرشد netsec</span></div>
       <div class="ports" role="tablist" aria-label="خدمات التدريب">
         <button type="button" class="port" role="tab" id="t-ar-8080" aria-controls="p-ar-8080" aria-selected="true"><b>8080</b><span>ويب بنص صريح</span></button>
-        <button type="button" class="port" role="tab" id="t-ar-8443" aria-controls="p-ar-8443" aria-selected="false"><b>8443</b><span>ويب عبر TLS</span></button>
+        <button type="button" class="port" role="tab" id="t-ar-8443" aria-controls="p-ar-8443" aria-selected="false"><b>8443</b><span>ويب بتشفير TLS</span></button>
         <button type="button" class="port" role="tab" id="t-ar-9000" aria-controls="p-ar-9000" aria-selected="false"><b>9000</b><span>خدمة تعداد</span></button>
         <button type="button" class="port" role="tab" id="t-ar-2323" aria-controls="p-ar-2323" aria-selected="false"><b>2323</b><span>وحدة تحكم بنص صريح</span></button>
         <button type="button" class="port" role="tab" id="t-ar-5353" aria-controls="p-ar-5353" aria-selected="false"><b>5353</b><span>خادم أسماء المختبر</span></button>
         <button type="button" class="port" role="tab" id="t-ar-9001" aria-controls="p-ar-9001" aria-selected="false"><b>9001</b><span>خدمة UDP</span></button>
       </div>
       <div class="pdetail" role="tabpanel" id="p-ar-8080" aria-labelledby="t-ar-8080"><h2>ويب بنص صريح <code>tcp 8080</code></h2><p>خدمة HTTP تقول لافتتها أكثر مما ينبغي، ومعها مسارات مخفية وصفحة ما كان ينبغي أن تظهر.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-02">02</a><a href="#l-ar-03">03</a><a href="#l-ar-04">04</a><a href="#l-ar-05">05</a><a href="#l-ar-12">12</a><a href="#l-ar-16">16</a><a href="#l-ar-17">17</a></div></div><div><h3>الرموز المخبأة فيه</h3><ul><li>مستكشف مبتدئ <span>10 نقاط</span></li><li>قارئ المصدر <span>10 نقاط</span></li><li>باب لم يغلق <span>20 نقطة</span></li></ul></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-ar-8443" aria-labelledby="t-ar-8443"><h2>ويب عبر TLS <code>tcp 8443</code></h2><p>الخدمة نفسها لكن عبر TLS، ومعها شهادة موقعة ذاتيا تفحصها بنفسك.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-02">02</a><a href="#l-ar-03">03</a><a href="#l-ar-07">07</a><a href="#l-ar-16">16</a><a href="#l-ar-17">17</a></div></div><div><h3>الرموز المخبأة فيه</h3><ul><li>مخبأ على مرأى <span>20 نقطة</span></li></ul></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-ar-8443" aria-labelledby="t-ar-8443"><h2>ويب بتشفير TLS <code>tcp 8443</code></h2><p>الخدمة نفسها لكن بتشفير TLS، ومعها شهادة موقعة ذاتيا تفحصها بنفسك.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-02">02</a><a href="#l-ar-03">03</a><a href="#l-ar-07">07</a><a href="#l-ar-16">16</a><a href="#l-ar-17">17</a></div></div><div><h3>الرموز المخبأة فيه</h3><ul><li>مخبأ على مرأى <span>20 نقطة</span></li></ul></div></div></div>
       <div class="pdetail" role="tabpanel" id="p-ar-9000" aria-labelledby="t-ar-9000"><h2>خدمة تعداد <code>tcp 9000</code></h2><p>خدمة TCP ترحب بك بلافتة كثيرة الكلام، وفيها أمر لا تذكره بين أوامرها.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-03">03</a><a href="#l-ar-04">04</a><a href="#l-ar-09">09</a><a href="#l-ar-17">17</a></div></div><div><h3>الرموز المخبأة فيه</h3><ul><li>غير موثق <span>20 نقطة</span></li></ul></div></div></div>
       <div class="pdetail" role="tabpanel" id="p-ar-2323" aria-labelledby="t-ar-2323"><h2>وحدة تحكم بنص صريح <code>tcp 2323</code></h2><p>وحدة تحكم إدارية منسية تعيد استخدام كلمة مرور، وهكذا يصير التسريب الواحد ثلاثة.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-03">03</a><a href="#l-ar-12">12</a><a href="#l-ar-17">17</a></div></div><div><h3>الرموز المخبأة فيه</h3><ul><li>تسريب واحد وثلاثة أبواب <span>30 نقطة</span></li></ul></div></div></div>
       <div class="pdetail" role="tabpanel" id="p-ar-5353" aria-labelledby="t-ar-5353"><h2>خادم أسماء المختبر <code>udp 5353</code></h2><p>خادم أسماء لنطاق shabakah.lab، فيه سجلات A وMX وTXT تستعلم عنها.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-06">06</a></div></div><div><h3>الرموز المخبأة فيه</h3><p>ليس فيه رمز سري، لكن الدروس تحتاج إليه</p></div></div></div>
@@ -443,7 +444,7 @@ docker compose up -d --build</pre></div>
   <h2>المرشد داخل الطرفية</h2>
   <p class="lead">هذه شاشات المرشد بعد الدخول، مصورة من البرنامج نفسه.</p>
   <div class="shots">
-    <div class="shot-tabs" role="tablist" aria-label="شاشات المرشد"><button type="button" role="tab" aria-selected="true" data-shot="menu"><b>المرشد</b><span>يظهر عند الدخول ويتذكر أين وصلت.</span></button><button type="button" role="tab" aria-selected="false" data-shot="lesson"><b>درس</b><span>هدف الدرس ومادته وتحد تجيب عنه.</span></button><button type="button" role="tab" aria-selected="false" data-shot="ctf"><b>التحديات</b><span>الرموز التي كشفتها ومجموع نقاطك.</span></button><button type="button" role="tab" aria-selected="false" data-shot="achievements"><b>الشارات</b><span>سبع شارات للدروس التي تنهيها والرموز التي تكشفها.</span></button><button type="button" role="tab" aria-selected="false" data-shot="targets"><b>الخدمات</b><span>أي خدمات التدريب تعمل الآن.</span></button><button type="button" role="tab" aria-selected="false" data-shot="cheat"><b>الأوامر السريعة</b><span>الأمر المناسب لكل مهمة.</span></button></div>
+    <div class="shot-tabs" role="tablist" aria-label="شاشات المرشد"><button type="button" role="tab" aria-selected="true" data-shot="menu"><b>المرشد</b><span>يظهر عند الدخول ويتذكر أين وصلت.</span></button><button type="button" role="tab" aria-selected="false" data-shot="lesson"><b>درس</b><span>هدف الدرس ومادته وتحد تجيب عنه.</span></button><button type="button" role="tab" aria-selected="false" data-shot="ctf"><b>الرموز السرية</b><span>ما كشفته منها ومجموع نقاطك.</span></button><button type="button" role="tab" aria-selected="false" data-shot="achievements"><b>الشارات</b><span>سبع شارات للدروس التي تنهيها والرموز التي تكشفها.</span></button><button type="button" role="tab" aria-selected="false" data-shot="targets"><b>الخدمات</b><span>أي خدمات التدريب تعمل الآن.</span></button><button type="button" role="tab" aria-selected="false" data-shot="cheat"><b>الأوامر السريعة</b><span>الأمر المناسب لكل مهمة.</span></button></div>
     <div class="shot-stage" tabindex="0"><img src="screenshots/ar/menu.png" width="1560" height="1100" alt="المرشد"></div>
     <p class="shot-cap">يظهر عند الدخول ويتذكر أين وصلت.</p>
   </div>
@@ -488,7 +489,7 @@ docker compose up -d --build</pre></div>
 <section id="tools-ar"><div class="wrap">
   <h2>ما تجده داخل المختبر</h2>
   <p class="lead">لا تثبت شيئا أثناء الدرس، فالأدوات كلها في الصورة ومعها المرشد.</p>
-  <div class="tools"><div><h3>الأدوات</h3><ul class="toollist"><li>nmap</li><li>tcpdump</li><li>ngrep</li><li>openssl</li><li>dig</li><li>whois</li><li>netcat</li><li>socat</li><li>curl</li><li>wget</li><li>hping3</li><li>nftables</li><li>iptables</li><li>mtr</li><li>traceroute</li></ul></div><div><h3>أوامر المرشد</h3><table class="cmds"><tr><td><code>netsec</code></td><td>افتح المرشد</td></tr><tr><td><code>netsec next</code></td><td>افتح الدرس التالي</td></tr><tr><td><code>netsec lesson 05</code></td><td>اقرأ درسا محددا</td></tr><tr><td><code>netsec check 05 &lt;answer&gt;</code></td><td>تحقق من إجابتك</td></tr><tr><td><code>netsec ctf</code></td><td>اعرض لوحة التحديات</td></tr><tr><td><code>netsec submit flag{...}</code></td><td>أرسل رمزا كشفته</td></tr><tr><td><code>netsec targets</code></td><td>اعرض حالة الخدمات</td></tr><tr><td><code>netsec cert</code></td><td>اطبع شهادتك بعد أن تنهي كل شيء</td></tr><tr><td><code>netsec lang ar</code></td><td>اختر العربية</td></tr></table></div></div>
+  <div class="tools"><div><h3>الأدوات</h3><ul class="toollist"><li>nmap</li><li>tcpdump</li><li>ngrep</li><li>openssl</li><li>dig</li><li>whois</li><li>netcat</li><li>socat</li><li>curl</li><li>wget</li><li>hping3</li><li>nftables</li><li>iptables</li><li>mtr</li><li>traceroute</li></ul></div><div><h3>أوامر المرشد</h3><table class="cmds"><tr><td><code>netsec</code></td><td>افتح المرشد</td></tr><tr><td><code>netsec next</code></td><td>افتح الدرس التالي</td></tr><tr><td><code>netsec lesson 05</code></td><td>اقرأ درسا محددا</td></tr><tr><td><code>netsec check 05 &lt;answer&gt;</code></td><td>تحقق من إجابتك</td></tr><tr><td><code>netsec ctf</code></td><td>اعرض لوحة الرموز السرية</td></tr><tr><td><code>netsec submit flag{...}</code></td><td>أرسل رمزا كشفته</td></tr><tr><td><code>netsec targets</code></td><td>اعرض حالة الخدمات</td></tr><tr><td><code>netsec cert</code></td><td>اطبع شهادتك بعد أن تنهي كل شيء</td></tr><tr><td><code>netsec lang ar</code></td><td>اختر العربية</td></tr></table></div></div>
 </div></section>
 
 <section class="tint" id="start-ar"><div class="wrap split">
@@ -516,7 +517,7 @@ netsec next</pre></div></li>
 
 <section id="faq-ar"><div class="wrap split">
   <div class="split-head"><h2>أسئلة</h2></div>
-  <div class="faq"><details><summary>هل في تشغيله خطر؟</summary><p>خدمات التدريب ضعيفة عمدا، لكنها لا تستقبل اتصالا إلا من داخل المختبر، ولا ينشر المختبر غير منفذ SSH، فأبق هذا المنفذ بعيدا عن الشبكات المشتركة، ولا تستخدم الأدوات إلا على المختبر أو على أنظمة تملكها.</p></details><details><summary>هل أحتاج إلى خبرة بسطر الأوامر؟</summary><p>القليل منها يكفي، فكل درس يعرض أوامره كما تكتب، والأمر <code>netsec cheat</code> يجمع أهمها في شاشة واحدة.</p></details><details><summary>هل يحتاج إلى الإنترنت؟</summary><p>مرة واحدة عند تنزيل الصورة أو بنائها، ثم يعمل المختبر دون اتصال، ومعه خادم الأسماء الذي فيه.</p></details><details><summary>هل يصلح لتدريس صف أو ورشة؟</summary><p>نعم، فشغل لكل متدرب مختبره على منفذ خاص به ليبقى تقدمه له وحده، ثم نفذ <code>netsec reset</code> قبل الصف التالي.</p></details><details><summary>أين أبلغ عن مشكلة أو أقترح درسا؟</summary><p>اكتبها في صفحة المشكلات (Issues) على GitHub، ونرحب بالدروس والخدمات الجديدة.</p></details></div>
+  <div class="faq"><details><summary>هل في تشغيله خطر؟</summary><p>خدمات التدريب ضعيفة عمدا، لكنها لا تستقبل اتصالا إلا من داخل المختبر، ولا ينشر المختبر غير منفذ SSH، فأبق هذا المنفذ بعيدا عن الشبكات المشتركة، ولا تستخدم الأدوات إلا على المختبر أو على أنظمة تملكها.</p></details><details><summary>هل أحتاج إلى خبرة بسطر الأوامر؟</summary><p>القليل منها يكفي، فكل درس يعرض أوامره كما تكتب، والأمر <code>netsec cheat</code> يجمع أهمها في شاشة واحدة.</p></details><details><summary>هل يحتاج إلى الإنترنت؟</summary><p>مرة واحدة عند تنزيل الصورة أو بنائها، وبعدها يعمل المختبر كله دون اتصال حتى خادم الأسماء فيه.</p></details><details><summary>هل يصلح لتدريس صف أو ورشة؟</summary><p>نعم، فشغل لكل متدرب مختبره على منفذ خاص به ليبقى تقدمه له وحده، ثم نفذ <code>netsec reset</code> قبل الصف التالي.</p></details><details><summary>أين أبلغ عن مشكلة أو أقترح درسا؟</summary><p>اكتبها في صفحة المشكلات (Issues) على GitHub، ونرحب بالدروس والخدمات الجديدة.</p></details></div>
 </div></section>
 
 <footer><div class="wrap foot">
@@ -533,6 +534,7 @@ netsec next</pre></div></li>
 
   var mains = {en: document.querySelector('main[lang="en"]'), ar: document.querySelector('main[lang="ar"]')};
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+  var title = document.title;
 
   function pickInitial(){
     var u = new URLSearchParams(location.search).get('lang');
@@ -546,6 +548,7 @@ netsec next</pre></div></li>
     if(lang!=='ar') lang='en';
     document.documentElement.lang = lang;
     document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.title = lang==='ar' ? 'شبكة | مختبر لأمن الشبكات على جهازك' : title;
     mains.en.hidden = lang!=='en';
     mains.ar.hidden = lang!=='ar';
     langBtns.forEach(function(b){b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===lang));});
@@ -649,7 +652,7 @@ netsec next</pre></div></li>
       <div class="sq-step" data-at=".map .ports" hidden><h2><span data-l="ar" lang="ar" dir="rtl">خدمات المختبر</span><span data-l="en" lang="en" dir="ltr">The services in the lab</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر منفذا لترى الخدمة التي تعمل خلفه والدروس التي تستخدمه والرموز المخبأة فيه.</span><span data-l="en" lang="en" dir="ltr">Choose a port to see the service behind it, the lessons that use it and the flags hidden there.</span></p></div>
       <div class="sq-step" data-at=".shots" hidden><h2><span data-l="ar" lang="ar" dir="rtl">شاشات المرشد</span><span data-l="en" lang="en" dir="ltr">Screens of the guide</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر شاشة لترى ما يعرضه المرشد في الطرفية قبل أن تشغل المختبر.</span><span data-l="en" lang="en" dir="ltr">Choose a screen to see what the guide shows in the terminal, before you run anything.</span></p></div>
       <div class="sq-step" data-at="#l-01, #l-ar-01" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الدروس</span><span data-l="en" lang="en" dir="ltr">The lessons</span></h2><p><span data-l="ar" lang="ar" dir="rtl">لكل درس هدفه ووقته التقريبي، وعنوانه يفتح نص الدرس كاملا.</span><span data-l="en" lang="en" dir="ltr">Each lesson has its objective and a rough time, and its title opens the full text.</span></p></div>
-      <div class="sq-step" data-at=".board" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الرموز السرية</span><span data-l="en" lang="en" dir="ltr">The flags</span></h2><p><span data-l="ar" lang="ar" dir="rtl">المنفذ الذي يختبئ خلفه كل رمز ونقاطه، والبحث عنه عليك.</span><span data-l="en" lang="en" dir="ltr">The port each flag hides behind and what it is worth. Finding it is up to you.</span></p></div>
+      <div class="sq-step" data-at=".board" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الرموز السرية</span><span data-l="en" lang="en" dir="ltr">The flags</span></h2><p><span data-l="ar" lang="ar" dir="rtl">لكل رمز المنفذ الذي يختبئ خلفه ونقاطه، والبحث عنه عليك.</span><span data-l="en" lang="en" dir="ltr">The port each flag hides behind and what it is worth. Finding it is up to you.</span></p></div>
       <div class="sq-step" data-at=".cmds" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أوامر المرشد</span><span data-l="en" lang="en" dir="ltr">Commands of the guide</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هذه الأوامر تكفيك للتنقل بين الدروس والتحديات.</span><span data-l="en" lang="en" dir="ltr">These are enough to move between the lessons and the flags.</span></p></div>
       <div class="sq-step" data-at=".starts" hidden><h2><span data-l="ar" lang="ar" dir="rtl">التشغيل</span><span data-l="en" lang="en" dir="ltr">Run it</span></h2><p><span data-l="ar" lang="ar" dir="rtl">انسخ الأوامر بترتيبها، وبعد الأمر الأخير يظهر لك أول درس.</span><span data-l="en" lang="en" dir="ltr">Copy the commands in order. After the last one the first lesson opens.</span></p></div>
     </div>

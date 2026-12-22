@@ -8,7 +8,7 @@ challenge_type: static
 challenge_answer: (least\s*privilege|default[\s-]*deny|deny\s*by\s*default|الحد\s*الأدنى\s*من\s*الصلاحيات|أقل\s*الصلاحيات|أقل\s*الامتيازات|المنع\s*الافتراضي|أقل\s*امتياز)
 challenge_match: regex
 challenge_prompt: What is the security principle of granting only the access that is needed and refusing everything else called? Any common name for it is accepted.
-challenge_hint: It has two common names. One talks about the smallest set of rights, the other talks about a firewall style base posture. Either is accepted.
+challenge_hint: It has two common names. One comes from the smallest set of rights, the other from the basic setting of a firewall. Either is accepted.
 ---
 
 # Detection and hardening
@@ -26,15 +26,14 @@ time something changes.
    for the rest.
 4. **Protect.** Put TLS in front of anything sensitive and check the certificate.
 5. **Watch.** Capture and log enough that you could recognise a scan or a leak.
-6. **Repeat.** Re scan after changes, because drift is the normal state of
-   systems.
+6. **Repeat.** Scan again after every change, because systems drift from their
+   settings over time.
 
 ## The principle underneath it
 
-The idea that ties this together is simple. Grant only what is needed, and
-refuse the rest. At the level of accounts and services this is called least
-privilege. At the level of the network it shows up as default deny. Both say the
-same thing in different words.
+One idea ties this together: grant only what is needed and refuse the rest. For
+accounts and services it is called least privilege, and on the network it shows
+up as default deny.
 
 ## Hardening moves you have already met
 
@@ -47,9 +46,10 @@ same thing in different words.
 
 ## Why this matters
 
-Attackers only need one forgotten thing. Defenders have to be consistent across
-all of it, which is why a routine beats heroics. The tools in this lab are the
-same ones you will use on real systems, so the habit you build here carries over.
+An attacker needs one forgotten thing, while a defender has to be consistent
+across all of it, so a steady routine is worth more than a sudden effort. The
+tools in this lab are the same ones you will use on real systems, so the habit
+you build here carries over.
 
 ## Try it
 

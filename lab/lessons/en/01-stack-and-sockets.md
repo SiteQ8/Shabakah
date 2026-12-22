@@ -20,7 +20,8 @@ these straight and the rest of the lessons fall into place.
 - The **link** layer moves frames on the local segment and uses MAC addresses.
 - The **network** layer (IP) moves packets between hosts and uses IP addresses.
 - The **transport** layer (TCP and UDP) moves data between programs and uses
-  **ports**. TCP is connection based and ordered, UDP is fire and forget.
+  **ports**. TCP opens a connection and keeps the data in order, while UDP sends
+  and does not check that anything arrived.
 - The **application** layer is the protocol the program speaks, such as HTTP,
   DNS or SSH.
 
@@ -30,9 +31,9 @@ is said to be **listening** on its port.
 
 ## Why a defender cares
 
-The first question in any assessment is simple. What is running, and what is
-exposed. A host that listens on fewer ports has a smaller attack surface. If you
-cannot list what is listening, you cannot defend it.
+The first question in any assessment is what is running and what is exposed. A
+host that listens on fewer ports has a smaller attack surface, and if you cannot
+list what is listening you cannot defend it.
 
 ## Try it
 

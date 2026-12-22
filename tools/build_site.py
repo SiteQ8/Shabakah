@@ -158,7 +158,7 @@ def render(text, c, is_site):
                           lambda m: m.group(1) + readme_table(lang) + m.group(2), text, flags=re.S)
 
     if is_site:
-        desc = ("A network security lab in Docker that you SSH into: %d hands on lessons, "
+        desc = ("A network security lab in Docker that you SSH into: %d hands-on lessons, "
                 "%d practice services, %d hidden flags and a guide that checks your answers, "
                 "in English and Arabic." % (c["lessons"], c["targets"], c["flags"]))
         text = re.sub(r'(<meta name="description" content=")[^"]*(")',

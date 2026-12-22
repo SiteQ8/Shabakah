@@ -56,9 +56,10 @@ scanner reads to map a host.
 
 ## Why a defender cares
 
-Detection lives here. Signatures and anomaly rules are just encoded versions of
-these shapes. If you can spot a scan or a cleartext secret by eye in a capture,
-you can reason about why a sensor fired, and whether it missed something.
+Detection is built on these shapes: signatures and anomaly rules are the same
+patterns, written so that a sensor can read them. If you can spot a scan or a
+cleartext secret by eye in a capture, you can reason about why a sensor fired,
+and whether it missed something.
 
 ## Try it
 

@@ -7,6 +7,11 @@ All notable changes to Shabakah are recorded here.
 - Arabic lessons 11 to 15 written again, and the terms of the others brought in
   line with the ones Gulf regulators use.
 - Lesson 10 accepts the Arabic name «مبدأ الحد الأدنى من الصلاحيات».
+- In the Arabic lessons an option such as `-i lo` keeps its order on GitHub.
+- One name for each thing: the hunt is called الرموز السرية in Arabic, as the
+  website already said, and the badges are called badges in the guide too.
+- The sample log of lesson 14 runs in the order of its times, and lesson 5
+  points at lesson 7 for TLS.
 - The website is shorter: the screens of the guide, the lessons, the flags and
   how to run the lab, with an About page and a tour.
 

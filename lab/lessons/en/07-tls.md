@@ -13,15 +13,15 @@ challenge_hint: Use openssl s_client to connect, then read the subject. Try echo
 # TLS and certificates
 
 TLS is what turns cleartext HTTP into HTTPS. It gives you encryption in transit,
-integrity, and a way to check you are talking to who you think. The certificate
-is the heart of that last part.
+integrity, and a way to check you are talking to who you think. That last check
+rests on the certificate.
 
 ## What a certificate claims
 
 A certificate binds a public key to an identity. The pieces you inspect most
 are the **subject** (who it is for, including the common name and any subject
 alternative names), the **issuer** (who vouched for it), and the **validity**
-dates. A self signed certificate, like the one in this lab, vouches for itself,
+dates. A self-signed certificate, like the one in this lab, vouches for itself,
 so a client cannot trust it automatically.
 
 ## Inspecting with openssl
@@ -55,13 +55,14 @@ nmap --script ssl-enum-ciphers -p 8443 127.0.0.1
 
 ## Why a defender cares
 
-Weak TLS is a common finding. Expired certificates break trust and training.
-Old protocol versions and weak ciphers can be attacked. A certificate whose name
-does not match the host it serves is either a mistake or a warning. Reading
-certificates by hand is how you verify what a scanner reported.
+Weak TLS is a common finding. An expired certificate breaks trust and teaches
+people to click past warnings. Old protocol versions and weak ciphers can be
+attacked. A certificate whose name does not match the host it serves is either a
+mistake or a warning. Reading certificates by hand is how you verify what a
+scanner reported.
 
 ## Try it
 
 Connect to port 8443 and read the certificate subject. Note the common name.
-Compare the issuer with the subject and confirm for yourself that this is a self
-signed certificate, which is exactly why your browser would complain about it.
+Compare the issuer with the subject and confirm for yourself that this is a
+self-signed certificate, which is why your browser would complain about it.

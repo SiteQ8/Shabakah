@@ -10,7 +10,7 @@ services:
     environment:
       # Change this before you use it anywhere shared.
       LEARNER_PASSWORD: shabakah
-      # Optional: paste a public key to enable key based login.
+      # Optional: paste a public key to log in with a key.
       # SSH_PUBKEY: "ssh-ed25519 AAAA... you@host"
       # The practice services listen on loopback inside the lab. Only widen
       # this on an isolated network, never publish their ports.

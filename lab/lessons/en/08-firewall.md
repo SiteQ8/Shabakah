@@ -17,10 +17,10 @@ A firewall decides which packets are allowed near a host. On Linux the kernel
 does the filtering, and you shape it with rules. The tools are nftables, the
 modern one, and iptables, the classic one that many guides still use.
 
-## The two mindsets
+## Two ways to set the policy
 
-- **Default allow** lets everything through except what you block. It is easy to
-  break and easy to forget a hole.
+- **Default allow** lets everything through except what you block. Forget to
+  block one service and the attacker has a way in.
 - **Default deny** blocks everything except what you allow. It is the safer base
   because a service you forgot stays closed rather than open.
 
@@ -56,10 +56,9 @@ sudo nft list ruleset
 
 ## Why a defender cares
 
-Most exposure is a service that did not need to be reachable. A default deny
-policy turns that from a live risk into a closed door. Firewall rules are also
-readable evidence of intent, so an auditor reads them to see what a host is
-meant to accept.
+Most exposure is a service that did not need to be reachable, and a default deny
+policy keeps it closed. Firewall rules also show what the person who wrote them
+meant, so an auditor reads them to see what a host is supposed to accept.
 
 ## Try it
 

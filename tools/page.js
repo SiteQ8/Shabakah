@@ -5,6 +5,7 @@
 
   var mains = {en: document.querySelector('main[lang="en"]'), ar: document.querySelector('main[lang="ar"]')};
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+  var title = document.title;
 
   function pickInitial(){
     var u = new URLSearchParams(location.search).get('lang');
@@ -18,6 +19,7 @@
     if(lang!=='ar') lang='en';
     document.documentElement.lang = lang;
     document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.title = lang==='ar' ? 'شبكة | مختبر لأمن الشبكات على جهازك' : title;
     mains.en.hidden = lang!=='en';
     mains.ar.hidden = lang!=='ar';
     langBtns.forEach(function(b){b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===lang));});

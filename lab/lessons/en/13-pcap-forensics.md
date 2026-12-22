@@ -13,10 +13,10 @@ challenge_hint: One source sends a SYN to many different ports in a short window
 
 # Read a capture like an investigator
 
-A packet capture is a recording of what actually crossed the wire, and it does
-not lie. When something looks wrong, a saved capture lets you replay the event
-and reconstruct it packet by packet. This lesson hands you a real capture of a
-small incident and asks you to work out what happened.
+A packet capture is a recording of what crossed the wire. When something looks
+wrong, a saved capture lets you go back and follow the event packet by packet.
+This lesson gives you a capture of a small incident, made for the lab, and asks
+you to work out what happened.
 
 ## Open the capture
 
@@ -61,12 +61,12 @@ tcpdump -nr /opt/shabakah/data/pcaps/incident.pcap port 53
 
 ## Why a defender cares
 
-The capture is the ground truth of an incident. Logs can be incomplete or
-tampered with, but a capture shows the packets as they were. Learning to read
-one, to separate the noise from the story and name the actors by their behaviour,
-is one of the most useful skills in an investigation. When you can point at a
-source address and say what it did and when, you have turned a pile of packets
-into an account of an event.
+A capture is among the strongest evidence in an incident. Logs can be incomplete
+or tampered with, but a capture shows the packets as they were. Learning to read
+one, to pick out what matters and to know each host by its behaviour, is one of
+the most useful skills in an investigation. When you can point at a source
+address and say what it did and when, you have an account of the event that
+others can rely on.
 
 ## Try it
 

@@ -16,7 +16,7 @@ Finding an open port is the start. Enumeration is the work of getting the
 service to tell you what it is, what version it runs, and what it lets you do.
 Much of this is just a careful conversation.
 
-## The Swiss army knives
+## Three tools that do most of the work
 
 - **netcat** (`nc`) opens a raw TCP connection so you can read a banner or type
   a protocol by hand.

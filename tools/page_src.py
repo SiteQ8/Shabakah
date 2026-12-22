@@ -23,8 +23,8 @@ PORTS = [
      "ar": ("ويب بنص صريح", "خدمة HTTP تقول لافتتها أكثر مما ينبغي، ومعها مسارات مخفية وصفحة ما كان ينبغي أن تظهر.")},
     {"port": "8443", "proto": "tcp", "lessons": ["02", "03", "07", "16", "17"],
      "flags": ["cert"],
-     "en": ("TLS web", "The same service over TLS, with a self signed certificate to inspect."),
-     "ar": ("ويب عبر TLS", "الخدمة نفسها لكن عبر TLS، ومعها شهادة موقعة ذاتيا تفحصها بنفسك.")},
+     "en": ("TLS web", "The same service over TLS, with a self-signed certificate to inspect."),
+     "ar": ("ويب بتشفير TLS", "الخدمة نفسها لكن بتشفير TLS، ومعها شهادة موقعة ذاتيا تفحصها بنفسك.")},
     {"port": "9000", "proto": "tcp", "lessons": ["03", "04", "09", "17"],
      "flags": ["debug"],
      "en": ("Enumeration service", "A raw TCP service with a chatty banner and a command it does not list."),
@@ -144,7 +144,7 @@ CMDS = {
            ("netsec lang ar", "switch to Arabic")],
     "ar": [("netsec", "افتح المرشد"), ("netsec next", "افتح الدرس التالي"),
            ("netsec lesson 05", "اقرأ درسا محددا"), ("netsec check 05 &lt;answer&gt;", "تحقق من إجابتك"),
-           ("netsec ctf", "اعرض لوحة التحديات"), ("netsec submit flag{...}", "أرسل رمزا كشفته"),
+           ("netsec ctf", "اعرض لوحة الرموز السرية"), ("netsec submit flag{...}", "أرسل رمزا كشفته"),
            ("netsec targets", "اعرض حالة الخدمات"), ("netsec cert", "اطبع شهادتك بعد أن تنهي كل شيء"),
            ("netsec lang ar", "اختر العربية")],
 }
@@ -166,7 +166,7 @@ SHOTS = [
     ("lesson", "A lesson", "The objective, the material and a challenge to answer.",
      "درس", "هدف الدرس ومادته وتحد تجيب عنه."),
     ("ctf", "The flags", "What you have found and what it is worth.",
-     "التحديات", "الرموز التي كشفتها ومجموع نقاطك."),
+     "الرموز السرية", "ما كشفته منها ومجموع نقاطك."),
     ("achievements", "Badges", "Seven of them, for lessons finished and flags found.",
      "الشارات", "سبع شارات للدروس التي تنهيها والرموز التي تكشفها."),
     ("targets", "Services", "Which practice services are up.",
@@ -178,14 +178,14 @@ SHOTS = [
 EN = {
     "h1": "A network security lab you SSH into",
     "lead": ("Shabakah runs on your own machine as one Docker image. You log in over SSH, and a guide in English and Arabic "
-             "takes you through <!--n:lessons-->17<!--/n--> hands on lessons against services that run inside the lab. "
+             "takes you through <!--n:lessons-->17<!--/n--> hands-on lessons against services that run inside the lab. "
              "Each one ends with a challenge, and the guide checks your answer on the spot."),
     "cta1": "Run the lab", "cta2": "Code on GitHub",
 }
 
 AR = {
     "h1": "مختبر لأمن الشبكات على&nbsp;جهازك",
-    "lead": ("يعمل مختبر «شبكة» في بيئة Docker معزولة على جهازك وحده، فتدخل إليه عبر SSH ليسير بك مرشد بالعربية والإنجليزية "
+    "lead": ("يعمل مختبر «شبكة» في بيئة Docker معزولة على جهازك وحده، فتدخل إليه ببروتوكول SSH ويأخذك مرشد بالعربية والإنجليزية "
              "في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات تعمل داخل المختبر، وينتهي كل درس بتحد "
              "يتحقق المرشد من إجابتك عنه في الحال."),
     "cta1": "شغل المختبر", "cta2": "الشيفرة على GitHub",
@@ -210,7 +210,7 @@ def main_block(lang):
          T("القليل منها يكفي، فكل درس يعرض أوامره كما تكتب، والأمر <code>netsec cheat</code> يجمع أهمها في شاشة واحدة.",
            "A little helps. Each lesson shows its commands in full, and <code>netsec cheat</code> puts the main ones on one screen.")),
         (T("هل يحتاج إلى الإنترنت؟", "Does it need the internet?"),
-         T("مرة واحدة عند تنزيل الصورة أو بنائها، ثم يعمل المختبر دون اتصال، ومعه خادم الأسماء الذي فيه.",
+         T("مرة واحدة عند تنزيل الصورة أو بنائها، وبعدها يعمل المختبر كله دون اتصال حتى خادم الأسماء فيه.",
            "Once, to pull or build the image. After that the lab works offline, its DNS resolver included.")),
         (T("هل يصلح لتدريس صف أو ورشة؟", "Can I teach a class with it?"),
          T("نعم، فشغل لكل متدرب مختبره على منفذ خاص به ليبقى تقدمه له وحده، ثم نفذ <code>netsec reset</code> قبل الصف التالي.",
@@ -358,7 +358,7 @@ def build():
   <nav>
     <a class="navlink part" href="#screens" data-nav="screens" data-en="Screens" data-ar="الشاشات">Screens</a>
     <a class="navlink part" href="#lessons" data-nav="lessons" data-en="Lessons" data-ar="الدروس">Lessons</a>
-    <a class="navlink part" href="#ctf" data-nav="ctf" data-en="Flags" data-ar="التحديات">Flags</a>
+    <a class="navlink part" href="#ctf" data-nav="ctf" data-en="Flags" data-ar="الرموز السرية">Flags</a>
     <a class="navlink part" href="#start" data-nav="start" data-en="Run it" data-ar="التشغيل">Run it</a>
     <a class="navlink sq-l" href="about/"><span data-l="ar" lang="ar">عن المختبر</span><span data-l="en" lang="en">About</span></a>
     <button type="button" class="navlink sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>

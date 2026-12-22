@@ -20,7 +20,7 @@ browser falls back to permissive defaults and nobody notices.
 ## The four headers that matter most
 
 - `Strict-Transport-Security` tells the browser to use HTTPS for this site from now on, which stops anyone quietly downgrading a visitor to plain HTTP.
-- `Content-Security-Policy` lists where scripts, styles and images may load from, which turns many cross site scripting bugs into dead ends.
+- `Content-Security-Policy` lists where scripts, styles and images may load from, which makes many cross-site scripting bugs hard to exploit.
 - `X-Content-Type-Options: nosniff` stops the browser guessing a file's type, so an uploaded text file cannot be run as a script.
 - `X-Frame-Options` stops other sites from showing yours inside a frame, the trick behind clickjacking.
 
@@ -31,13 +31,13 @@ curl -sI http://127.0.0.1:8080/
 curl -skI https://127.0.0.1:8443/
 ```
 
-`-I` asks for the headers only, and `-k` accepts the lab's self signed
+`-I` asks for the headers only, and `-k` accepts the lab's self-signed
 certificate. Compare the two answers line by line: the HTTPS service sends one
 protective header that the plain web service does not.
 
 ## Why a defender cares
 
-Missing headers break nothing, which is exactly why they go unnoticed. They
+Missing headers break nothing, which is why they go unnoticed. They
 cost a line of configuration each, they appear in almost every external web
 assessment report, and each one closes off a whole class of attack. When you
 review a web service, read its headers before you read its code.

@@ -167,7 +167,7 @@ class Views(unittest.TestCase):
             self.g.banner, self.g.show_progress, self.g.targets_status,
             self.g.ctf_board, self.g.achievements_view, self.g.show_lessons_list))
         for leak in ("Welcome back", "lessons", " pts", "Next up", "not found",
-                     "found", "Points:", "Achievements", "the door", "UP", "DOWN"):
+                     "found", "Points:", "Badges", "the door", "UP", "DOWN"):
             self.assertNotIn(leak, out, "English leaked: %s" % leak)
 
     def test_certificate_locked_until_everything_is_done(self):

@@ -12,17 +12,16 @@ challenge_hint: The web login leaks a password in the clear, and robots.txt plus
 
 # Chaining findings into access
 
-Single findings rarely matter on their own. Real assessments are about the
-chain, where a small leak leads to a document, which leads to a credential,
-which opens a door. This lesson walks one full chain using only what the earlier
-lessons taught you, and it doubles as the guided path through several of the lab
-flags.
+One finding rarely says much on its own. The value is in joining them: a small
+leak leads to a document, the document to a credential, and the credential opens
+a door. This lesson walks one full chain with only what the earlier lessons
+taught you, and it passes several of the lab flags on the way.
 
-## The mindset
+## How an assessor thinks
 
-Every finding is a question about the next step. A cleartext password is not the
-prize, it is a key looking for a lock. A hidden path is not the prize, it is a
-map to where the keys are kept. You keep pulling the thread.
+After each finding, ask what it leads to. A cleartext password is a key, so look
+for its lock. A hidden path tells you where the keys are kept. As long as there
+is a trail, keep following it.
 
 ## Walk the chain
 
@@ -66,10 +65,10 @@ LOGOUT
 
 ## Why a defender cares
 
-Defenders often dismiss a finding because on its own it seems minor. Attackers
-do not think in single findings, they think in chains. A cleartext password, a
-forgotten backup, a reused credential, none of them alarming alone, together
-become full access. When you triage findings, ask what each one unlocks next.
+Defenders often put off a finding because it seems minor, while attackers add
+the minor ones together. A cleartext password, a forgotten backup and a reused
+credential alarm nobody one at a time, and together they are full access. When
+you triage findings, ask where each one leads.
 
 ## Try it
 

@@ -57,11 +57,10 @@ servers never use and attackers sometimes do.
 ## Why a defender cares
 
 SSH is often the most exposed service a host runs, so it is the one most worth
-hardening. Most SSH attacks are not clever, they are patient: guess a common
-username and password, over and over. Turning off root login, preferring keys,
-and naming who may connect turns that patient guessing into wasted effort. The
-best part is that none of it is exotic. It is a short list of settings you can
-read back with one command.
+hardening. Most attacks on it are patient rather than clever: they guess common
+usernames and passwords, over and over. Turn off root login, prefer keys and name
+who may connect, and that patience is wasted. All of it is a short list of
+settings you can read back with one command.
 
 ## Try it
 

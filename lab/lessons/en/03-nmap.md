@@ -12,9 +12,9 @@ challenge_hint: A TCP connect scan of all ports works without extra privilege. T
 
 # Port scanning with nmap
 
-A port scan answers the second question of any assessment. Given a host, which
-doors are open. nmap is the standard tool and it rewards understanding rather
-than memorising flags.
+A port scan answers the second question of any assessment: which doors are open
+on this host. nmap is the standard tool, and knowing how it works helps you more
+than memorising its flags.
 
 ## Scan types worth knowing
 

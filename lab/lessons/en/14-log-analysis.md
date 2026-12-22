@@ -16,7 +16,7 @@ challenge_hint: Count the failed password lines per source address. One host tri
 When a capture is not available, logs are the next best record. An
 authentication log writes down every login attempt, and a brute force attack
 leaves an obvious trail in it once you know how to read it. This lesson gives you
-a real log with a real attack buried in ordinary activity.
+a log, made for the lab, with an attack buried in ordinary activity.
 
 ## Read the log
 
@@ -26,14 +26,14 @@ The file is saved in the box.
 less /opt/shabakah/data/logs/auth.log
 ```
 
-Read it top to bottom once. You will see normal activity, a key based login, a
+Read it top to bottom once. You will see normal activity, a login with a key, a
 sudo command, and then a run of failures.
 
 ## Count the failures by source
 
 A single failed login means nothing. A hundred from one address means someone is
-guessing. The skill is to aggregate, not to read line by line. Pull the failed
-attempts, keep the source address, and count.
+guessing. So do not read line by line: pull the failed attempts, keep the source
+address, and count.
 
 ```
 grep "Failed password" /opt/shabakah/data/logs/auth.log
@@ -42,7 +42,7 @@ grep "Failed password" /opt/shabakah/data/logs/auth.log | awk '{for(i=1;i<=NF;i+
 
 One address will stand far above the rest. That is your brute forcer.
 
-## Read the whole story, not just the count
+## Do not stop at the count
 
 Now look at what that address did after all those failures.
 
@@ -57,11 +57,11 @@ cost.
 
 ## Why a defender cares
 
-This is how real detection begins: not with an alert that says attack, but with a
-pattern in a log that a person or a rule notices. Repeated failures from one
-source, especially followed by a success, are one of the clearest signals there
-is. Rate limits, account lockouts, key only authentication, and blocking after
-repeated failures all exist to break exactly this pattern.
+Most detection begins with a pattern in a log that a person or a rule notices,
+and seldom with an alert that says attack. Repeated failures from one source,
+followed by a success, are one of the clearest of these patterns. Rate limits,
+account lockouts, key-only authentication and blocking after repeated failures
+all exist to break it.
 
 ## Try it
 

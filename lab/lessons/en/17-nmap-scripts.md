@@ -31,9 +31,9 @@ The result appears under the port, prefixed with the name of the script.
 nmap -sT -sC -p 8080,8443 127.0.0.1
 ```
 
-`-sC` runs the scripts in the default category, which are chosen to be fast and
-safe. Against port 8080 they also read robots.txt and list the paths it tries
-to hide.
+`-sC` runs the scripts in the default category, which are chosen for their speed
+and most of which are safe. Against port 8080 they also read robots.txt and list
+the paths it tries to hide.
 
 ## Pulling more detail
 
@@ -49,7 +49,7 @@ reads the first line each service sends, which is enumeration done for you.
 ## Know your categories
 
 Scripts are grouped into categories such as default, safe, discovery, version,
-intrusive, brute and vuln. The first few only read. Intrusive, brute and vuln
+intrusive, brute and vuln. The first four mostly just read. Intrusive, brute and vuln
 scripts send heavy or risky traffic and can crash a fragile service or lock an
 account, so run them only against systems you own or are authorised to test,
 and read what a script does before you run it.
@@ -60,7 +60,7 @@ nmap --script-help http-title
 
 ## Why a defender cares
 
-Attackers run these exact scripts in the first minutes of an assessment.
+Attackers run these same scripts in the first minutes against any target.
 Running them against your own services first shows you what a stranger learns
 for free: titles that name products, certificates that leak internal names,
 banners that announce versions. Fix what they reveal before someone else reads

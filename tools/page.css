@@ -30,6 +30,7 @@ p{margin:0;text-wrap:pretty}
 section{padding:88px 0}
 section.tint{background:var(--tint)}
 .lead{font-size:1.125rem;color:var(--ink-2);max-width:58ch;margin-top:16px}
+p code{white-space:nowrap}
 
 /* header */
 header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
@@ -123,7 +124,7 @@ main[lang="ar"] .shot-tabs span{line-height:1.7}
 main[lang="ar"] .lt{line-height:1.7;padding-top:2px}
 .lt a{color:var(--ink);text-decoration-color:var(--wire)}
 .lt a:hover{color:var(--blue);text-decoration-color:currentColor}
-.ld{display:block;font-weight:350;color:var(--ink-2);font-size:.9375rem;margin-top:2px}
+.ld{display:block;font-weight:350;color:var(--ink-2);font-size:.9375rem;margin-top:2px;text-wrap:pretty}
 .lmeta{font-size:.875rem;color:var(--ink-3);padding-top:6px;white-space:nowrap}
 .lrow:target .lid{background:var(--blue);color:var(--on-blue)}
 
@@ -133,7 +134,7 @@ main[lang="ar"] .lt{line-height:1.7;padding-top:2px}
 .board td{padding:14px 0;border-bottom:1px solid var(--wire);vertical-align:top}
 .board td:not(:first-child),.board th:not(:first-child){padding-inline-start:28px}
 .board td b{display:block;font-weight:500}
-.board td span{display:block;color:var(--ink-2);font-size:.9375rem;margin-top:2px}
+.board td span{display:block;color:var(--ink-2);font-size:.9375rem;margin-top:2px;text-wrap:pretty}
 .board .num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .board th:last-child,.board td:last-child{text-align:end}
 .board .pts{font-weight:600;color:var(--amber)}

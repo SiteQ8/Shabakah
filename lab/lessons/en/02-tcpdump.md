@@ -23,8 +23,8 @@ sudo tcpdump -i <interface> -n <filter>
 
 - `-i lo` captures on the loopback interface, which is where our local targets
   live. Use `-i any` to watch every interface.
-- `-n` stops tcpdump from turning addresses and ports into names, which keeps
-  the output honest and fast.
+- `-n` stops tcpdump from turning addresses and ports into names, so you see the
+  values as they were in the packet, and sooner.
 - The **filter** at the end is a BPF expression. It decides what you keep.
 
 ## Useful flags
@@ -46,9 +46,9 @@ sudo tcpdump -i lo -n -A port 8080
 
 ## Why a defender cares
 
-Capture is how you confirm what really left the machine, not what you hoped
-left it. It is how you find cleartext credentials, odd destinations and beacons.
-A saved pcap is evidence you can hand to someone else and replay.
+A capture shows what really left the machine. It is how you find cleartext
+credentials, odd destinations and beacons, and a saved pcap is evidence you can
+hand to someone else to read again.
 
 ## Try it
 

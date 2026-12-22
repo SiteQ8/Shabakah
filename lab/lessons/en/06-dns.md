@@ -21,7 +21,7 @@ runs a small resolver so you can practise offline.
 - **dig** is the precise query tool. It shows you exactly what the server
   answered.
 - **nslookup** is simpler and interactive.
-- **host** is the quickest one liner.
+- **host** is the quickest when one short line is enough.
 
 ## Record types worth knowing
 
@@ -50,9 +50,9 @@ dig +short @127.0.0.1 -p 5353 web.shabakah.lab
 ## Why a defender cares
 
 DNS records describe your estate to anyone who asks. Names such as vpn, mail and
-db tell a story about what matters. TXT records can leak internal detail. Knowing
-what your own DNS exposes, and keeping it tidy, is part of shrinking your
-footprint.
+db say which systems matter, and TXT records can leak internal detail. Look at
+what your own DNS exposes and remove what nobody needs, and a stranger learns
+less about you.
 
 ## Try it
 

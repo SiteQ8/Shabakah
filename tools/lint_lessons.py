@@ -87,7 +87,7 @@ def prose_paragraphs(body):
 
 
 def strip_inline_code(text):
-    return re.sub(r"`[^`]*`", "CODE", text)
+    return re.sub(r'`[^`]*`|<code dir="ltr">.*?</code>', "CODE", text)
 
 
 def lint_pair(en_path, ar_path):

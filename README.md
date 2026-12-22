@@ -9,7 +9,7 @@
 
 # Shabakah (شبكة)
 
-A network security lab you SSH into. It runs on your own machine as one Docker image, and a guide in English and Arabic takes you through <!--n:lessons-->17<!--/n--> hands on lessons against services that run inside it. Each lesson ends with a challenge that the guide checks on the spot, and <!--n:flags-->6<!--/n--> hidden flags worth <!--n:points-->110<!--/n--> points are there for whoever goes looking.
+A network security lab you SSH into. It runs on your own machine as one Docker image, and a guide in English and Arabic takes you through <!--n:lessons-->17<!--/n--> hands-on lessons against services that run inside it. Each lesson ends with a challenge that the guide checks on the spot, and <!--n:flags-->6<!--/n--> hidden flags worth <!--n:points-->110<!--/n--> points are there for whoever goes looking.
 
 [![tests](https://github.com/SiteQ8/Shabakah/actions/workflows/docker-image.yml/badge.svg)](https://github.com/SiteQ8/Shabakah/actions/workflows/docker-image.yml)
 [![release](https://img.shields.io/github/v/release/SiteQ8/Shabakah?color=0033a0)](https://github.com/SiteQ8/Shabakah/releases)
@@ -101,7 +101,7 @@ shows.
 | Port | Service | What it is for |
 |------|---------|----------------|
 | tcp 8080 | Cleartext web | A telling banner, hidden paths and pages it should never show |
-| tcp 8443 | TLS web | The same service over TLS, with a self signed certificate and an incomplete set of security headers |
+| tcp 8443 | TLS web | The same service over TLS, with a self-signed certificate and an incomplete set of security headers |
 | tcp 9000 | Enumeration service | A chatty banner and a command it does not list |
 | tcp 2323 | Cleartext console | A forgotten console that reuses a password |
 | udp 5353 | Lab DNS resolver | An offline resolver for the shabakah.lab zone |
@@ -163,7 +163,7 @@ before it publishes anything. New lessons, services and translations are welcome
 
 ## شبكة بالعربية
 
-مختبر لأمن الشبكات يعمل في بيئة Docker معزولة على جهازك وحده، فتدخل إليه عبر SSH ليسير بك مرشد بالعربية والإنجليزية في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات تعمل داخله، وينتهي كل درس بتحد يتحقق المرشد من إجابتك عنه في الحال.
+مختبر لأمن الشبكات يعمل في بيئة Docker معزولة على جهازك وحده، فتدخل إليه ببروتوكول SSH ويأخذك مرشد بالعربية والإنجليزية في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات تعمل داخله، وينتهي كل درس بتحد يتحقق المرشد من إجابتك عنه في الحال.
 
 وفي المختبر <!--ar:code:flags-->6 رموز سرية<!--/ar--> تكشفها بأدواته ثم ترسلها لتجمع <!--ar:point:points-->110 نقاط<!--/ar-->، وإذا أنهيت الدروس وكشفت الرموز كلها طبع لك المرشد شهادة إتمام بالأمر `netsec certificate`.
 
@@ -220,7 +220,7 @@ netsec lang ar
 
 Shabakah is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a lesson is added or one of the tools changes, the commands are tried in the lab first, and the network chapter is then checked against them. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The commands are tried in the lab whenever a lesson is added or one of its tools changes, so an exercise the book takes from it has been solved before it reaches the reader. It adds:
 
 - Exercises in packet capture, port scanning and firewall rules that readers solve on their own machine (chapter 8, Network and Cloud Security, Residency and Sovereignty)
 - A login record with a brute force attack in it, to follow from the first failure to the way in (chapter 19, Security Operations, Threat Intelligence and Incident Response)
@@ -237,15 +237,15 @@ The [About page](https://shabakah.3li.info/about/) shows where each of these lan
 
 <a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-مختبر «شبكة» يتدرب فيه طالب أمن الشبكات على جهازه، فيدخل إليه عبر SSH ويتدرج في دروسه مع مرشد يصحح إجاباته.
+مختبر «شبكة» يتدرب فيه طالب أمن الشبكات على جهازه، فيدخل إليه ببروتوكول SSH ويتدرج في دروسه مع مرشد يصحح إجاباته.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين يضاف إلى المختبر درس أو تتغير أداة من أدواته تجرب الأوامر فيه أولا، ثم يراجع عليها ما يقابلها في فصل الشبكات.
+تجرب الأوامر في المختبر كلما أضيف إليه درس أو تغيرت أداة من أدواته، فالتمرين الذي يأخذه الكتاب منه محلول قبل أن يصل إلى القارئ.
 
-- طريق كامل من تسريب صغير إلى دخول وحدة التحكم، كما يمشيه المهاجم (الفصل 2، التهديدات والمهاجمون)
+- الطريق كله من تسريب صغير إلى الدخول من وحدة تحكم منسية، كما يمشيه المهاجم (الفصل 2، التهديدات والمهاجمون)
 - تمارين على التقاط الحزم ومسح المنافذ وقواعد جدار الحماية يحلها القارئ على جهازه (الفصل 7، أمن الشبكات)
 - سجل دخول فيه هجوم تخميني يتتبعه القارئ من أول محاولة فاشلة إلى الدخول (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 - ملف حزم لحادثة صغيرة يعرف منه القارئ أي جهاز مسح الخادم (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
