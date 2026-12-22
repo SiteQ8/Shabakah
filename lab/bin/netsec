@@ -109,7 +109,7 @@ STR = {
         "no_challenge": "This lesson has no challenge to check.",
         "press_enter": "Press Enter to continue",
         "shell_note": "Type 'netsec' any time to come back to the guide.",
-        "authorized": "Only scan the local lab targets or systems you own. Nothing here reaches the outside world.",
+        "authorized": "Scan only this lab or systems you own. Nothing here reaches the outside world.",
         "lang_set": "Language set to English.",
         "lang_now": "Language: %s",
         "unknown_cmd": "Unknown command.",
@@ -364,7 +364,7 @@ FLAGS = [
      "where_ar": "يدلك ملف robots.txt على مسارات ما كان ينبغي نشرها، وفي أحدها نسخة احتياطية من ملف الإعداد."},
     {"id": "debug",   "sha256": "5560b30fe242b42d0dc2361795ccc115332493c238e68972aa0d42de4b8bb70c",
      "points": 20, "title_en": "Undocumented", "title_ar": "غير موثق",
-     "where_en": "The enum service on 9000 answers more commands than HELP lists. Try the obvious one.",
+     "where_en": "The service on 9000 answers more commands than HELP lists. Try the obvious one.",
      "where_ar": "تنفذ خدمة التعداد على المنفذ 9000 أوامر أكثر مما تعرضه HELP، فجرب الأمر الذي يخطر ببالك أولا."},
     {"id": "reuse",   "sha256": "1a8d72db34068028c3ee078c771c5350a8f28118b32a3a9b45d36cf20cb8bcf8",
      "points": 30, "title_en": "One leak, three doors", "title_ar": "تسريب واحد وثلاثة أبواب",
@@ -535,6 +535,11 @@ def _wrap(text, width):
     lines = textwrap.wrap(protected, max(20, width), break_long_words=False,
                           break_on_hyphens=False) or [""]
     return [_inline(line.replace(_KEEP, " ")) for line in lines]
+
+def _say(text, indent=2, style=None):
+    """Print a sentence of the guide at its indent, broken where the terminal ends."""
+    for line in _wrap(text, term_width() - indent):
+        print(" " * indent + (style(line) if style else line))
 
 def render_markdown(body):
     width = term_width()
@@ -957,7 +962,7 @@ def banner():
     print("  " + dim(t("tagline")))
     print("  " + dim("v" + VERSION + "  |  github.com/SiteQ8/Shabakah"))
     print(line)
-    print("  " + yellow(t("authorized")))
+    _say(t("authorized"), style=yellow)
     lessons = load_lessons()
     done = sum(1 for m in lessons if is_complete(m.get("id")))
     got, ptotal = score()
@@ -1110,7 +1115,7 @@ def targets_status():
         where = "%d/%s" % (port, proto)
         name = name_ar if ar else name_en
         note = note_ar if ar else note_en
-        print("  %s  %s  %s  %s" % (state, bold(where.ljust(9)), name.ljust(26), dim(note)))
+        print("  %s  %s  %s  %s" % (state, bold(where.ljust(9)), name.ljust(24), dim(note)))
     print()
 
 CHEAT = [
@@ -1171,8 +1176,7 @@ def ctf_board():
     print()
     print(bold(t("ctf_title")))
     print(dim("-" * 40))
-    for line in _wrap(t("ctf_intro"), term_width() - 2):
-        print("  " + line)
+    _say(t("ctf_intro"))
     print()
     print("  " + byellow(t("score_line") % (got, total, fg, ft)))
     print()
@@ -1184,8 +1188,7 @@ def ctf_board():
         state = green(t("ctf_found")) if hit else dim(t("ctf_hidden"))
         print("  %s  %s  %s  %s" % (mark, bold(title.ljust(24)), pts, state))
         if hit:
-            where = f["where_ar"] if lang == "ar" else f["where_en"]
-            print("       " + dim(where))
+            _say(f["where_ar"] if lang == "ar" else f["where_en"], 7, dim)
     print()
     print("  " + dim(t("ctf_submit_usage")))
     print()
@@ -1273,7 +1276,7 @@ def cmd_certificate(args):
     left_l = sum(1 for m in lessons if not is_complete(m.get("id")))
     left_f = len(FLAGS) - len(get_found_flags())
     if left_l or left_f or not lessons:
-        print("  " + t("cert_locked") % (left_l, left_f))
+        _say(t("cert_locked") % (left_l, left_f))
         return 1
     name = " ".join(args).strip()
     if not name and sys.stdin.isatty():
@@ -1443,7 +1446,7 @@ def main(argv):
                 print(red(t("ctf_unknown")))
                 print(dim(t("ctf_ids") % ", ".join(f["id"] for f in FLAGS)))
                 return 2
-            print("  " + (f["where_ar"] if get_lang() == "ar" else f["where_en"]))
+            _say(f["where_ar"] if get_lang() == "ar" else f["where_en"])
         else:
             ctf_board()
     elif cmd == "submit":

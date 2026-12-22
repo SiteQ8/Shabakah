@@ -15,6 +15,8 @@ All notable changes to Shabakah are recorded here.
 - A lesson is printed for the width of the terminal. A paragraph runs on as one
   text and a long item stays under its mark, where a narrow window used to leave
   single words on lines of their own.
+- Every other screen of the guide keeps to 80 columns as well. Only the commands
+  of the cheat sheet may run over, so that they can be copied whole.
 - The website is shorter: the screens of the guide, the lessons, the flags and
   how to run the lab, with an About page and a tour.
 

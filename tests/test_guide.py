@@ -219,6 +219,40 @@ class Reading(unittest.TestCase):
         self.assertTrue(len(lines) > 1 and all(line.startswith("  | ") for line in lines), lines)
 
 
+class Screens(unittest.TestCase):
+    """The guide fits a terminal of 80 columns. Only the cheat sheet may run over, because its commands are copied whole."""
+
+    def test_no_sentence_runs_over(self):
+        columns = os.environ.get("COLUMNS")
+        with tempfile.TemporaryDirectory() as home:
+            g = load_guide(home)
+            os.environ["COLUMNS"] = "80"
+            try:
+                g._target_up = lambda port, proto: False
+                for f in g.FLAGS:          # a flag that is found shows where it was
+                    g.record_flag(f["id"])
+                for lang in ("en", "ar"):
+                    g.set_lang(lang)
+                    out = io.StringIO()
+                    with contextlib.redirect_stdout(out):
+                        g.banner()
+                        g.show_lessons_list()
+                        g.show_progress()
+                        g.targets_status()
+                        g.ctf_board()
+                        g.achievements_view()
+                        g.cmd_certificate([])
+                        for f in g.FLAGS:
+                            g.main(["ctf", "hint", f["id"]])
+                    for line in out.getvalue().split("\n"):
+                        self.assertLessEqual(len(line), 80, (lang, line))
+            finally:
+                if columns is None:
+                    del os.environ["COLUMNS"]
+                else:
+                    os.environ["COLUMNS"] = columns
+
+
 class Release(unittest.TestCase):
     def test_versions_agree(self):
         with open(os.path.join(ROOT, "VERSION"), encoding="utf-8") as fh:
