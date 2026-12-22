@@ -517,7 +517,7 @@ def next_lesson():
 # --- Markdown to terminal ----------------------------------------------------
 
 def term_width():
-    return max(60, min(shutil.get_terminal_size((90, 24)).columns, 100))
+    return max(40, min(shutil.get_terminal_size((90, 24)).columns, 100))
 
 def _inline(s):
     # bold **x**
@@ -540,52 +540,62 @@ def render_markdown(body):
     width = term_width()
     out = []
     in_code = False
+    text = []      # source lines of the block being read
+    lead = None    # what opens it: (indent, styled marker, room the marker takes)
+
+    def flush():
+        """Print the block as one run of text, however its source was broken into lines."""
+        nonlocal lead
+        if text:
+            indent, marker, room = lead or (0, "", 0)
+            wrapped = _wrap(" ".join(text), width - indent - room - (2 if room else 0))
+            for i, line in enumerate(wrapped):
+                out.append(" " * indent + (marker if i == 0 or "|" in marker else " " * room) + line)
+            del text[:]
+        lead = None
+
     for line in body.splitlines():
         stripped = line.rstrip("\n")
         if stripped.strip().startswith("```"):
+            flush()
             in_code = not in_code
             out.append(dim("  " + "." * (width - 4)))
             continue
         if in_code:
             out.append("  " + green(stripped))
             continue
-        if stripped.startswith("### "):
+        head = re.match(r"^(#{1,3}) +(.*)$", stripped)
+        if head:
+            flush()
             out.append("")
-            out.append(byellow(stripped[4:].strip()))
-            continue
-        if stripped.startswith("## "):
-            out.append("")
-            out.append(bcyan(stripped[3:].strip()))
-            continue
-        if stripped.startswith("# "):
-            out.append("")
-            out.append(bold(stripped[2:].strip()))
-            out.append(dim("=" * min(width, len(stripped) + 2)))
-            continue
-        if stripped.strip().startswith("> "):
-            for w in _wrap(stripped.strip()[2:], width - 4):
-                out.append("  " + dim("| ") + w)
-            continue
-        m = re.match(r"^(\s*)[-*]\s+(.*)$", stripped)
-        if m:
-            indent = len(m.group(1))
-            wrapped = _wrap(m.group(2), width - 6 - indent)
-            out.append(" " * indent + cyan("  - ") + wrapped[0])
-            for cont in wrapped[1:]:
-                out.append(" " * (indent + 4) + cont)
-            continue
-        m = re.match(r"^(\s*)(\d+)\.\s+(.*)$", stripped)
-        if m:
-            indent = len(m.group(1))
-            wrapped = _wrap(m.group(3), width - 6 - indent)
-            out.append(" " * indent + cyan("  %s. " % m.group(2)) + wrapped[0])
-            for cont in wrapped[1:]:
-                out.append(" " * (indent + 5) + cont)
+            style = {1: bold, 2: bcyan, 3: byellow}[len(head.group(1))]
+            out.append(style(head.group(2).strip()))
+            if len(head.group(1)) == 1:
+                out.append(dim("=" * min(width, len(stripped) + 2)))
             continue
         if not stripped.strip():
+            flush()
             out.append("")
             continue
-        out.extend(_wrap(stripped, width))
+        quote = re.match(r"^\s*> (.*)$", stripped)
+        bullet = re.match(r"^(\s*)[-*]\s+(.*)$", stripped)
+        number = re.match(r"^(\s*)(\d+)\.\s+(.*)$", stripped)
+        if quote:
+            if not (lead and "|" in lead[1]):
+                flush()
+                lead = (2, dim("| "), 2)
+            text.append(quote.group(1).strip())
+        elif bullet:
+            flush()
+            lead = (len(bullet.group(1)), cyan("  - "), 4)
+            text.append(bullet.group(2).strip())
+        elif number:
+            flush()
+            lead = (len(number.group(1)), cyan("  %s. " % number.group(2)), 4 + len(number.group(2)))
+            text.append(number.group(3).strip())
+        else:
+            text.append(stripped.strip())
+    flush()
     return "\n".join(out)
 
 def page(text):

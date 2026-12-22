@@ -12,6 +12,9 @@ All notable changes to Shabakah are recorded here.
   website already said, and the badges are called badges in the guide too.
 - The sample log of lesson 14 runs in the order of its times, and lesson 5
   points at lesson 7 for TLS.
+- A lesson is printed for the width of the terminal. A paragraph runs on as one
+  text and a long item stays under its mark, where a narrow window used to leave
+  single words on lines of their own.
 - The website is shorter: the screens of the guide, the lessons, the flags and
   how to run the lab, with an About page and a tour.
 

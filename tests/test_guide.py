@@ -174,6 +174,51 @@ class Views(unittest.TestCase):
         self.assertEqual(self.render(self.g.cmd_certificate, []).count("flags left"), 1)
 
 
+class Reading(unittest.TestCase):
+    """A lesson is printed for the width of the terminal, whatever width its file was written at."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.g = load_guide(cls.tmp.name)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def setUp(self):
+        self.columns = os.environ.get("COLUMNS")
+        os.environ["COLUMNS"] = "64"
+
+    def tearDown(self):
+        if self.columns is None:
+            del os.environ["COLUMNS"]
+        else:
+            os.environ["COLUMNS"] = self.columns
+
+    def test_a_paragraph_is_one_run_of_text(self):
+        self.assertEqual(self.g.render_markdown("one two\nthree four\n\nfive"), "one two three four\n\nfive")
+        words = " ".join(["word"] * 40)
+        lines = self.g.render_markdown(words[:79] + "\n" + words[80:]).split("\n")
+        self.assertTrue(all(len(line) > 50 for line in lines[:-1]), lines)
+
+    def test_a_narrow_window_is_not_overrun(self):
+        os.environ["COLUMNS"] = "44"
+        text = " ".join(["word"] * 60)
+        for line in self.g.render_markdown(text + "\n\n- " + text + "\n\n1. " + text + "\n\n> " + text).split("\n"):
+            self.assertLessEqual(len(line), 44, line)
+
+    def test_a_list_item_stays_under_its_mark(self):
+        self.assertEqual(self.g.render_markdown("- one two\n  three"), "  - one two three")
+        lines = self.g.render_markdown("1. " + " ".join(["word"] * 30)).split("\n")
+        self.assertTrue(lines[0].startswith("  1. word"), lines)
+        self.assertTrue(all(line.startswith("     word") for line in lines[1:]), lines)
+
+    def test_a_quote_keeps_its_bar(self):
+        lines = self.g.render_markdown("> one\n> " + " ".join(["word"] * 30)).split("\n")
+        self.assertTrue(len(lines) > 1 and all(line.startswith("  | ") for line in lines), lines)
+
+
 class Release(unittest.TestCase):
     def test_versions_agree(self):
         with open(os.path.join(ROOT, "VERSION"), encoding="utf-8") as fh:

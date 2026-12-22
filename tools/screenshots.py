@@ -138,7 +138,7 @@ def capture(env, args, feed):
         os.execvpe(sys.executable, [sys.executable, os.path.join(ROOT, "lab", "bin", "netsec")] + args, env)
     import fcntl
     import termios
-    fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 48, 92, 0, 0))
+    fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 48, 88, 0, 0))
     if feed:
         time.sleep(0.4)
         os.write(fd, feed)
@@ -188,7 +188,7 @@ def main():
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     env = dict(os.environ, SHABAKAH_CERT=cert, SHABAKAH_KEY=key, TERM="xterm-256color",
                SHABAKAH_LESSONS=os.path.join(ROOT, "lab", "lessons"), SHABAKAH_NOPAGER="1",
-               COLUMNS="92", LINES="48", HOME=os.path.join(work, "home"))
+               COLUMNS="88", LINES="48", HOME=os.path.join(work, "home"))
     env.pop("NO_COLOR", None)
     os.makedirs(os.path.join(env["HOME"], ".shabakah"))
     targets = subprocess.Popen([sys.executable, os.path.join(ROOT, "lab", "targets", "targets.py")],
