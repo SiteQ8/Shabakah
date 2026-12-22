@@ -41,6 +41,7 @@ AR_FORMS = {
     "target":         {"few": "أهداف للتدريب", "many": "هدفا للتدريب", "hundred": "هدف للتدريب"},
     "service_real":   {"few": "خدمات حقيقية", "many": "خدمة حقيقية", "hundred": "خدمة حقيقية"},
     "service_train":  {"few": "خدمات للتدريب", "many": "خدمة للتدريب", "hundred": "خدمة للتدريب"},
+    "minute":         {"few": "دقائق", "many": "دقيقة", "hundred": "دقيقة"},
 }
 
 
@@ -104,14 +105,19 @@ def counts():
     }
 
 
+def minutes(m, lang):
+    n = int(m["est_min"])
+    return "%d min" % n if lang == "en" else "%d %s" % (n, ar_form(n, "minute"))
+
+
 def site_rows(lang):
     rows = []
     for m in lessons(lang):
         rows.append(
-            '    <div class="lrow" id="l%s-%s"><span class="lid">%s</span><span class="lt">%s'
+            '    <div class="lrow" id="l%s-%s"><span class="lid">%s</span><span class="lt"><a href="%s/%s/%s">%s</a>'
             '<span class="ld">%s</span></span><span class="lmeta">%s</span></div>'
-            % ("-ar" if lang == "ar" else "", html.escape(m["id"]), html.escape(m["id"]), html.escape(m["title"]),
-               html.escape(m.get("objective", "")), html.escape(m.get("tag", ""))))
+            % ("-ar" if lang == "ar" else "", html.escape(m["id"]), html.escape(m["id"]), REPO_BLOB, lang, m["_file"],
+               html.escape(m["title"]), html.escape(m.get("objective", "")), minutes(m, lang)))
     return "\n" + "\n".join(rows) + "\n    "
 
 
@@ -152,23 +158,18 @@ def render(text, c, is_site):
                           lambda m: m.group(1) + readme_table(lang) + m.group(2), text, flags=re.S)
 
     if is_site:
-        desc = ("Shabakah is an isolated Docker lab you SSH into to learn network security "
-                "by doing: %d hands on lessons, %d live practice services, a %d flag capture "
-                "the flag hunt, achievements, and a guide that checks your answers. "
-                "English and Arabic." % (c["lessons"], c["targets"], c["flags"]))
+        desc = ("A network security lab in Docker that you SSH into: %d hands on lessons, "
+                "%d practice services, %d hidden flags and a guide that checks your answers, "
+                "in English and Arabic." % (c["lessons"], c["targets"], c["flags"]))
         text = re.sub(r'(<meta name="description" content=")[^"]*(")',
                       lambda m: m.group(1) + desc + m.group(2), text)
-        og = ("%d lessons, %d live practice services, a capture the flag hunt, and a guide "
-              "that checks your work. English and Arabic." % (c["lessons"], c["targets"]))
+        og = ("%d lessons, %d practice services, %d hidden flags and a guide that checks "
+              "your answers, in English and Arabic." % (c["lessons"], c["targets"], c["flags"]))
         text = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")',
                       lambda m: m.group(1) + og + m.group(2), text)
         with open(os.path.join(ROOT, "VERSION"), encoding="utf-8") as fh:
             version = fh.read().strip()
-        text = re.sub(r"v\d+\.\d+\.\d+(  \|  github\.com/SiteQ8/Shabakah)", lambda m: "v" + version + m.group(1), text)
         text = re.sub(r'("softwareVersion":")[^"]*(")', lambda m: m.group(1) + version + m.group(2), text)
-        # The hero terminal mirrors the guide banner: 5 lessons done, 40 points.
-        text = re.sub(r'(\{t:"5/)\d+( ",cls:"g"\})', lambda m: "%s%d%s" % (m.group(1), c["lessons"], m.group(2)), text)
-        text = re.sub(r'(\{t:"40/)\d+( ",cls:"u"\})', lambda m: "%s%d%s" % (m.group(1), c["points"], m.group(2)), text)
     return text
 
 

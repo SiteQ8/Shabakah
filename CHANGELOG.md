@@ -2,6 +2,14 @@
 
 All notable changes to Shabakah are recorded here.
 
+## Unreleased
+
+- Arabic lessons 11 to 15 written again, and the terms of the others brought in
+  line with the ones Gulf regulators use.
+- Lesson 10 accepts the Arabic name «مبدأ الحد الأدنى من الصلاحيات».
+- The website is shorter: the screens of the guide, the lessons, the flags and
+  how to run the lab, with an About page and a tour.
+
 ## 1.3.0
 
 Added

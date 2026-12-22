@@ -1,27 +1,23 @@
-<img src="docs/logo.svg" height="56" alt="Shabakah logo, the word شبكة in square Kufic">
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="Shabakah">
+  </picture>
+</p>
+<!-- /logo -->
 
 # Shabakah (شبكة)
 
-A network security lab you SSH into to learn by doing.
+A network security lab you SSH into. It runs on your own machine as one Docker image, and a guide in English and Arabic takes you through <!--n:lessons-->17<!--/n--> hands on lessons against services that run inside it. Each lesson ends with a challenge that the guide checks on the spot, and <!--n:flags-->6<!--/n--> hidden flags worth <!--n:points-->110<!--/n--> points are there for whoever goes looking.
 
-[![build](https://github.com/SiteQ8/Shabakah/actions/workflows/docker-image.yml/badge.svg)](https://github.com/SiteQ8/Shabakah/actions/workflows/docker-image.yml)
+[![tests](https://github.com/SiteQ8/Shabakah/actions/workflows/docker-image.yml/badge.svg)](https://github.com/SiteQ8/Shabakah/actions/workflows/docker-image.yml)
 [![release](https://img.shields.io/github/v/release/SiteQ8/Shabakah?color=0033a0)](https://github.com/SiteQ8/Shabakah/releases)
-[![license](https://img.shields.io/badge/license-MIT-0033a0)](LICENSE)
-[![image](https://img.shields.io/badge/ghcr.io-siteq8%2Fshabakah-0033a0)](https://github.com/SiteQ8/Shabakah/pkgs/container/shabakah)
-
-Shabakah is an isolated Docker lab that runs on your own machine. You start it,
-you SSH in, and a bilingual guide walks you through <!--n:lessons-->17<!--/n--> hands on lessons
-against real services running beside it. Every challenge is checked live, so you
-learn by doing, not by reading. There is also a capture the flag hunt of
-<!--n:flags-->6<!--/n--> secret flags worth <!--n:points-->110<!--/n--> points, and a set of achievements to earn. The practice
-services listen on the loopback address inside the lab only, so you can practise
-scanning, capture and enumeration without touching anyone else.
-
-Built and maintained by Ali AlEnezi (SiteQ8). Available in English and Arabic.
+[![licence](https://img.shields.io/badge/licence-MIT-0033a0)](LICENSE)
 
 Website: https://shabakah.3li.info
 
-![The Shabakah guide](docs/screenshots/menu.png)
+![The menu of the guide in the terminal](docs/screenshots/menu.png)
 
 ## Quick start
 
@@ -35,40 +31,46 @@ ssh -p 2222 learner@localhost
 ```
 
 The default password is `shabakah`. Change it with the `LEARNER_PASSWORD`
-environment variable before using this anywhere shared.
+environment variable before anyone shares the lab with you.
 
 Or pull the prebuilt image from the GitHub Container Registry. It is built for
-both Intel and ARM machines, Apple Silicon included:
+Intel and ARM machines, Apple Silicon included:
 
 ```
 docker run -d --name shabakah --cap-add NET_ADMIN -p 2222:22 ghcr.io/siteq8/shabakah:latest
 ssh -p 2222 learner@localhost
 ```
 
-`NET_ADMIN` is only needed for the firewall lesson. Everything else works
-without it.
+Only the firewall lesson needs `NET_ADMIN`. Everything else works without it.
 
-## What is inside
+## The guide
 
-A guide called `netsec` that carries every lesson, shows the objective and the
-challenge, then verifies your answer against the running services in real time.
-Your progress is saved between sessions, and `netsec next` always opens the
-lesson you have not finished yet.
+The guide is a program called `netsec`, and it opens when you log in. It shows
+the objective and the challenge of each lesson, checks your answer against the
+running services and keeps your progress between sessions.
 
-<!--n:targets-->6<!--/n--> live practice services, each one there so a lesson has something honest
-to find, from a chatty web service to a forgotten cleartext console.
-
-A capture the flag hunt: secret codes, called flags, are hidden where a careless
-admin would leave them. Find each one with the tools in the box and submit it to
-earn its points. Seven achievements unlock as you go, and a completion
-certificate waits at the end.
-
-![Capture the flag](docs/screenshots/ctf.png)
+```
+netsec                      open the guide
+netsec lessons              list all lessons
+netsec lesson <id>          read one lesson
+netsec next                 open the next unfinished lesson
+netsec check <id> <answer>  check your challenge answer
+netsec targets              show which practice services are up
+netsec cheat                command cheat sheet
+netsec progress             show your progress and score
+netsec ctf                  show the flag board and your score
+netsec ctf hint <flag-id>   show where a flag is hidden
+netsec submit flag{...}     submit a flag you found
+netsec achievements         show your badges
+netsec certificate [name]   print your certificate once everything is done
+netsec reset                erase your progress and start over
+netsec lang [en|ar]         get or set the language
+```
 
 ## The lessons
 
-Every lesson ends in a live challenge the guide checks for you. This table is
-generated from the lesson files, so it always matches what the guide serves.
+This table is written from the lesson files, so it always matches what the guide
+shows.
 
 <!--table:en-->
 | # | Lesson | Objective |
@@ -98,52 +100,25 @@ generated from the lesson files, so it always matches what the guide serves.
 
 | Port | Service | What it is for |
 |------|---------|----------------|
-| tcp 8080 | Cleartext web | A telling banner, hidden paths, and pages it should never expose |
+| tcp 8080 | Cleartext web | A telling banner, hidden paths and pages it should never show |
 | tcp 8443 | TLS web | The same service over TLS, with a self signed certificate and an incomplete set of security headers |
-| tcp 9000 | Enumeration service | A chatty banner and an undocumented command to uncover |
+| tcp 9000 | Enumeration service | A chatty banner and a command it does not list |
 | tcp 2323 | Cleartext console | A forgotten console that reuses a password |
 | udp 5353 | Lab DNS resolver | An offline resolver for the shabakah.lab zone |
-| udp 9001 | UDP banner service | A UDP service that stays silent until you speak its protocol |
+| udp 9001 | UDP service | Says nothing until you write to it |
 
-## Capture the flag
+## The flags
 
-```
-netsec ctf                     show the board and your score
-netsec ctf hint <flag-id>      show where a flag is hidden
-netsec submit flag{...}        submit a flag you found
-netsec achievements            show your badges
-netsec certificate [name]      print your certificate once everything is done
-```
+A flag is a short code hidden where a careless admin would leave it. Find one
+with the tools in the lab and send it with `netsec submit flag{...}` to earn its
+points. Lesson 12 walks you to several of them.
 
-Lesson 12 walks the full chain from one small leak to real access, so the hunt
-doubles as a lesson in how a real assessment actually runs.
+![The flag board](docs/screenshots/ctf.png)
 
-![Achievements](docs/screenshots/achievements.png)
+## The tools in the image
 
-## Driving the guide
-
-```
-netsec                      open the interactive guide
-netsec lessons              list all lessons
-netsec lesson <id>          read one lesson
-netsec next                 open the next unfinished lesson
-netsec check <id> <answer>  check your challenge answer
-netsec targets              show which practice services are up
-netsec cheat                command cheat sheet
-netsec progress             show your progress and score
-netsec ctf                  show the capture the flag board
-netsec submit flag{...}     submit a flag you found
-netsec achievements         show your badges
-netsec certificate [name]   print your completion certificate
-netsec reset                erase your progress and start over
-netsec lang [en|ar]         get or set the language
-```
-
-## The toolbox
-
-The lab ships with a working network security kit so nothing needs installing
-mid lesson: nmap with its scripting engine, tcpdump, ngrep, openssl, dig, whois,
-netcat, socat, curl, wget, hping3, nftables, iptables, mtr, and traceroute.
+nmap with its scripting engine, tcpdump, ngrep, openssl, dig, whois, netcat,
+socat, curl, wget, hping3, nftables, iptables, mtr and traceroute.
 
 ## Safety
 
@@ -151,20 +126,14 @@ The practice services are weak on purpose, so they bind to the loopback address
 inside the lab and only SSH is published. Never publish their ports to a real
 network. An instructor who needs them reachable on the lab's own network
 interface can set `SHABAKAH_BIND=0.0.0.0`, and should then keep the lab on an
-isolated network. Only ever scan the lab targets or systems you own.
+isolated network. Scan only the lab or systems you own.
 
-## For instructors
+## Teaching with it
 
 Run one lab per learner, each on its own host port, and set a password per lab
 with `LEARNER_PASSWORD` or a public key with `SSH_PUBKEY`. Progress lives in the
 learner's home directory inside the lab, and `netsec reset --yes` clears it for
 the next class.
-
-## Languages
-
-Every lesson, prompt, hint and screen of the guide is written in both English
-and Arabic. Switch any time with `netsec lang ar` or `netsec lang en`, or from
-the menu, and your progress follows.
 
 ## Building and testing
 
@@ -173,10 +142,9 @@ docker build -t shabakah:latest .
 docker run -d --name shabakah --cap-add NET_ADMIN -p 2222:22 shabakah:latest
 ```
 
-The lab content lives under `lab/`. Lessons are markdown with a small front
-matter block in `lab/lessons/<lang>/`. The guide is `lab/bin/netsec` and the
-practice services are `lab/targets/targets.py`, both plain Python 3 with no
-dependencies.
+The lab lives under `lab/`. Lessons are markdown with a small front matter block
+in `lab/lessons/<lang>/`. The guide is `lab/bin/netsec` and the practice services
+are `lab/targets/targets.py`, both plain Python 3 with no dependencies.
 
 ```
 sh tests/smoke.sh                       guide and live checks, no Docker needed
@@ -186,63 +154,109 @@ python3 tools/build_site.py --check     site and README match the lessons
 sh tests/e2e.sh                         full run inside the built image
 ```
 
-Continuous integration runs all of these, then solves every lesson inside the
-built image before it publishes anything.
+The workflow runs all of these, then solves every lesson inside the built image
+before it publishes anything. New lessons, services and translations are welcome:
+[CONTRIBUTING.md](CONTRIBUTING.md) says how the pieces fit, and
+[SECURITY.md](SECURITY.md) how to report a security problem.
 
-## Contributing
+<div dir="rtl">
 
-New lessons, new targets, and translations are welcome. See CONTRIBUTING.md for
-how the pieces fit together. To report a security issue, see SECURITY.md.
+## شبكة بالعربية
 
-## License
+مختبر لأمن الشبكات يعمل في بيئة Docker معزولة على جهازك وحده، فتدخل إليه عبر SSH ليسير بك مرشد بالعربية والإنجليزية في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات تعمل داخله، وينتهي كل درس بتحد يتحقق المرشد من إجابتك عنه في الحال.
 
-MIT. See LICENSE. Built by Ali AlEnezi (SiteQ8).
-
----
-
-## عن شبكة
-
-شبكة مختبر مفتوح المصدر لأمن الشبكات يعمل في بيئة Docker معزولة على جهازك وحده، فتشغّله ثم تدخل إليه عبر SSH ليستقبلك مرشد بالعربية والإنجليزية ويسير بك في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات حقيقية تعمل داخله، ويصحّح لك كل تمرين لحظة تنفيذه.
-
-وإلى جانب الدروس خبّأنا في المختبر <!--ar:code:flags-->6 رموز سرية<!--/ar--> تكشفها بالأدوات الموجودة ثم تسلّمها لتجمع <!--ar:point:points-->110 نقاط<!--/ar-->، أي أنك تتدرّب على أسلوب التقاط الأعلام المعروف في الأمن السيبراني، وتنال في النهاية شهادة إتمام بالأمر `netsec certificate`.
+وفي المختبر <!--ar:code:flags-->6 رموز سرية<!--/ar--> تكشفها بأدواته ثم ترسلها لتجمع <!--ar:point:points-->110 نقاط<!--/ar-->، وإذا أنهيت الدروس وكشفت الرموز كلها طبع لك المرشد شهادة إتمام بالأمر `netsec certificate`.
 
 ### البدء
+
+</div>
 
 ```
 git clone https://github.com/SiteQ8/Shabakah.git
 cd Shabakah
 docker compose up -d --build
 ssh -p 2222 learner@localhost
+netsec lang ar
 ```
 
-كلمة المرور الافتراضية `shabakah`، فغيّرها بالمتغير `LEARNER_PASSWORD` قبل أي استخدام مشترك، ثم بدّل لغة المرشد إلى العربية بالأمر `netsec lang ar`.
+<div dir="rtl">
+
+تدخل بكلمة المرور `shabakah` أول مرة، فاختر غيرها في المتغير `LEARNER_PASSWORD` قبل أن يشاركك أحد المختبر.
 
 ### الدروس
 
 <!--table:ar-->
 | الدرس | العنوان | الهدف |
 |---|---|---|
-| 01 | [طبقات الشبكة والمقابس](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/01-stack-and-sockets.md) | تعلّم كيف يتصل جهازك بالشبكة، وكيف تتعرّف على الخدمات التي تستمع على منافذه. |
-| 02 | [التقاط الحزم وقراءتها باستخدام tcpdump](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/02-tcpdump.md) | التقط حركة الشبكة لحظة مرورها، وحدّد بمرشّح ما تريد الاحتفاظ به منها، ثم اقرأ ما يحمله الطلب والاستجابة. |
-| 03 | [مسح المنافذ باستخدام nmap](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/03-nmap.md) | اكتشف المنافذ المفتوحة على الجهاز، وافهم الفرق بين أنواع المسح ومتى تستخدم كلا منها. |
+| 01 | [طبقات الشبكة والمقابس](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/01-stack-and-sockets.md) | تعلم كيف يتصل جهازك بالشبكة، وكيف تتعرف على الخدمات التي تستمع على منافذه. |
+| 02 | [التقاط الحزم وقراءتها باستخدام tcpdump](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/02-tcpdump.md) | التقط حركة الشبكة لحظة مرورها، وحدد بمرشح ما تريد الاحتفاظ به منها، ثم اقرأ ما يحمله الطلب والاستجابة. |
+| 03 | [مسح المنافذ باستخدام nmap](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/03-nmap.md) | اعرف المنافذ المفتوحة على الجهاز، وافهم الفرق بين أنواع المسح ومتى تستخدم كلا منها. |
 | 04 | [تعداد الخدمات وقراءة لافتاتها](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/04-enumeration.md) | تواصل مع الخدمة يدويا، واستخلص من استجاباتها تفاصيل مفيدة. |
-| 05 | [استطلاع خدمات HTTP ومخاطر النص الصريح](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/05-http-cleartext.md) | افحص خدمة HTTP، وتبيّن بنفسك خطورة البروتوكولات التي تنقل البيانات بنص صريح. |
-| 06 | [الاستطلاع عبر نظام أسماء النطاقات](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/06-dns.md) | استعلم عن أنواع مختلفة من السجلات، وافهم ما يكشفه نظام أسماء النطاقات من معلومات. |
+| 05 | [استطلاع خدمات HTTP ومخاطر النص الصريح](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/05-http-cleartext.md) | افحص خدمة HTTP، وتبين بنفسك خطورة البروتوكولات التي تنقل البيانات بنص صريح. |
+| 06 | [الاستطلاع بنظام أسماء النطاقات](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/06-dns.md) | استعلم عن أنواع مختلفة من السجلات، وافهم ما يكشفه نظام أسماء النطاقات من معلومات. |
 | 07 | [بروتوكول TLS والشهادات الرقمية](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/07-tls.md) | افحص خدمة تعمل ببروتوكول TLS واقرأ شهادتها، ثم احكم على مدى جدارتها بالثقة. |
-| 08 | [الجدار الناري على مستوى المضيف](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/08-firewall.md) | اقرأ قواعد الجدار الناري وافهم منطقها، وتعرّف على فكرة المنع الافتراضي. |
-| 09 | [تحليل حركة الشبكة ورصد الهجمات](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/09-traffic-analysis.md) | ميّز ملامح النشاط الشائع في حركة الشبكة الملتقطة، ومنها مسح المنافذ. |
-| 10 | [الكشف والتحصين](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/10-defense.md) | اربط الدروس السابقة بعضها ببعض لتكوّن طريقة تفكير المدافع وخطوات ثابتة تعيدها على أي مضيف. |
-| 11 | [خدمات UDP ولماذا تختبئ](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/11-udp.md) | افحص خدمة UDP وخاطبها وافهم لماذا يسهل تفويتها. |
-| 12 | [ربط النتائج للوصول](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/12-loot-chain.md) | اتبع أثرا من تسريب صغير إلى وصول حقيقي كما يجري التقييم الواقعي. |
-| 13 | [اقرأ الالتقاط كمحقق](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/13-pcap-forensics.md) | افتح ملف التقاط محفوظا وأعد بناء ما جرى من الحزم وحدها. |
-| 14 | [اعثر على الهجوم في السجلات](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/14-log-analysis.md) | اقرأ سجل مصادقة والتقط محاولة تخمين شاملة ومصدرها. |
-| 15 | [حصّن الباب الذي دخلت منه](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/15-ssh-hardening.md) | افهم الإعدادات التي تجعل خادم SSH صعب المهاجمة وشاهدها مطبقة. |
-| 16 | [قراءة ترويسات الأمان](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/16-security-headers.md) | اقرأ ترويسات استجابة HTTP التي تخبر المتصفح كيف يحمي مستخدميه، واكتشف الغائب منها. |
-| 17 | [الفحص بالبرامج النصية في nmap](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/17-nmap-scripts.md) | استخدم محرّك البرامج النصية في nmap لتستخرج عناوين الصفحات والشهادات ولافتات الخدمات في فحص واحد، واعرف البرامج النصية التي يمكن تشغيلها بأمان. |
+| 08 | [جدار الحماية على الجهاز](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/08-firewall.md) | اقرأ قواعد جدار الحماية وافهم منطقها، وتعرف على فكرة المنع الافتراضي. |
+| 09 | [تحليل حركة الشبكة ورصد الهجمات](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/09-traffic-analysis.md) | ميز ملامح النشاط الشائع في حركة الشبكة الملتقطة، ومنها مسح المنافذ. |
+| 10 | [الكشف والتحصين](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/10-defense.md) | اربط الدروس السابقة بعضها ببعض لتخرج منها بطريقة تفكير المدافع وخطوات ثابتة تعيدها على أي جهاز. |
+| 11 | [خدمات UDP ولماذا تغيب عن المسح](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/11-udp.md) | امسح خدمة UDP وخاطبها بنفسك، وافهم لماذا يسهل أن تفوتك. |
+| 12 | [من تسريب صغير إلى دخول كامل](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/12-loot-chain.md) | اتبع أثر تسريب صغير حتى تدخل النظام، كما يجري في التقييم الأمني الحقيقي. |
+| 13 | [اقرأ ملف الحزم بعين المحقق](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/13-pcap-forensics.md) | افتح ملف حزم محفوظا، واعرف ما جرى من الحزم وحدها. |
+| 14 | [ابحث عن الهجوم في السجلات](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/14-log-analysis.md) | اقرأ سجل الدخول، واستخرج منه هجوما تخمينيا ومصدره. |
+| 15 | [حصن الباب الذي دخلت منه](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/15-ssh-hardening.md) | تعرف على الإعدادات التي تصعب مهاجمة خادم SSH، وشاهدها مطبقة في المختبر. |
+| 16 | [قراءة ترويسات الأمان](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/16-security-headers.md) | اقرأ ترويسات استجابة HTTP التي تخبر المتصفح كيف يحمي مستخدميه، واعرف الغائب منها. |
+| 17 | [المسح بالبرامج النصية في nmap](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/17-nmap-scripts.md) | استخدم محرك البرامج النصية في nmap لتستخرج عناوين الصفحات والشهادات ولافتات الخدمات في مسح واحد، واعرف ما يمكنك تشغيله منها بأمان. |
 <!--/table-->
 
 ### الأمان
 
-ترتبط خدمات التدريب بعنوان الاسترجاع داخل المختبر فلا يصل إليها أحد من خارجه، ولذلك لا تنشر منافذها على شبكة حقيقية لأنها ضعيفة عمدا، واكتفِ بنشر منفذ SSH كما في ملف docker-compose.yml.
+خدمات التدريب ضعيفة عمدا، فلا تستقبل اتصالا إلا من داخل المختبر، ولا تنشر منافذها على شبكة حقيقية، ويكفيك منفذ SSH كما في ملف docker-compose.yml.
 
-الموقع https://shabakah.3li.info، والترخيص MIT، ومن تطوير علي العنزي.
+</div>
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+Shabakah is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a lesson is added or one of the tools changes, the commands are tried in the lab first, and the network chapter is then checked against them. It adds:
+
+- Exercises in packet capture, port scanning and firewall rules that readers solve on their own machine (chapter 8, Network and Cloud Security, Residency and Sovereignty)
+- A login record with a brute force attack in it, to follow from the first failure to the way in (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- A packet capture of a small incident, from which readers work out who scanned the server (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- The whole path from one small leak to a console login, as an attacker walks it (chapter 20, Offensive Security and Assurance)
+
+The [About page](https://shabakah.3li.info/about/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+مختبر «شبكة» يتدرب فيه طالب أمن الشبكات على جهازه، فيدخل إليه عبر SSH ويتدرج في دروسه مع مرشد يصحح إجاباته.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+حين يضاف إلى المختبر درس أو تتغير أداة من أدواته تجرب الأوامر فيه أولا، ثم يراجع عليها ما يقابلها في فصل الشبكات.
+
+- طريق كامل من تسريب صغير إلى دخول وحدة التحكم، كما يمشيه المهاجم (الفصل 2، التهديدات والمهاجمون)
+- تمارين على التقاط الحزم ومسح المنافذ وقواعد جدار الحماية يحلها القارئ على جهازه (الفصل 7، أمن الشبكات)
+- سجل دخول فيه هجوم تخميني يتتبعه القارئ من أول محاولة فاشلة إلى الدخول (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+- ملف حزم لحادثة صغيرة يعرف منه القارئ أي جهاز مسح الخادم (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+
+في [صفحة عن الأداة](https://shabakah.3li.info/about/ar/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
+
+## License
+
+MIT. See [LICENSE](LICENSE).

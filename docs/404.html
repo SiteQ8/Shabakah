@@ -15,12 +15,12 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--paper);color:var(--ink);font-family:'Readex Pro',system-ui,sans-serif}
 .card{width:100%;max-width:560px}
-pre{margin:0;padding:18px;background:var(--night);color:#DCE5FA;border-radius:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;line-height:1.6;white-space:pre-wrap;direction:ltr;text-align:left}
+pre{margin:0;padding:18px;background:var(--night);color:#DCE5FA;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;line-height:1.6;white-space:pre-wrap;direction:ltr;text-align:left}
 .r{color:#FF9B8F}.d{opacity:.65}
-h1{font-size:1.7rem;font-weight:600;margin:28px 0 6px}
+h1,h2{font-size:1.7rem;font-weight:600;line-height:1.4;margin:28px 0 6px}
 p{color:var(--ink-2);margin:0 0 6px;line-height:1.8}
 .ar{direction:rtl;text-align:right;margin-top:18px}
-a.btn{display:inline-block;margin-top:22px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;padding:12px 20px;border-radius:10px}
+a.btn{display:inline-flex;align-items:center;gap:16px;min-height:50px;margin-top:28px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;padding:6px 22px;border-radius:4px}
 a.btn:hover{background:#1C4BC2}
 a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 </style>
@@ -31,13 +31,13 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <span class="r">HTTP/2 404</span>
 <span class="d">$ netsec lesson 404</span>
 No lesson with that number.</pre>
-  <h1>Nothing listens on this path.</h1>
-  <p>The page you asked for does not exist. The lab itself is one step away.</p>
+  <h1>Nothing listens on this path</h1>
+  <p>The page you asked for does not exist. The home page has the lab and everything about it.</p>
   <div class="ar" lang="ar">
-    <h1>لا شيء يستمع على هذا المسار.</h1>
-    <p>الصفحة التي طلبتها غير موجودة، فعد إلى الصفحة الرئيسية لتصل إلى المختبر.</p>
+    <h2>لا شيء يستمع على هذا المسار</h2>
+    <p>الصفحة التي طلبتها غير موجودة، وفي الصفحة الرئيسية المختبر وكل ما يتصل به.</p>
   </div>
-  <a class="btn" href="/">Back to Shabakah | العودة إلى شبكة</a>
+  <a class="btn" href="/"><span lang="ar" dir="rtl">الصفحة الرئيسية</span> <span lang="en">Home page</span></a>
 </main>
 </body>
 </html>

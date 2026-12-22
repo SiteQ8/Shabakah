@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shabakah (شبكة): a network security lab you SSH into</title>
-<meta name="description" content="Shabakah is an isolated Docker lab you SSH into to learn network security by doing: 17 hands on lessons, 6 live practice services, a 6 flag capture the flag hunt, achievements, and a guide that checks your answers. English and Arabic.">
+<meta name="description" content="A network security lab in Docker that you SSH into: 17 hands on lessons, 6 practice services, 6 hidden flags and a guide that checks your answers, in English and Arabic.">
 <meta name="theme-color" content="#EEF2F8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shabakah (شبكة): a network security lab you SSH into">
-<meta property="og:description" content="17 lessons, 6 live practice services, a capture the flag hunt, and a guide that checks your work. English and Arabic.">
+<meta property="og:description" content="17 lessons, 6 practice services, 6 hidden flags and a guide that checks your answers, in English and Arabic.">
 <meta property="og:url" content="https://shabakah.3li.info/">
 <link rel="canonical" href="https://shabakah.3li.info/">
 <link rel="alternate" hreflang="en" href="https://shabakah.3li.info/?lang=en">
@@ -22,7 +22,7 @@
 <meta property="og:locale:alternate" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shabakah (شبكة): a network security lab you SSH into">
-<meta name="twitter:description" content="17 lessons, 6 live practice services, a capture the flag hunt, and a guide that checks your work. English and Arabic.">
+<meta name="twitter:description" content="17 lessons, 6 practice services, 6 hidden flags and a guide that checks your answers, in English and Arabic.">
 <meta name="twitter:image" content="https://shabakah.3li.info/og.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Shabakah","alternateName":"شبكة",
@@ -39,259 +39,250 @@
 <style>
 :root{
   --paper:#EEF2F8; --sheet:#FFFFFF; --tint:#E3E9F4;
-  --ink:#0A1F4D; --ink-2:#34477A; --ink-3:#56668F;
-  --blue:#0033A0; --blue-2:#1C4BC2; --blue-soft:#D6E0F5;
-  --wire:#93A7D2; --rule:#CCD6EA;
-  --led:#12B76A; --led-off:#B7C3DD; --amber:#9A5B00;
-  --night:#0A1F4D; --night-ink:#DCE5FA;
+  --ink:#0A1F4D; --ink-2:#34477A; --ink-3:#51618A;
+  --blue:#0033A0; --blue-2:#1C4BC2; --blue-soft:#D6E0F5; --on-blue:#FFFFFF; --on-blue-2:#D6E0F5;
+  --wire:#93A7D2; --rule:#CCD6EA; --amber:#8A5000;
+  --night:#0A1F4D; --night-ink:#DCE5FA; --night-rule:#4A5D8C;
   --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
   --font:"Readex Pro", system-ui, sans-serif;
   --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;font-weight:350;-webkit-font-smoothing:antialiased}
 main[lang="ar"]{line-height:1.9}
-a{color:var(--blue)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.28em}
 a:hover{color:var(--blue-2)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid var(--blue-2);outline-offset:3px}
 code,pre{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
-code{font-size:.88em;background:var(--blue-soft);color:var(--ink);padding:1px 6px;border-radius:5px}
-pre{margin:0;background:var(--night);color:var(--night-ink);padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:.86rem;line-height:1.6;text-align:left}
-h1,h2,h3,h4{margin:0;font-weight:600;color:var(--ink);text-wrap:balance}
-h2{font-size:clamp(1.75rem,1.2rem + 2vw,2.5rem);line-height:1.15;letter-spacing:-.015em}
-main[lang="ar"] h2{letter-spacing:0;line-height:1.4}
-h3{font-size:1.08rem;line-height:1.35}
-p{margin:0}
+code{font-size:.9em}
+pre{margin:0;background:var(--night);color:var(--night-ink);padding:16px 18px;border-radius:4px;overflow-x:auto;font-size:.875rem;line-height:1.65;text-align:left}
+h1,h2,h3{margin:0;font-weight:600;color:var(--ink);text-wrap:balance}
+h1,h2{overflow-wrap:break-word;min-width:0}
+h2{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.375rem);line-height:1.2;letter-spacing:-.015em}
+main[lang="ar"] h2{letter-spacing:0;line-height:1.45}
+h3{font-size:1.125rem;line-height:1.4}
+p{margin:0;text-wrap:pretty}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-section{padding:96px 0}
+section{padding:88px 0}
 section.tint{background:var(--tint)}
-.lead{font-size:1.1rem;color:var(--ink-2);max-width:60ch;margin-top:14px}
-.muted{color:var(--ink-3);font-size:.95rem}
+.lead{font-size:1.125rem;color:var(--ink-2);max-width:58ch;margin-top:16px}
 
 /* header */
-header{position:sticky;top:0;z-index:10;background:rgba(238,242,248,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand svg{height:26px;width:auto;display:block}
-.brand-rule{width:1px;height:24px;background:var(--rule)}
-.brand b{font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
-nav{display:flex;align-items:center;gap:22px}
-.navlink{color:var(--ink-2);text-decoration:none;font-size:.95rem}
-.navlink:hover{color:var(--blue)}
-.lang{display:flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--sheet)}
-.lang button{font:inherit;font-size:.85rem;border:0;background:none;color:var(--ink-2);padding:4px 12px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.brand svg{height:28px;width:auto;display:block}
+.brand b{font-weight:600;font-size:1.0625rem}
+nav{display:flex;align-items:center;gap:24px}
+.navlink,.lang button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:.9375rem;color:var(--ink-2);text-decoration:none;cursor:pointer}
+.navlink:hover,.lang button:hover{color:var(--blue);text-decoration:underline}
+.lang button[aria-pressed="true"]{display:none}
+.lang button{color:var(--blue)}
 
 /* buttons */
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:500;text-decoration:none;transition:transform 160ms var(--ease-out),background-color 150ms ease}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:var(--blue-2);color:#fff}
-.btn-quiet{color:var(--blue);border:1px solid var(--wire)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:6px 24px;border:1px solid var(--blue);border-radius:4px;font-weight:500;text-decoration:none;transition:transform 160ms var(--ease-out),background-color 150ms ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--blue);color:var(--on-blue)}
+.btn-primary:hover{background:var(--blue-2);color:var(--on-blue)}
+.btn-quiet{color:var(--blue)}
 .btn-quiet:hover{background:var(--sheet)}
 
 /* hero */
-.hero{padding:72px 0 8px}
+.hero{padding:64px 0 80px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
-.hero h1{font-size:clamp(2.4rem,1.4rem + 4vw,4.1rem);line-height:1.04;letter-spacing:-.03em;font-weight:600}
-main[lang="ar"] .hero h1{letter-spacing:0;line-height:1.3}
-.hero .lead{margin-top:22px}
+.hero h1{font-size:clamp(2.25rem,1.4rem + 3.6vw,3.875rem);line-height:1.08;letter-spacing:-.03em}
+main[lang="ar"] .hero h1{letter-spacing:0;line-height:1.35}
+.hero .lead{margin-top:24px}
 
-/* the lab map */
-.map{margin:0}
-.map-row{display:grid;grid-template-columns:auto minmax(48px,1fr) minmax(0,3.2fr);align-items:center}
+/* the lab: your computer, the wire and the ports behind it */
+.map{margin:0;min-width:0}
+.map-row{display:grid;grid-template-columns:auto minmax(56px,1fr) minmax(0,3.7fr);align-items:center}
 .node-you{display:grid;justify-items:center;gap:6px;text-align:center}
-.node-you svg{width:56px;height:42px}
-.node-you svg rect,.node-you svg path{fill:var(--sheet);stroke:var(--ink);stroke-width:2}
-.node-you b{font-size:.9rem;font-weight:500}
-.node-you code{font-size:.72rem}
-.wire{position:relative;height:2px;background:var(--wire);margin:0 10px}
-.wire span{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.75rem;color:var(--ink-3)}
-.packet{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--blue);opacity:0}
-.js .packet{animation:packet 1100ms var(--ease-out) 300ms 2 both}
-@keyframes packet{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
-.box{background:var(--sheet);border:1.5px solid var(--ink);border-radius:16px;padding:18px}
-.box-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:14px}
-.box-head b{font-weight:600}
-.box-head span{font-size:.82rem;color:var(--ink-3)}
-.ports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:ltr}
-.port{font:inherit;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);transition:border-color 150ms ease,background-color 150ms ease,transform 160ms var(--ease-out)}
-.port:active{transform:scale(.97)}
-.port:hover{border-color:var(--wire)}
-.port[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.port .led{grid-row:1/3;width:9px;height:9px;border-radius:50%;background:var(--led);box-shadow:0 0 0 3px rgba(18,183,106,.18)}
-.js .port .led{animation:led 260ms ease-out both;animation-delay:calc(1500ms + var(--i) * 90ms)}
-@keyframes led{from{background:var(--led-off);box-shadow:none}to{background:var(--led)}}
-.port .pn{font-family:var(--mono);font-weight:600;font-size:.95rem}
-.port .pp{display:none}
-.port .pname{grid-column:2;font-size:.74rem;line-height:1.3;opacity:.85}
-main[lang="ar"] .port .pname{direction:rtl;text-align:left}
-.pdetail{margin-top:16px;padding-top:16px;border-top:1px dashed var(--rule)}
-.js .pdetail[hidden]{display:none}
-.pdetail.swap{animation:swap 220ms var(--ease-out)}
-@keyframes swap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.pdetail h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.pdetail h3 code{font-size:.75rem;font-weight:500}
-.pdetail > p{color:var(--ink-2);font-size:.95rem;margin-top:6px}
-.pmeta{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
-.pmeta h4{font-size:.8rem;font-weight:500;color:var(--ink-3);margin-bottom:6px}
-.lchips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:flex-start}
-main[lang="ar"] .lchips{justify-content:flex-end}
-.lchips a{font-family:var(--mono);font-size:.8rem;text-decoration:none;border:1px solid var(--wire);border-radius:6px;padding:1px 7px}
-.lchips a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
-.pmeta ul{list-style:none;margin:0;padding:0;font-size:.9rem}
-.pmeta li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
-.pmeta li span{color:var(--amber);font-weight:500;white-space:nowrap}
-.map figcaption{font-size:.85rem;color:var(--ink-3);margin-top:12px;text-align:end}
-
-/* spec plate */
-.plate{display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px;border:1.5px solid var(--ink);border-radius:14px;background:var(--sheet);overflow:hidden}
-.plate > div{padding:18px 20px;border-inline-start:1px solid var(--rule)}
-.plate > div:first-child{border-inline-start:0}
-.plate b{display:block;font-size:2rem;line-height:1.1;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
-.plate span{font-size:.9rem;color:var(--ink-2)}
-
-/* steps: a real sequence, joined by one wire */
-.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:step;position:relative}
-.steps li{counter-increment:step;position:relative;padding-top:52px}
-.steps li::before{content:counter(step);position:absolute;top:0;inset-inline-start:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sheet);border:1.5px solid var(--blue);color:var(--blue);font-weight:600;z-index:1}
-.steps li::after{content:"";position:absolute;top:18px;inset-inline-start:36px;inset-inline-end:-28px;height:1.5px;background:var(--wire)}
-.steps li:last-child::after{display:none}
-.steps p{color:var(--ink-2);margin:6px 0 14px}
+.node-you svg{width:56px;height:42px;fill:var(--sheet);stroke:var(--ink);stroke-width:2}
+.node-you b{font-size:.9375rem;font-weight:500}
+.node-you code{font-size:.8125rem;color:var(--ink-2)}
+.wire{position:relative;height:2px;background:var(--wire);margin:0 12px}
+.wire::before,.wire::after{content:"";position:absolute;top:-3px;width:8px;height:8px;background:var(--blue)}
+.wire::before{inset-inline-start:0}
+.wire::after{inset-inline-end:0}
+.wire span{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:.875rem;line-height:1.2;color:var(--ink-3)}
+.box{background:var(--sheet);border:1.5px solid var(--ink);border-radius:4px;padding:20px}
+.box-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding-bottom:14px}
+.box-head b{font-weight:600;font-size:1.0625rem}
+.box-head span{font-size:.875rem;color:var(--ink-3)}
+.ports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.port{font:inherit;display:grid;align-content:start;gap:2px;text-align:start;background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:10px 12px;cursor:pointer;color:var(--ink);transition:background-color 150ms ease,border-color 150ms ease}
+.port:hover{border-color:var(--blue)}
+.port b{font-weight:600;font-size:1.0625rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.port span{font-size:.8125rem;line-height:1.4;color:var(--ink-2)}
+.port[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.port[aria-selected="true"] span{color:var(--on-blue-2)}
+.pdetail{min-height:246px;margin-top:18px;padding-top:18px;border-top:1px solid var(--rule)}
+.pdetail[hidden]{display:none}
+.pdetail h2,main[lang="ar"] .pdetail h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:1.125rem;line-height:1.4;letter-spacing:0}
+.pdetail h2 code{font-size:.875rem;font-weight:400;color:var(--ink-3)}
+.pdetail > p{color:var(--ink-2);font-size:.9375rem;margin-top:4px}
+.pmeta{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:16px 24px;margin-top:16px;font-size:.9375rem}
+.pmeta h3{font-size:.875rem;font-weight:400;color:var(--ink-3);margin-bottom:4px}
+.pmeta p{color:var(--ink-2)}
+.lnums{display:flex;flex-wrap:wrap;gap:2px 14px}
+.lnums a{display:inline-flex;align-items:center;min-height:32px;font-variant-numeric:tabular-nums}
+.pmeta ul{list-style:none;margin:0;padding:0}
+.pmeta li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:3px 0}
+.pmeta li span{color:var(--amber);white-space:nowrap}
+.map figcaption{font-size:.875rem;color:var(--ink-3);margin-top:12px;text-align:end}
 
 /* screens */
-.shots{margin-top:36px}
-.shot-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.shot-tabs button{font:inherit;font-size:.92rem;border:1px solid var(--wire);background:transparent;color:var(--ink-2);padding:6px 14px;border-radius:999px;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 150ms ease}
-.shot-tabs button:active{transform:scale(.97)}
-.shot-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.shot-stage{margin-top:18px;background:var(--night);border-radius:16px;padding:14px;max-height:560px;overflow:auto}
-.shot-stage img{display:block;width:100%;height:auto;border-radius:8px;transition:opacity 200ms ease}
-.shot-cap{margin-top:12px;color:var(--ink-3);font-size:.92rem}
+.shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:40px;align-items:start;margin-top:40px}
+.shot-tabs{display:grid;border-top:1px solid var(--wire)}
+.shot-tabs button{font:inherit;display:grid;gap:2px;text-align:start;padding:14px 16px;border:0;border-bottom:1px solid var(--wire);background:none;color:var(--ink);cursor:pointer}
+.shot-tabs b{font-weight:500}
+.shot-tabs span{font-size:.9375rem;line-height:1.5;color:var(--ink-2)}
+main[lang="ar"] .shot-tabs span{line-height:1.7}
+.shot-tabs button:hover{background:var(--paper)}
+.shot-tabs button[aria-selected="true"]{background:var(--sheet)}
+.shot-stage{background:var(--night);border-radius:4px;height:564px;overflow:auto}
+.shot-stage img{display:block;width:100%;height:auto}
+.shot-cap{display:none}
 
-/* split sections */
+/* two columns: what the part is about, and the part itself */
 .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:start}
-.split-head{position:sticky;top:96px}
+.split-head{position:sticky;top:108px}
 
-/* lessons as a route */
-.lessons{position:relative}
-.lessons::before{content:"";position:absolute;top:18px;bottom:18px;inset-inline-start:17px;width:1.5px;background:var(--wire)}
-.lrow{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:16px;align-items:start;padding:12px 0;scroll-margin-top:90px}
-.lrow .lid{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sheet);border:1.5px solid var(--blue);color:var(--blue);font-weight:600;font-size:.85rem;font-variant-numeric:tabular-nums;z-index:1}
-.lrow .lt{font-weight:500;line-height:1.4;padding-top:6px}
-.lrow .ld{display:block;font-weight:350;color:var(--ink-2);font-size:.94rem;margin-top:2px}
-.lrow .lmeta{font-size:.8rem;color:var(--ink-3);padding-top:8px;white-space:nowrap}
-.lrow:target .lid{background:var(--blue);color:#fff}
+/* lessons, in the order they are taken */
+.lessons,.starts{position:relative}
+.lessons::before,.starts::before{content:"";position:absolute;top:18px;bottom:18px;inset-inline-start:17px;width:2px;background:var(--wire)}
+.lrow{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:18px;align-items:start;padding:12px 0;scroll-margin-top:90px}
+.lid,.starts > li::before{width:36px;height:36px;display:grid;place-items:center;background:var(--sheet);border:2px solid var(--blue);border-radius:3px;color:var(--blue);font-weight:600;font-size:.9375rem;line-height:1;font-variant-numeric:tabular-nums}
+.lt{font-weight:500;line-height:1.45;padding-top:5px}
+main[lang="ar"] .lt{line-height:1.7;padding-top:2px}
+.lt a{color:var(--ink);text-decoration-color:var(--wire)}
+.lt a:hover{color:var(--blue);text-decoration-color:currentColor}
+.ld{display:block;font-weight:350;color:var(--ink-2);font-size:.9375rem;margin-top:2px}
+.lmeta{font-size:.875rem;color:var(--ink-3);padding-top:6px;white-space:nowrap}
+.lrow:target .lid{background:var(--blue);color:var(--on-blue)}
 
-/* scoreboard */
-.board{width:100%;border-collapse:separate;border-spacing:0;background:var(--sheet);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden}
-.board th{white-space:nowrap;font-size:.82rem;font-weight:500;color:var(--ink-3);text-align:start;padding:12px 18px;border-bottom:1px solid var(--rule)}
-.board td{padding:14px 18px;border-bottom:1px solid var(--rule);vertical-align:top}
+/* the flags */
+.board{width:100%;border-collapse:collapse}
+.board th{white-space:nowrap;font-size:.875rem;font-weight:400;color:var(--ink-3);text-align:start;padding:0 0 10px;border-bottom:1.5px solid var(--ink)}
+.board td{padding:14px 0;border-bottom:1px solid var(--wire);vertical-align:top}
+.board td:not(:first-child),.board th:not(:first-child){padding-inline-start:28px}
 .board td b{display:block;font-weight:500}
-.board td span{display:block;color:var(--ink-2);font-size:.9rem;margin-top:2px}
-.board .num{text-align:end;font-weight:600;color:var(--amber);white-space:nowrap;font-variant-numeric:tabular-nums}
-.board th:last-child{text-align:end}
-.board .total td{border-bottom:0;background:var(--blue);color:#fff;font-weight:500}
-.board .total .num{color:#fff}
+.board td span{display:block;color:var(--ink-2);font-size:.9375rem;margin-top:2px}
+.board .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.board th:last-child,.board td:last-child{text-align:end}
+.board .pts{font-weight:600;color:var(--amber)}
+.board .total td{border-bottom:0;font-weight:600}
 
-/* features */
-.feats{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:36px 40px}
-.feats dt{font-weight:600;font-size:1.08rem}
-.feats dd{margin:6px 0 0;color:var(--ink-2)}
-
-/* tools */
-.tools{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;margin-top:40px}
-.tools h3{margin-bottom:16px}
-.toollist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
-main[lang="ar"] .toollist{justify-content:flex-end}
-.toollist li{font-family:var(--mono);font-size:.86rem;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:5px 11px}
+/* tools and commands */
+.tools{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;margin-top:40px}
+.tools h3{margin-bottom:14px}
+.toollist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0 16px}
+.toollist li{font-family:var(--mono);font-size:.9375rem;padding:6px 0}
 .cmds{width:100%;border-collapse:collapse}
-.cmds td{padding:9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-.cmds td:first-child{padding-inline-end:20px;white-space:nowrap}
+.cmds td{padding:10px 0;border-top:1px solid var(--rule);vertical-align:top}
+.cmds td:first-child{padding-inline-end:24px;white-space:nowrap}
 .cmds td:last-child{color:var(--ink-2)}
 
-/* start */
-.starts h3{margin:0 0 10px}
-.starts h3 + .copywrap{margin-bottom:28px}
+/* running it */
+.starts{list-style:none;margin:0;padding:0;counter-reset:step}
+.starts > li{position:relative;counter-increment:step;padding-inline-start:60px;padding-bottom:36px}
+.starts > li:last-child{padding-bottom:0}
+.starts > li::before{content:counter(step);position:absolute;top:0;inset-inline-start:0}
+.starts h3{padding-top:4px;margin-bottom:12px}
+.starts p{margin:12px 0;color:var(--ink-2);font-size:1rem}
+.starts li p:last-child{margin-bottom:0}
 .copywrap{position:relative}
-.copybtn{position:absolute;top:10px;right:10px;font:inherit;font-size:.8rem;border:1px solid rgba(220,229,250,.35);background:transparent;color:var(--night-ink);border-radius:7px;padding:3px 10px;cursor:pointer;transition:transform 160ms var(--ease-out)}
-.copybtn:active{transform:scale(.97)}
-.copywrap pre{padding-right:76px}
+.copybtn{position:absolute;top:9px;right:9px;min-height:32px;font:inherit;font-size:.875rem;line-height:1.2;border:1px solid var(--night-rule);background:var(--night);color:var(--night-ink);border-radius:3px;padding:4px 12px;cursor:pointer}
+.copybtn:hover{border-color:var(--night-ink)}
+.copybtn:focus-visible{outline-color:var(--on-blue)}
+.copywrap pre{padding-right:92px}
 
-/* faq */
+/* questions */
 .faq details{border-bottom:1px solid var(--rule)}
 .faq details:first-child{border-top:1px solid var(--rule)}
-.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--blue);font-weight:400;font-size:1.3rem;line-height:1;transition:transform 200ms var(--ease-out)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 0 20px;color:var(--ink-2);max-width:62ch}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.faq details[open] summary::after{margin-top:6px;transform:rotate(225deg)}
+.faq details p{padding:0 0 22px;color:var(--ink-2);max-width:62ch}
 
-footer{padding:36px 0;border-top:1px solid var(--rule)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.9rem;color:var(--ink-3)}
+footer{padding:32px 0;border-top:1px solid var(--rule)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.9375rem;color:var(--ink-2)}
 
 /* tablet */
 @media (max-width:980px){
-  .hero-grid,.split,.tools{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero-grid,.split,.tools,.shots{grid-template-columns:minmax(0,1fr);gap:40px}
+  .shots{gap:20px}
   .split-head{position:static}
-  .plate{grid-template-columns:repeat(3,1fr)}
-  .plate > div:nth-child(4){border-inline-start:0}
-  .plate > div:nth-child(n+4){border-top:1px solid var(--rule)}
+  .shot-tabs{display:flex;flex-wrap:wrap;gap:0 4px;border-top:0;border-bottom:1px solid var(--wire)}
+  .shot-tabs button{padding:10px 12px;border-bottom:0}
+  .shot-tabs span{display:none}
+  .shot-cap{display:block;color:var(--ink-2);font-size:.9375rem;margin-top:-4px}
+  .shot-stage{height:auto;max-height:560px}
 }
 /* phone */
 @media (max-width:640px){
   body{font-size:16px}
-  section{padding:64px 0}
+  section{padding:56px 0}
   .wrap{padding:0 16px}
-  .hero{padding:40px 0 40px}
-  nav .navlink{display:none}
-  .map-row{grid-template-columns:1fr;justify-items:center}
-  .wire{width:2px;height:56px;margin:8px 0}
-  .wire span{bottom:auto;top:50%;left:14px;transform:translateY(-50%)}
-  main[lang="ar"] .wire span{left:auto;right:14px}
-  .js .packet{animation-name:packet-v;left:-4px}
-  @keyframes packet-v{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 10px);opacity:0}}
-  .box{width:100%}
+  .hero{padding:40px 0 48px}
+  .bar{min-height:60px}
+  .brand{gap:10px}
+  nav{gap:18px}
+  nav .part{display:none}
+  .lead{font-size:1.0625rem}
+  .btn{flex:1 1 auto}
+  .map-row{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .wire{width:2px;height:44px;margin:12px 0}
+  .wire::before,.wire::after{left:-3px;right:auto}
+  .wire::before{top:0}
+  .wire::after{top:auto;bottom:0}
+  .wire span{bottom:auto;top:50%;left:16px;transform:translateY(-50%)}
+  main[lang="ar"] .wire span{left:auto;right:16px}
+  .box{width:100%;padding:16px}
   .ports{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pmeta{grid-template-columns:1fr}
-  .plate{grid-template-columns:repeat(2,1fr)}
-  .plate > div{border-inline-start:0;border-top:1px solid var(--rule)}
-  .plate > div:nth-child(2n){border-inline-start:1px solid var(--rule)}
-  .plate > div:nth-child(-n+2){border-top:0}
-  .plate > div:last-child{grid-column:1/-1}
-  .steps{grid-template-columns:minmax(0,1fr);gap:8px}
-  .steps li{padding-top:0;padding-inline-start:54px;padding-bottom:24px}
-  .steps li::after{top:36px;bottom:0;inset-inline-start:17px;inset-inline-end:auto;width:1.5px;height:auto}
-  .steps li:last-child::after{display:none}
-  .feats{grid-template-columns:1fr;gap:24px}
-  .lrow{grid-template-columns:36px minmax(0,1fr)}
-  .lrow .lmeta{grid-column:2;padding-top:0}
-  .board th:nth-child(2),.board td:nth-child(2){display:none}
-  .board td,.board th{padding:12px 14px}
+  .pdetail{min-height:0}
+  .pmeta{grid-template-columns:minmax(0,1fr)}
+  .map figcaption{text-align:start}
+  .lrow{grid-template-columns:36px minmax(0,1fr);gap:2px 14px}
+  .lmeta{grid-column:2;padding-top:0}
+  .starts > li{padding-inline-start:50px}
+  .copywrap{background:var(--night);border-radius:4px}
+  .copybtn{position:static;display:block;margin:0 0 0 auto;border-width:0 0 1px 1px;border-radius:0 4px 0 3px}
+  .copywrap pre{padding:8px 18px 16px}
+  .board td:not(:first-child),.board th:not(:first-child){padding-inline-start:16px}
+  .cmds tr{display:block;padding:10px 0;border-top:1px solid var(--rule)}
+  .cmds td{display:block;padding:0;border:0}
   .cmds td:first-child{white-space:normal}
 }
+@media (max-width:360px){
+  .brand b{display:none}
+}
 @media (prefers-reduced-motion:reduce){
-  .js .packet,.js .port .led,.pdetail.swap{animation:none}
-  .packet{opacity:0}
   *{transition-duration:0ms !important}
 }
 </style>
 <script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
 <header><div class="wrap bar">
-  <a class="brand" href="#" aria-label="Shabakah">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 90" aria-hidden="true"><path fill="#0033A0" d="M10 0h40v10h-40zM100 0h10v10h-10zM40 10h10v10h-10zM0 20h10v10h-10zM20 20h10v10h-10zM40 20h10v10h-10zM90 20h10v10h-10zM110 20h10v10h-10zM40 30h10v10h-10zM0 40h30v10h-30zM40 40h10v10h-10zM60 40h10v10h-10zM80 40h10v10h-10zM100 40h10v10h-10zM120 40h10v10h-10zM0 50h10v10h-10zM20 50h10v10h-10zM40 50h10v10h-10zM60 50h10v10h-10zM80 50h10v10h-10zM100 50h10v10h-10zM120 50h10v10h-10zM0 60h130v10h-130zM60 80h10v10h-10z"/></svg><i class="brand-rule"></i><b>Shabakah</b>
+  <a class="brand" href="./" aria-label="Shabakah">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 90" aria-hidden="true"><path fill="#0033A0" d="M10 0h40v10h-40zM100 0h10v10h-10zM40 10h10v10h-10zM0 20h10v10h-10zM20 20h10v10h-10zM40 20h10v10h-10zM90 20h10v10h-10zM110 20h10v10h-10zM40 30h10v10h-10zM0 40h30v10h-30zM40 40h10v10h-10zM60 40h10v10h-10zM80 40h10v10h-10zM100 40h10v10h-10zM120 40h10v10h-10zM0 50h10v10h-10zM20 50h10v10h-10zM40 50h10v10h-10zM60 50h10v10h-10zM80 50h10v10h-10zM100 50h10v10h-10zM120 50h10v10h-10zM0 60h130v10h-130zM60 80h10v10h-10z"/></svg><b>Shabakah</b>
   </a>
   <nav>
-    <a class="navlink" href="#lessons" data-nav="lessons" data-en="Lessons" data-ar="الدروس">Lessons</a>
-    <a class="navlink" href="#ctf" data-nav="ctf" data-en="Flags" data-ar="التحديات">Flags</a>
-    <a class="navlink" href="#screens" data-nav="screens" data-en="Screens" data-ar="معاينة">Screens</a>
-    <a class="navlink" href="#start" data-nav="start" data-en="Get started" data-ar="ابدأ">Get started</a>
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ar" aria-pressed="false">عربي</button></div>
+    <a class="navlink part" href="#screens" data-nav="screens" data-en="Screens" data-ar="الشاشات">Screens</a>
+    <a class="navlink part" href="#lessons" data-nav="lessons" data-en="Lessons" data-ar="الدروس">Lessons</a>
+    <a class="navlink part" href="#ctf" data-nav="ctf" data-en="Flags" data-ar="التحديات">Flags</a>
+    <a class="navlink part" href="#start" data-nav="start" data-en="Run it" data-ar="التشغيل">Run it</a>
+    <a class="navlink sq-l" href="about/"><span data-l="ar" lang="ar">عن المختبر</span><span data-l="en" lang="en">About</span></a>
+    <button type="button" class="navlink sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button></div>
   </nav>
 </div></header>
 
@@ -299,129 +290,118 @@ footer{padding:36px 0;border-top:1px solid var(--rule)}
 
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <h1>A network security lab you SSH into.</h1>
-    <p class="lead">Shabakah runs on your own machine as one isolated Docker image. You start it, you SSH in, and a bilingual guide walks you through <!--n:lessons-->17<!--/n--> hands on lessons against real services running inside it. Every challenge is checked live, so you learn by doing, not by reading.</p>
-    <div class="cta"><a class="btn btn-primary" href="#start">Get started</a><a class="btn btn-quiet" href="https://github.com/SiteQ8/Shabakah">Source on GitHub</a></div>
+    <h1>A network security lab you SSH into</h1>
+    <p class="lead">Shabakah runs on your own machine as one Docker image. You log in over SSH, and a guide in English and Arabic takes you through <!--n:lessons-->17<!--/n--> hands on lessons against services that run inside the lab. Each one ends with a challenge, and the guide checks your answer on the spot.</p>
+    <div class="cta"><a class="btn btn-primary" href="#start">Run the lab</a><a class="btn btn-quiet" href="https://github.com/SiteQ8/Shabakah">Code on GitHub</a></div>
   </div>
   <figure class="map" data-map>
   <div class="map-row">
-    <div class="node-you"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="7" y="3" width="34" height="23" rx="3"/><path d="M2 31h44"/></svg><b>Your computer</b><code>ssh -p 2222</code></div>
-    <div class="wire" aria-hidden="true"><span>SSH on port 22</span><i class="packet"></i></div>
+    <div class="node-you"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="7" y="3" width="34" height="23"/><path d="M2 31h44"/></svg><b>Your computer</b><code>ssh -p 2222</code></div>
+    <div class="wire" aria-hidden="true"><span>SSH</span></div>
     <div class="box">
       <div class="box-head"><b>Shabakah lab</b><span>with the netsec guide</span></div>
       <div class="ports" role="tablist" aria-label="Practice services">
-        <button type="button" class="port" role="tab" id="t-8080" aria-controls="p-8080" aria-selected="true" style="--i:0"><i class="led"></i><span class="pn">8080</span><span class="pp">tcp</span><span class="pname">Cleartext web</span></button>
-        <button type="button" class="port" role="tab" id="t-8443" aria-controls="p-8443" aria-selected="false" style="--i:1"><i class="led"></i><span class="pn">8443</span><span class="pp">tcp</span><span class="pname">TLS web</span></button>
-        <button type="button" class="port" role="tab" id="t-9000" aria-controls="p-9000" aria-selected="false" style="--i:2"><i class="led"></i><span class="pn">9000</span><span class="pp">tcp</span><span class="pname">Enumeration service</span></button>
-        <button type="button" class="port" role="tab" id="t-2323" aria-controls="p-2323" aria-selected="false" style="--i:3"><i class="led"></i><span class="pn">2323</span><span class="pp">tcp</span><span class="pname">Cleartext console</span></button>
-        <button type="button" class="port" role="tab" id="t-5353" aria-controls="p-5353" aria-selected="false" style="--i:4"><i class="led"></i><span class="pn">5353</span><span class="pp">udp</span><span class="pname">Lab DNS resolver</span></button>
-        <button type="button" class="port" role="tab" id="t-9001" aria-controls="p-9001" aria-selected="false" style="--i:5"><i class="led"></i><span class="pn">9001</span><span class="pp">udp</span><span class="pname">UDP banner service</span></button>
+        <button type="button" class="port" role="tab" id="t-8080" aria-controls="p-8080" aria-selected="true"><b>8080</b><span>Cleartext web</span></button>
+        <button type="button" class="port" role="tab" id="t-8443" aria-controls="p-8443" aria-selected="false"><b>8443</b><span>TLS web</span></button>
+        <button type="button" class="port" role="tab" id="t-9000" aria-controls="p-9000" aria-selected="false"><b>9000</b><span>Enumeration service</span></button>
+        <button type="button" class="port" role="tab" id="t-2323" aria-controls="p-2323" aria-selected="false"><b>2323</b><span>Cleartext console</span></button>
+        <button type="button" class="port" role="tab" id="t-5353" aria-controls="p-5353" aria-selected="false"><b>5353</b><span>Lab DNS resolver</span></button>
+        <button type="button" class="port" role="tab" id="t-9001" aria-controls="p-9001" aria-selected="false"><b>9001</b><span>UDP service</span></button>
       </div>
-      <div class="pdetail" role="tabpanel" id="p-8080" aria-labelledby="t-8080"><h3>Cleartext web <code>tcp 8080</code></h3><p>An HTTP service with a telling banner, hidden paths, and a page it should never expose.</p><div class="pmeta"><div><h4>Lessons that use it</h4><div class="lchips"><a href="#l-02">02</a><a href="#l-03">03</a><a href="#l-04">04</a><a href="#l-05">05</a><a href="#l-12">12</a><a href="#l-16">16</a><a href="#l-17">17</a></div></div><div><h4>Flags hidden here</h4><ul><li>Recon rookie<span>10 pt</span></li><li>Source reader<span>10 pt</span></li><li>Left the door open<span>20 pt</span></li></ul></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-8443" aria-labelledby="t-8443"><h3>TLS web <code>tcp 8443</code></h3><p>The same service over TLS, with a self signed certificate to inspect and reason about.</p><div class="pmeta"><div><h4>Lessons that use it</h4><div class="lchips"><a href="#l-02">02</a><a href="#l-03">03</a><a href="#l-07">07</a><a href="#l-16">16</a><a href="#l-17">17</a></div></div><div><h4>Flags hidden here</h4><ul><li>Hidden in plain sight<span>20 pt</span></li></ul></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-9000" aria-labelledby="t-9000"><h3>Enumeration service <code>tcp 9000</code></h3><p>A raw TCP service with a chatty banner and an undocumented command to uncover.</p><div class="pmeta"><div><h4>Lessons that use it</h4><div class="lchips"><a href="#l-03">03</a><a href="#l-04">04</a><a href="#l-09">09</a><a href="#l-17">17</a></div></div><div><h4>Flags hidden here</h4><ul><li>Undocumented<span>20 pt</span></li></ul></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-2323" aria-labelledby="t-2323"><h3>Cleartext console <code>tcp 2323</code></h3><p>A forgotten admin console that reuses a password, the kind that turns one leak into three.</p><div class="pmeta"><div><h4>Lessons that use it</h4><div class="lchips"><a href="#l-03">03</a><a href="#l-12">12</a><a href="#l-17">17</a></div></div><div><h4>Flags hidden here</h4><ul><li>One leak, three doors<span>30 pt</span></li></ul></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-5353" aria-labelledby="t-5353"><h3>Lab DNS resolver <code>udp 5353</code></h3><p>An offline resolver for the shabakah.lab zone, with A, MX, and TXT records to query.</p><div class="pmeta"><div><h4>Lessons that use it</h4><div class="lchips"><a href="#l-06">06</a></div></div><div><h4>Flags hidden here</h4><p class="muted">No flag here, but lessons depend on it</p></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-9001" aria-labelledby="t-9001"><h3>UDP banner service <code>udp 9001</code></h3><p>A UDP service that stays silent until you speak its protocol, which is the point.</p><div class="pmeta"><div><h4>Lessons that use it</h4><div class="lchips"><a href="#l-09">09</a><a href="#l-11">11</a></div></div><div><h4>Flags hidden here</h4><p class="muted">No flag here, but lessons depend on it</p></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-8080" aria-labelledby="t-8080"><h2>Cleartext web <code>tcp 8080</code></h2><p>An HTTP service with a telling banner, hidden paths and a page it should never show.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-02">02</a><a href="#l-03">03</a><a href="#l-04">04</a><a href="#l-05">05</a><a href="#l-12">12</a><a href="#l-16">16</a><a href="#l-17">17</a></div></div><div><h3>Flags hidden here</h3><ul><li>Recon rookie <span>10 pts</span></li><li>Source reader <span>10 pts</span></li><li>Left the door open <span>20 pts</span></li></ul></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-8443" aria-labelledby="t-8443"><h2>TLS web <code>tcp 8443</code></h2><p>The same service over TLS, with a self signed certificate to inspect.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-02">02</a><a href="#l-03">03</a><a href="#l-07">07</a><a href="#l-16">16</a><a href="#l-17">17</a></div></div><div><h3>Flags hidden here</h3><ul><li>Hidden in plain sight <span>20 pts</span></li></ul></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-9000" aria-labelledby="t-9000"><h2>Enumeration service <code>tcp 9000</code></h2><p>A raw TCP service with a chatty banner and a command it does not list.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-03">03</a><a href="#l-04">04</a><a href="#l-09">09</a><a href="#l-17">17</a></div></div><div><h3>Flags hidden here</h3><ul><li>Undocumented <span>20 pts</span></li></ul></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-2323" aria-labelledby="t-2323"><h2>Cleartext console <code>tcp 2323</code></h2><p>A forgotten admin console that reuses a password, which is how one leak becomes three.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-03">03</a><a href="#l-12">12</a><a href="#l-17">17</a></div></div><div><h3>Flags hidden here</h3><ul><li>One leak, three doors <span>30 pts</span></li></ul></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-5353" aria-labelledby="t-5353"><h2>Lab DNS resolver <code>udp 5353</code></h2><p>A resolver for the shabakah.lab zone, with A, MX and TXT records to query.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-06">06</a></div></div><div><h3>Flags hidden here</h3><p>No flag here, but the lessons need it</p></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-9001" aria-labelledby="t-9001"><h2>UDP service <code>udp 9001</code></h2><p>A UDP service that says nothing until you write to it, which is why a quick scan misses it.</p><div class="pmeta"><div><h3>Lessons that use it</h3><div class="lnums"><a href="#l-09">09</a><a href="#l-11">11</a></div></div><div><h3>Flags hidden here</h3><p>No flag here, but the lessons need it</p></div></div></div>
     </div>
   </div>
-  <figcaption>Pick a port to see the service behind it, the lessons that use it, and the flag hidden there.</figcaption>
+  <figcaption>Pick a port to see the service behind it, the lessons that use it and the flag hidden there.</figcaption>
 </figure>
-</div>
-<div class="wrap"><div class="plate"><div><b><!--n:lessons-->17<!--/n--></b><span>hands on lessons</span></div><div><b><!--n:targets-->6<!--/n--></b><span>practice services</span></div><div><b><!--n:flags-->6<!--/n--></b><span>hidden flags</span></div><div><b><!--n:points-->110<!--/n--></b><span>points to win</span></div><div><b>2</b><span>languages</span></div></div></div>
-</section>
-
-<section id="how"><div class="wrap">
-  <h2>Three commands and you are inside.</h2>
-  <p class="lead">No lab to wire up, no cloud to pay for, nothing that reaches the outside world.</p>
-  <ol class="steps"><li><h3>Run the lab</h3><p>Pull the image or build it, then bring it up. It runs anywhere Docker runs.</p><pre>docker compose up -d --build</pre></li><li><h3>SSH in</h3><p>Log in as the learner. The guide greets you and remembers where you left off.</p><pre>ssh -p 2222 learner@localhost</pre></li><li><h3>Learn by doing</h3><p>Read a lesson, run the tools on the live services, then let the guide check your answer.</p><pre>netsec check 03 2323,8080,8443,9000</pre></li></ol>
 </div></section>
 
 <section class="tint" id="screens"><div class="wrap">
-  <h2>See the guide before you start.</h2>
-  <p class="lead">Real screens from the guide, straight out of the terminal.</p>
+  <h2>The guide in the terminal</h2>
+  <p class="lead">The screens you see after you log in, taken from the program itself.</p>
   <div class="shots">
-    <div class="shot-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-shot="menu">The guide</button><button type="button" role="tab" aria-selected="false" data-shot="lesson">A lesson</button><button type="button" role="tab" aria-selected="false" data-shot="ctf">Flags</button><button type="button" role="tab" aria-selected="false" data-shot="achievements">Achievements</button><button type="button" role="tab" aria-selected="false" data-shot="targets">Services</button><button type="button" role="tab" aria-selected="false" data-shot="cheat">Cheat sheet</button></div>
-    <div class="shot-stage"><img src="screenshots/menu.png" width="1564" height="1100" alt="The Shabakah guide as seen after logging in"></div>
-    <p class="shot-cap">The guide greets you when you SSH in and remembers your progress.</p>
+    <div class="shot-tabs" role="tablist" aria-label="Screens of the guide"><button type="button" role="tab" aria-selected="true" data-shot="menu"><b>The guide</b><span>It opens when you log in and remembers where you stopped.</span></button><button type="button" role="tab" aria-selected="false" data-shot="lesson"><b>A lesson</b><span>The objective, the material and a challenge to answer.</span></button><button type="button" role="tab" aria-selected="false" data-shot="ctf"><b>The flags</b><span>What you have found and what it is worth.</span></button><button type="button" role="tab" aria-selected="false" data-shot="achievements"><b>Badges</b><span>Seven of them, for lessons finished and flags found.</span></button><button type="button" role="tab" aria-selected="false" data-shot="targets"><b>Services</b><span>Which practice services are up.</span></button><button type="button" role="tab" aria-selected="false" data-shot="cheat"><b>Cheat sheet</b><span>The command for each task.</span></button></div>
+    <div class="shot-stage" tabindex="0"><img src="screenshots/menu.png" width="1560" height="1100" alt="The guide"></div>
+    <p class="shot-cap">It opens when you log in and remembers where you stopped.</p>
   </div>
 </div></section>
 
 <section id="lessons"><div class="wrap split">
   <div class="split-head">
-    <h2><!--n:lessons-->17<!--/n--> lessons, each with a live challenge.</h2>
-    <p class="lead">Every lesson ends with something to prove on the running services, checked by the guide. They run in order, from reading packets to hardening the door you came in through.</p>
+    <h2><!--n:lessons-->17<!--/n--> lessons, each with a challenge</h2>
+    <p class="lead">Most challenges ask for something you can see only by using the tools on the lab. Each title opens the text of its lesson on GitHub.</p>
   </div>
   <div class="lessons"><!--lessons:en-->
-    <div class="lrow" id="l-01"><span class="lid">01</span><span class="lt">The network stack and sockets<span class="ld">See how your host talks to the network and how to read what is listening.</span></span><span class="lmeta">foundations</span></div>
-    <div class="lrow" id="l-02"><span class="lid">02</span><span class="lt">Reading the wire with tcpdump<span class="ld">Capture live traffic, apply a filter, and read what a request and reply contain.</span></span><span class="lmeta">capture</span></div>
-    <div class="lrow" id="l-03"><span class="lid">03</span><span class="lt">Port scanning with nmap<span class="ld">Discover which ports are open on a host and reason about scan types.</span></span><span class="lmeta">scanning</span></div>
-    <div class="lrow" id="l-04"><span class="lid">04</span><span class="lt">Service enumeration and banners<span class="ld">Talk to a service by hand and pull useful detail out of its responses.</span></span><span class="lmeta">enumeration</span></div>
-    <div class="lrow" id="l-05"><span class="lid">05</span><span class="lt">HTTP recon and cleartext exposure<span class="ld">Inspect an HTTP service and see why cleartext protocols are dangerous.</span></span><span class="lmeta">web</span></div>
-    <div class="lrow" id="l-06"><span class="lid">06</span><span class="lt">DNS reconnaissance<span class="ld">Query different record types and understand what DNS reveals.</span></span><span class="lmeta">dns</span></div>
-    <div class="lrow" id="l-07"><span class="lid">07</span><span class="lt">TLS and certificates<span class="ld">Inspect a TLS service, read its certificate, and judge its trust.</span></span><span class="lmeta">tls</span></div>
-    <div class="lrow" id="l-08"><span class="lid">08</span><span class="lt">Host firewalling<span class="ld">Read and reason about firewall rules and the default deny idea.</span></span><span class="lmeta">firewall</span></div>
-    <div class="lrow" id="l-09"><span class="lid">09</span><span class="lt">Traffic analysis and spotting attacks<span class="ld">Recognise the shape of common activity, including a scan, in captured traffic.</span></span><span class="lmeta">detection</span></div>
-    <div class="lrow" id="l-10"><span class="lid">10</span><span class="lt">Detection and hardening<span class="ld">Tie the lessons together into a defender mindset and a repeatable routine.</span></span><span class="lmeta">defense</span></div>
-    <div class="lrow" id="l-11"><span class="lid">11</span><span class="lt">UDP services and why they hide<span class="ld">Scan and talk to a UDP service, and understand why UDP is easy to miss.</span></span><span class="lmeta">udp</span></div>
-    <div class="lrow" id="l-12"><span class="lid">12</span><span class="lt">Chaining findings into access<span class="ld">Follow a trail from one small leak to real access, the way a real assessment runs.</span></span><span class="lmeta">chaining</span></div>
-    <div class="lrow" id="l-13"><span class="lid">13</span><span class="lt">Read a capture like an investigator<span class="ld">Open a saved packet capture and reconstruct what happened from the packets alone.</span></span><span class="lmeta">forensics</span></div>
-    <div class="lrow" id="l-14"><span class="lid">14</span><span class="lt">Find the attack in the logs<span class="ld">Read an authentication log and pick out a brute force attempt and its source.</span></span><span class="lmeta">logs</span></div>
-    <div class="lrow" id="l-15"><span class="lid">15</span><span class="lt">Harden the door you came in through<span class="ld">Understand the settings that make an SSH server hard to attack, and see them in place.</span></span><span class="lmeta">hardening</span></div>
-    <div class="lrow" id="l-16"><span class="lid">16</span><span class="lt">Reading security headers<span class="ld">Read the HTTP response headers that tell a browser how to protect its users, and spot the ones that are missing.</span></span><span class="lmeta">headers</span></div>
-    <div class="lrow" id="l-17"><span class="lid">17</span><span class="lt">Scripted scanning with nmap<span class="ld">Use the Nmap Scripting Engine to pull titles, certificates and banners in one pass, and know which scripts are safe to run.</span></span><span class="lmeta">scripting</span></div>
+    <div class="lrow" id="l-01"><span class="lid">01</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/01-stack-and-sockets.md">The network stack and sockets</a><span class="ld">See how your host talks to the network and how to read what is listening.</span></span><span class="lmeta">10 min</span></div>
+    <div class="lrow" id="l-02"><span class="lid">02</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/02-tcpdump.md">Reading the wire with tcpdump</a><span class="ld">Capture live traffic, apply a filter, and read what a request and reply contain.</span></span><span class="lmeta">12 min</span></div>
+    <div class="lrow" id="l-03"><span class="lid">03</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/03-nmap.md">Port scanning with nmap</a><span class="ld">Discover which ports are open on a host and reason about scan types.</span></span><span class="lmeta">12 min</span></div>
+    <div class="lrow" id="l-04"><span class="lid">04</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/04-enumeration.md">Service enumeration and banners</a><span class="ld">Talk to a service by hand and pull useful detail out of its responses.</span></span><span class="lmeta">10 min</span></div>
+    <div class="lrow" id="l-05"><span class="lid">05</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/05-http-cleartext.md">HTTP recon and cleartext exposure</a><span class="ld">Inspect an HTTP service and see why cleartext protocols are dangerous.</span></span><span class="lmeta">10 min</span></div>
+    <div class="lrow" id="l-06"><span class="lid">06</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/06-dns.md">DNS reconnaissance</a><span class="ld">Query different record types and understand what DNS reveals.</span></span><span class="lmeta">10 min</span></div>
+    <div class="lrow" id="l-07"><span class="lid">07</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/07-tls.md">TLS and certificates</a><span class="ld">Inspect a TLS service, read its certificate, and judge its trust.</span></span><span class="lmeta">12 min</span></div>
+    <div class="lrow" id="l-08"><span class="lid">08</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/08-firewall.md">Host firewalling</a><span class="ld">Read and reason about firewall rules and the default deny idea.</span></span><span class="lmeta">12 min</span></div>
+    <div class="lrow" id="l-09"><span class="lid">09</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/09-traffic-analysis.md">Traffic analysis and spotting attacks</a><span class="ld">Recognise the shape of common activity, including a scan, in captured traffic.</span></span><span class="lmeta">12 min</span></div>
+    <div class="lrow" id="l-10"><span class="lid">10</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/10-defense.md">Detection and hardening</a><span class="ld">Tie the lessons together into a defender mindset and a repeatable routine.</span></span><span class="lmeta">10 min</span></div>
+    <div class="lrow" id="l-11"><span class="lid">11</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/11-udp.md">UDP services and why they hide</a><span class="ld">Scan and talk to a UDP service, and understand why UDP is easy to miss.</span></span><span class="lmeta">10 min</span></div>
+    <div class="lrow" id="l-12"><span class="lid">12</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/12-loot-chain.md">Chaining findings into access</a><span class="ld">Follow a trail from one small leak to real access, the way a real assessment runs.</span></span><span class="lmeta">15 min</span></div>
+    <div class="lrow" id="l-13"><span class="lid">13</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/13-pcap-forensics.md">Read a capture like an investigator</a><span class="ld">Open a saved packet capture and reconstruct what happened from the packets alone.</span></span><span class="lmeta">15 min</span></div>
+    <div class="lrow" id="l-14"><span class="lid">14</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/14-log-analysis.md">Find the attack in the logs</a><span class="ld">Read an authentication log and pick out a brute force attempt and its source.</span></span><span class="lmeta">12 min</span></div>
+    <div class="lrow" id="l-15"><span class="lid">15</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/15-ssh-hardening.md">Harden the door you came in through</a><span class="ld">Understand the settings that make an SSH server hard to attack, and see them in place.</span></span><span class="lmeta">12 min</span></div>
+    <div class="lrow" id="l-16"><span class="lid">16</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/16-security-headers.md">Reading security headers</a><span class="ld">Read the HTTP response headers that tell a browser how to protect its users, and spot the ones that are missing.</span></span><span class="lmeta">12 min</span></div>
+    <div class="lrow" id="l-17"><span class="lid">17</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/17-nmap-scripts.md">Scripted scanning with nmap</a><span class="ld">Use the Nmap Scripting Engine to pull titles, certificates and banners in one pass, and know which scripts are safe to run.</span></span><span class="lmeta">15 min</span></div>
     <!--/lessons-->
   </div>
 </div></section>
 
 <section class="tint" id="ctf"><div class="wrap split">
   <div class="split-head">
-    <h2><!--n:flags-->6<!--/n--> flags, <!--n:points-->110<!--/n--> points.</h2>
-    <p class="lead">Each flag sits where a careless operator would leave it, and each is reachable with a tool you already have. Find one, then run <code>netsec submit flag{...}</code>. Lesson 12 walks the whole chain.</p>
+    <h2><!--n:flags-->6<!--/n--> flags worth <!--n:points-->110<!--/n--> points</h2>
+    <p class="lead">A flag is a short code hidden where a careless admin would leave it. Each can be found with a tool already in the lab. Find one, then run <code>netsec submit flag{...}</code>.</p>
+    <p class="lead">Lesson 12 walks you to several of them. When every lesson is done and every flag is found, the guide prints your certificate.</p>
   </div>
-  <div><table class="board"><thead><tr><th>Flag</th><th>Where to look</th><th>Points</th></tr></thead><tbody><tr><td><b>Recon rookie</b><span>The web service has a page it should not. A first curl finds it.</span></td><td><code>8080</code></td><td class="num">10</td></tr><tr><td><b>Source reader</b><span>The home page hides a note in its HTML source, not in the text you see.</span></td><td><code>8080</code></td><td class="num">10</td></tr><tr><td><b>Left the door open</b><span>robots.txt points at paths that were never meant to be public. One holds a config backup.</span></td><td><code>8080</code></td><td class="num">20</td></tr><tr><td><b>Undocumented</b><span>A service answers more commands than it admits to. Enumeration finds the one it hides.</span></td><td><code>9000</code></td><td class="num">20</td></tr><tr><td><b>One leak, three doors</b><span>A cleartext console reuses a password you already saw cross the wire.</span></td><td><code>2323</code></td><td class="num">30</td></tr><tr><td><b>Hidden in plain sight</b><span>The TLS certificate carries a field it never should. Read the whole subject.</span></td><td><code>8443</code></td><td class="num">20</td></tr><tr class="total"><td colspan="2">Total, and the master badge with it</td><td class="num"><!--n:points-->110<!--/n--></td></tr></tbody></table></div>
+  <div><table class="board"><thead><tr><th>Flag</th><th>Port</th><th>Points</th></tr></thead><tbody><tr><td><b>Recon rookie</b><span>The web service has a page it should not. A first curl finds it.</span></td><td class="num">8080</td><td class="num pts">10</td></tr><tr><td><b>Source reader</b><span>The home page hides a note in its HTML source, not in the text you see.</span></td><td class="num">8080</td><td class="num pts">10</td></tr><tr><td><b>Left the door open</b><span>robots.txt points at paths that were never meant to be public. One holds a config backup.</span></td><td class="num">8080</td><td class="num pts">20</td></tr><tr><td><b>Undocumented</b><span>A service answers more commands than it admits to. Enumeration finds the one it hides.</span></td><td class="num">9000</td><td class="num pts">20</td></tr><tr><td><b>One leak, three doors</b><span>A cleartext console reuses a password you already saw cross the wire.</span></td><td class="num">2323</td><td class="num pts">30</td></tr><tr><td><b>Hidden in plain sight</b><span>The TLS certificate carries a field it never should. Read the whole subject.</span></td><td class="num">8443</td><td class="num pts">20</td></tr><tr class="total"><td colspan="2">Total</td><td class="num"><!--n:points-->110<!--/n--></td></tr></tbody></table></div>
 </div></section>
 
-<section id="features"><div class="wrap split">
+<section id="tools"><div class="wrap">
+  <h2>What is in the lab</h2>
+  <p class="lead">Nothing to install in the middle of a lesson: the tools are in the image, and the guide with them.</p>
+  <div class="tools"><div><h3>Tools</h3><ul class="toollist"><li>nmap</li><li>tcpdump</li><li>ngrep</li><li>openssl</li><li>dig</li><li>whois</li><li>netcat</li><li>socat</li><li>curl</li><li>wget</li><li>hping3</li><li>nftables</li><li>iptables</li><li>mtr</li><li>traceroute</li></ul></div><div><h3>Commands of the guide</h3><table class="cmds"><tr><td><code>netsec</code></td><td>open the guide</td></tr><tr><td><code>netsec next</code></td><td>open the next lesson</td></tr><tr><td><code>netsec lesson 05</code></td><td>read one lesson</td></tr><tr><td><code>netsec check 05 &lt;answer&gt;</code></td><td>check your answer</td></tr><tr><td><code>netsec ctf</code></td><td>show the flag board</td></tr><tr><td><code>netsec submit flag{...}</code></td><td>submit a flag you found</td></tr><tr><td><code>netsec targets</code></td><td>see which services are up</td></tr><tr><td><code>netsec cert</code></td><td>print your certificate when you finish</td></tr><tr><td><code>netsec lang ar</code></td><td>switch to Arabic</td></tr></table></div></div>
+</div></section>
+
+<section class="tint" id="start"><div class="wrap split">
   <div class="split-head">
-    <h2>More than a set of notes.</h2>
-    <p class="lead">A guide, live services, and a game, in one image so nothing gets in your way.</p>
+    <h2>Run it</h2>
+    <p class="lead">You need Docker. The whole lab is one image.</p>
   </div>
-  <dl class="feats"><div><dt>A guide that checks your work</dt><dd>The netsec program is your instructor in the terminal. It shows the objective and the challenge, then verifies your answer against the running services in real time. Right answers stick between sessions.</dd></div><div><dt>Safe by design</dt><dd>Every practice service listens only inside the lab and runs without privileges. You practise the aggressive tools with no risk to anyone, which is the honest way to learn them.</dd></div><div><dt>Real tools</dt><dd>nmap, tcpdump, openssl, dig, netcat, hping3 and more are installed. The same tools you use on the job.</dd></div><div><dt>English and Arabic</dt><dd>Every lesson, prompt, and hint is written in both languages. Switch any time and your progress follows.</dd></div><div><dt>Badges and a certificate</dt><dd>Seven badges unlock as you clear lessons and capture flags, and a certificate prints once you finish everything.</dd></div><div><dt>The whole surface</dt><dd>Packet capture, port scanning, service enumeration, HTTP, TLS, DNS, UDP, log reading and SSH hardening. A full first pass over network security.</dd></div></dl>
-</div></section>
-
-<section class="tint" id="tools"><div class="wrap">
-  <h2>The tools are already installed.</h2>
-  <p class="lead">Nothing to install mid lesson. The lab ships with a working network security kit and the guide to drive it.</p>
-  <div class="tools"><div><h3>Inside the lab</h3><ul class="toollist"><li>nmap</li><li>tcpdump</li><li>ngrep</li><li>openssl</li><li>dig</li><li>whois</li><li>netcat</li><li>socat</li><li>curl</li><li>wget</li><li>hping3</li><li>nftables</li><li>iptables</li><li>mtr</li><li>traceroute</li></ul></div><div><h3>Drive it with netsec</h3><table class="cmds"><tr><td><code>netsec</code></td><td>open the interactive guide</td></tr><tr><td><code>netsec next</code></td><td>jump to your next lesson</td></tr><tr><td><code>netsec lesson 05</code></td><td>read one lesson</td></tr><tr><td><code>netsec check 05 &lt;answer&gt;</code></td><td>check a challenge answer</td></tr><tr><td><code>netsec ctf</code></td><td>show the flag board</td></tr><tr><td><code>netsec submit flag{...}</code></td><td>submit a flag you found</td></tr><tr><td><code>netsec targets</code></td><td>see which services are up</td></tr><tr><td><code>netsec cert</code></td><td>print your certificate when you finish</td></tr><tr><td><code>netsec lang ar</code></td><td>switch to Arabic</td></tr></table></div></div>
-</div></section>
-
-<section id="start"><div class="wrap split">
-  <div class="split-head">
-    <h2>Up and running in a minute.</h2>
-    <p class="lead">You need Docker. Everything else is in the image.</p>
-  </div>
-  <div class="starts">
-    <h3>From source</h3>
-    <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-en">Copy</button><pre id="qs-en">git clone https://github.com/SiteQ8/Shabakah.git
+  <ol class="starts">
+    <li><h3>Start the lab</h3>
+      <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-en">Copy</button><pre id="qs-en">git clone https://github.com/SiteQ8/Shabakah.git
 cd Shabakah
-docker compose up -d --build
-ssh -p 2222 learner@localhost</pre></div>
-    <h3>Or with the prebuilt image</h3>
-    <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-en2">Copy</button><pre id="qs-en2">docker run -d --name shabakah --cap-add NET_ADMIN -p 2222:22 ghcr.io/siteq8/shabakah:latest
-ssh -p 2222 learner@localhost</pre></div>
-    <p class="muted">The password is set in docker-compose.yml. The default is shabakah.</p>
-  </div>
+docker compose up -d --build</pre></div>
+      <p>Or with the prebuilt image, for Intel and ARM machines:</p>
+      <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-en2">Copy</button><pre id="qs-en2">docker run -d --name shabakah --cap-add NET_ADMIN \
+  -p 2222:22 ghcr.io/siteq8/shabakah:latest</pre></div>
+      <p>Only the firewall lesson needs <code>NET_ADMIN</code>.</p></li>
+    <li><h3>Log in</h3>
+      <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-en3">Copy</button><pre id="qs-en3">ssh -p 2222 learner@localhost</pre></div>
+      <p>The password is <code>shabakah</code>. Set your own in <code>LEARNER_PASSWORD</code> before anyone shares the lab with you.</p></li>
+    <li><h3>Open the first lesson</h3>
+      <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-en4">Copy</button><pre id="qs-en4">netsec next</pre></div></li>
+  </ol>
 </div></section>
 
-<section class="tint" id="faq"><div class="wrap split">
-  <div class="split-head"><h2>Good to know.</h2></div>
-  <div class="faq"><details><summary>Is any of this dangerous to run?</summary><p>No. Every practice service listens only inside the lab and nothing reaches the outside world. You get to run nmap, tcpdump, and hping3 the aggressive way with no risk to anyone.</p></details><details><summary>Do I need to know the command line already?</summary><p>A little comfort with a terminal helps, but the guide shows the exact commands for each lesson and the cheat sheet is one keypress away.</p></details><details><summary>Does it need an internet connection?</summary><p>Only to pull or build the image the first time. After that everything runs offline, including the lab DNS resolver.</p></details><details><summary>Can I use it to teach a class or run a workshop?</summary><p>Yes. It is MIT licensed and bilingual, and each learner runs their own copy, so progress and flags stay per learner.</p></details><details><summary>Where do I report a problem or suggest a lesson?</summary><p>Open an issue on the GitHub repository. New lessons and services are welcome.</p></details></div>
+<section id="faq"><div class="wrap split">
+  <div class="split-head"><h2>Questions</h2></div>
+  <div class="faq"><details><summary>Is it dangerous to run?</summary><p>The practice services are weak on purpose, but they listen only inside the lab, and SSH is the one port it publishes. Keep that port off shared networks, and point the tools only at the lab or at systems you own.</p></details><details><summary>Do I need to know the command line?</summary><p>A little helps. Each lesson shows its commands in full, and <code>netsec cheat</code> puts the main ones on one screen.</p></details><details><summary>Does it need the internet?</summary><p>Once, to pull or build the image. After that the lab works offline, its DNS resolver included.</p></details><details><summary>Can I teach a class with it?</summary><p>Yes. Run one lab per learner, each on its own port, and everyone keeps their own progress. <code>netsec reset</code> clears it for the next class.</p></details><details><summary>Where do I report a problem or suggest a lesson?</summary><p>Open an issue on GitHub. New lessons and services are welcome.</p></details></div>
 </div></section>
 
 <footer><div class="wrap foot">
-  <span>Built by Ali AlEnezi. Open source under the MIT license.</span>
-  <a href="https://github.com/SiteQ8/Shabakah">github.com/SiteQ8/Shabakah</a>
+  <span>By Ali AlEnezi, under the MIT licence</span>
+  <a href="https://github.com/SiteQ8/Shabakah">Code on GitHub</a>
 </div></footer>
 </main>
 
@@ -429,136 +409,125 @@ ssh -p 2222 learner@localhost</pre></div>
 
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <h1>مختبر لأمن الشبكات في&nbsp;جهازك!</h1>
-    <p class="lead">شبكة مختبرٌ متكامل لأمن الشبكات يعمل في بيئة Docker معزولة على جهازك وحده، تشغّله وتدخل إليه عبر SSH فيستقبلك مرشد بالعربية والإنجليزية ويسير بك في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات حقيقية تعمل داخله، ويصحّح لك كل تمرين لحظة تنفيذه فتتعلّم بيدك لا بعينك.</p>
-    <div class="cta"><a class="btn btn-primary" href="#start-ar">ابدأ الآن</a><a class="btn btn-quiet" href="https://github.com/SiteQ8/Shabakah">المصدر على GitHub</a></div>
+    <h1>مختبر لأمن الشبكات على&nbsp;جهازك</h1>
+    <p class="lead">يعمل مختبر «شبكة» في بيئة Docker معزولة على جهازك وحده، فتدخل إليه عبر SSH ليسير بك مرشد بالعربية والإنجليزية في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات تعمل داخل المختبر، وينتهي كل درس بتحد يتحقق المرشد من إجابتك عنه في الحال.</p>
+    <div class="cta"><a class="btn btn-primary" href="#start-ar">شغل المختبر</a><a class="btn btn-quiet" href="https://github.com/SiteQ8/Shabakah">الشيفرة على GitHub</a></div>
   </div>
   <figure class="map" data-map>
   <div class="map-row">
-    <div class="node-you"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="7" y="3" width="34" height="23" rx="3"/><path d="M2 31h44"/></svg><b>جهازك</b><code>ssh -p 2222</code></div>
-    <div class="wire" aria-hidden="true"><span>SSH عبر المنفذ 22</span><i class="packet"></i></div>
+    <div class="node-you"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="7" y="3" width="34" height="23"/><path d="M2 31h44"/></svg><b>جهازك</b><code>ssh -p 2222</code></div>
+    <div class="wire" aria-hidden="true"><span>SSH</span></div>
     <div class="box">
       <div class="box-head"><b>مختبر شبكة</b><span>ومعه المرشد netsec</span></div>
       <div class="ports" role="tablist" aria-label="خدمات التدريب">
-        <button type="button" class="port" role="tab" id="t-ar-8080" aria-controls="p-ar-8080" aria-selected="true" style="--i:0"><i class="led"></i><span class="pn">8080</span><span class="pp">tcp</span><span class="pname">ويب بنص صريح</span></button>
-        <button type="button" class="port" role="tab" id="t-ar-8443" aria-controls="p-ar-8443" aria-selected="false" style="--i:1"><i class="led"></i><span class="pn">8443</span><span class="pp">tcp</span><span class="pname">ويب عبر TLS</span></button>
-        <button type="button" class="port" role="tab" id="t-ar-9000" aria-controls="p-ar-9000" aria-selected="false" style="--i:2"><i class="led"></i><span class="pn">9000</span><span class="pp">tcp</span><span class="pname">خدمة تعداد</span></button>
-        <button type="button" class="port" role="tab" id="t-ar-2323" aria-controls="p-ar-2323" aria-selected="false" style="--i:3"><i class="led"></i><span class="pn">2323</span><span class="pp">tcp</span><span class="pname">وحدة تحكم بنص صريح</span></button>
-        <button type="button" class="port" role="tab" id="t-ar-5353" aria-controls="p-ar-5353" aria-selected="false" style="--i:4"><i class="led"></i><span class="pn">5353</span><span class="pp">udp</span><span class="pname">خادم DNS للمختبر</span></button>
-        <button type="button" class="port" role="tab" id="t-ar-9001" aria-controls="p-ar-9001" aria-selected="false" style="--i:5"><i class="led"></i><span class="pn">9001</span><span class="pp">udp</span><span class="pname">خدمة لافتة UDP</span></button>
+        <button type="button" class="port" role="tab" id="t-ar-8080" aria-controls="p-ar-8080" aria-selected="true"><b>8080</b><span>ويب بنص صريح</span></button>
+        <button type="button" class="port" role="tab" id="t-ar-8443" aria-controls="p-ar-8443" aria-selected="false"><b>8443</b><span>ويب عبر TLS</span></button>
+        <button type="button" class="port" role="tab" id="t-ar-9000" aria-controls="p-ar-9000" aria-selected="false"><b>9000</b><span>خدمة تعداد</span></button>
+        <button type="button" class="port" role="tab" id="t-ar-2323" aria-controls="p-ar-2323" aria-selected="false"><b>2323</b><span>وحدة تحكم بنص صريح</span></button>
+        <button type="button" class="port" role="tab" id="t-ar-5353" aria-controls="p-ar-5353" aria-selected="false"><b>5353</b><span>خادم أسماء المختبر</span></button>
+        <button type="button" class="port" role="tab" id="t-ar-9001" aria-controls="p-ar-9001" aria-selected="false"><b>9001</b><span>خدمة UDP</span></button>
       </div>
-      <div class="pdetail" role="tabpanel" id="p-ar-8080" aria-labelledby="t-ar-8080"><h3>ويب بنص صريح <code>tcp 8080</code></h3><p>خدمة HTTP بلافتة تفضح نفسها، ومسارات مخفية، وصفحة ما كان ينبغي أن تظهر أبدا.</p><div class="pmeta"><div><h4>الدروس التي تستخدمه</h4><div class="lchips"><a href="#l-ar-02">02</a><a href="#l-ar-03">03</a><a href="#l-ar-04">04</a><a href="#l-ar-05">05</a><a href="#l-ar-12">12</a><a href="#l-ar-16">16</a><a href="#l-ar-17">17</a></div></div><div><h4>التحديات المخبأة فيه</h4><ul><li>مستكشف مبتدئ<span>10 نقاط</span></li><li>قارئ المصدر<span>10 نقاط</span></li><li>باب مفتوح<span>20 نقطة</span></li></ul></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-ar-8443" aria-labelledby="t-ar-8443"><h3>ويب عبر TLS <code>tcp 8443</code></h3><p>الخدمة نفسها لكن عبر TLS، بشهادة موقّعة ذاتيا تفحصها وتحلّل محتواها.</p><div class="pmeta"><div><h4>الدروس التي تستخدمه</h4><div class="lchips"><a href="#l-ar-02">02</a><a href="#l-ar-03">03</a><a href="#l-ar-07">07</a><a href="#l-ar-16">16</a><a href="#l-ar-17">17</a></div></div><div><h4>التحديات المخبأة فيه</h4><ul><li>مخبأ على مرأى<span>20 نقطة</span></li></ul></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-ar-9000" aria-labelledby="t-ar-9000"><h3>خدمة تعداد <code>tcp 9000</code></h3><p>خدمة TCP بسيطة بلافتة ثرثارة، وفيها أمر غير موثّق عليك أن تكتشفه.</p><div class="pmeta"><div><h4>الدروس التي تستخدمه</h4><div class="lchips"><a href="#l-ar-03">03</a><a href="#l-ar-04">04</a><a href="#l-ar-09">09</a><a href="#l-ar-17">17</a></div></div><div><h4>التحديات المخبأة فيه</h4><ul><li>غير موثّق<span>20 نقطة</span></li></ul></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-ar-2323" aria-labelledby="t-ar-2323"><h3>وحدة تحكم بنص صريح <code>tcp 2323</code></h3><p>وحدة تحكّم إدارية منسيّة تُعيد استخدام كلمة مرور، من النوع الذي يحوّل تسريبا واحدا إلى ثلاثة أبواب مفتوحة.</p><div class="pmeta"><div><h4>الدروس التي تستخدمه</h4><div class="lchips"><a href="#l-ar-03">03</a><a href="#l-ar-12">12</a><a href="#l-ar-17">17</a></div></div><div><h4>التحديات المخبأة فيه</h4><ul><li>تسريب واحد وثلاثة أبواب<span>30 نقطة</span></li></ul></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-ar-5353" aria-labelledby="t-ar-5353"><h3>خادم DNS للمختبر <code>udp 5353</code></h3><p>خادم أسماء محلّي لنطاق shabakah.lab، فيه سجلات A وMX وTXT تستعلم عنها.</p><div class="pmeta"><div><h4>الدروس التي تستخدمه</h4><div class="lchips"><a href="#l-ar-06">06</a></div></div><div><h4>التحديات المخبأة فيه</h4><p class="muted">لا تحدي هنا، لكن الدروس تعتمد عليه</p></div></div></div>
-      <div class="pdetail" role="tabpanel" id="p-ar-9001" aria-labelledby="t-ar-9001"><h3>خدمة لافتة UDP <code>udp 9001</code></h3><p>خدمة UDP تلزم الصمت حتى تخاطبها باللغة التي تفهمها، وذلك هو التحدي.</p><div class="pmeta"><div><h4>الدروس التي تستخدمه</h4><div class="lchips"><a href="#l-ar-09">09</a><a href="#l-ar-11">11</a></div></div><div><h4>التحديات المخبأة فيه</h4><p class="muted">لا تحدي هنا، لكن الدروس تعتمد عليه</p></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-ar-8080" aria-labelledby="t-ar-8080"><h2>ويب بنص صريح <code>tcp 8080</code></h2><p>خدمة HTTP تقول لافتتها أكثر مما ينبغي، ومعها مسارات مخفية وصفحة ما كان ينبغي أن تظهر.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-02">02</a><a href="#l-ar-03">03</a><a href="#l-ar-04">04</a><a href="#l-ar-05">05</a><a href="#l-ar-12">12</a><a href="#l-ar-16">16</a><a href="#l-ar-17">17</a></div></div><div><h3>الرموز المخبأة فيه</h3><ul><li>مستكشف مبتدئ <span>10 نقاط</span></li><li>قارئ المصدر <span>10 نقاط</span></li><li>باب لم يغلق <span>20 نقطة</span></li></ul></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-ar-8443" aria-labelledby="t-ar-8443"><h2>ويب عبر TLS <code>tcp 8443</code></h2><p>الخدمة نفسها لكن عبر TLS، ومعها شهادة موقعة ذاتيا تفحصها بنفسك.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-02">02</a><a href="#l-ar-03">03</a><a href="#l-ar-07">07</a><a href="#l-ar-16">16</a><a href="#l-ar-17">17</a></div></div><div><h3>الرموز المخبأة فيه</h3><ul><li>مخبأ على مرأى <span>20 نقطة</span></li></ul></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-ar-9000" aria-labelledby="t-ar-9000"><h2>خدمة تعداد <code>tcp 9000</code></h2><p>خدمة TCP ترحب بك بلافتة كثيرة الكلام، وفيها أمر لا تذكره بين أوامرها.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-03">03</a><a href="#l-ar-04">04</a><a href="#l-ar-09">09</a><a href="#l-ar-17">17</a></div></div><div><h3>الرموز المخبأة فيه</h3><ul><li>غير موثق <span>20 نقطة</span></li></ul></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-ar-2323" aria-labelledby="t-ar-2323"><h2>وحدة تحكم بنص صريح <code>tcp 2323</code></h2><p>وحدة تحكم إدارية منسية تعيد استخدام كلمة مرور، وهكذا يصير التسريب الواحد ثلاثة.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-03">03</a><a href="#l-ar-12">12</a><a href="#l-ar-17">17</a></div></div><div><h3>الرموز المخبأة فيه</h3><ul><li>تسريب واحد وثلاثة أبواب <span>30 نقطة</span></li></ul></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-ar-5353" aria-labelledby="t-ar-5353"><h2>خادم أسماء المختبر <code>udp 5353</code></h2><p>خادم أسماء لنطاق shabakah.lab، فيه سجلات A وMX وTXT تستعلم عنها.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-06">06</a></div></div><div><h3>الرموز المخبأة فيه</h3><p>ليس فيه رمز سري، لكن الدروس تحتاج إليه</p></div></div></div>
+      <div class="pdetail" role="tabpanel" id="p-ar-9001" aria-labelledby="t-ar-9001"><h2>خدمة UDP <code>udp 9001</code></h2><p>خدمة لا تقول شيئا حتى تكتب إليها، ولهذا تفوت من يمسح المنافذ على عجل.</p><div class="pmeta"><div><h3>الدروس التي تستخدمه</h3><div class="lnums"><a href="#l-ar-09">09</a><a href="#l-ar-11">11</a></div></div><div><h3>الرموز المخبأة فيه</h3><p>ليس فيه رمز سري، لكن الدروس تحتاج إليه</p></div></div></div>
     </div>
   </div>
-  <figcaption>اختر منفذا لترى الخدمة التي تعمل خلفه، والدروس التي تستخدمه، والتحدي المخبأ فيه.</figcaption>
+  <figcaption>اختر منفذا لترى الخدمة التي تعمل خلفه، والدروس التي تستخدمه، والرمز السري المخبأ فيه.</figcaption>
 </figure>
-</div>
-<div class="wrap"><div class="plate"><div><b><!--n:lessons-->17<!--/n--></b><span><!--arnoun:lesson_applied:lessons-->درسا تطبيقيا<!--/arnoun--></span></div><div><b><!--n:targets-->6<!--/n--></b><span><!--arnoun:service_train:targets-->خدمات للتدريب<!--/arnoun--></span></div><div><b><!--n:flags-->6<!--/n--></b><span><!--arnoun:code_hidden:flags-->تحديات مخفية<!--/arnoun--></span></div><div><b><!--n:points-->110<!--/n--></b><span><!--arnoun:point:points-->نقاط<!--/arnoun--></span></div><div><b>2</b><span>لغتان</span></div></div></div>
-</section>
-
-<section id="how-ar"><div class="wrap">
-  <h2>ثلاثة أوامر وتدخل المختبر.</h2>
-  <p class="lead">لا إعدادات معقّدة ولا خوادم سحابية بمقابل، فكل شيء يعمل داخل بيئة معزولة على جهازك وحده.</p>
-  <ol class="steps"><li><h3>شغّل المختبر</h3><p>نزّل الصورة الجاهزة أو ابنها بنفسك ثم شغّلها، فهي تعمل أينما توفّر Docker.</p><pre>docker compose up -d --build</pre></li><li><h3>ادخل عبر SSH</h3><p>ادخل بحساب المتعلّم فيستقبلك المرشد من حيث توقّفت آخر مرة.</p><pre>ssh -p 2222 learner@localhost</pre></li><li><h3>تعلّم بالتجربة</h3><p>اقرأ الدرس ثم جرّب الأدوات على خدمات التدريب، ودع المرشد يصحّح إجابتك.</p><pre>netsec check 03 2323,8080,8443,9000</pre></li></ol>
 </div></section>
 
 <section class="tint" id="screens-ar"><div class="wrap">
-  <h2>شاهد المرشد قبل أن تبدأ.</h2>
-  <p class="lead">لقطات حقيقية من المرشد كما ستظهر في طرفيتك تماما.</p>
+  <h2>المرشد داخل الطرفية</h2>
+  <p class="lead">هذه شاشات المرشد بعد الدخول، مصورة من البرنامج نفسه.</p>
   <div class="shots">
-    <div class="shot-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-shot="menu">المرشد</button><button type="button" role="tab" aria-selected="false" data-shot="lesson">درس</button><button type="button" role="tab" aria-selected="false" data-shot="ctf">التحديات</button><button type="button" role="tab" aria-selected="false" data-shot="achievements">الإنجازات</button><button type="button" role="tab" aria-selected="false" data-shot="targets">الخدمات</button><button type="button" role="tab" aria-selected="false" data-shot="cheat">الأوامر السريعة</button></div>
-    <div class="shot-stage"><img src="screenshots/ar/menu.png" width="1564" height="1100" alt="مرشد شبكة كما يظهر بعد تسجيل الدخول"></div>
-    <p class="shot-cap">يستقبلك المرشد فور دخولك ويتذكّر أين وصلت.</p>
+    <div class="shot-tabs" role="tablist" aria-label="شاشات المرشد"><button type="button" role="tab" aria-selected="true" data-shot="menu"><b>المرشد</b><span>يظهر عند الدخول ويتذكر أين وصلت.</span></button><button type="button" role="tab" aria-selected="false" data-shot="lesson"><b>درس</b><span>هدف الدرس ومادته وتحد تجيب عنه.</span></button><button type="button" role="tab" aria-selected="false" data-shot="ctf"><b>التحديات</b><span>الرموز التي كشفتها ومجموع نقاطك.</span></button><button type="button" role="tab" aria-selected="false" data-shot="achievements"><b>الشارات</b><span>سبع شارات للدروس التي تنهيها والرموز التي تكشفها.</span></button><button type="button" role="tab" aria-selected="false" data-shot="targets"><b>الخدمات</b><span>أي خدمات التدريب تعمل الآن.</span></button><button type="button" role="tab" aria-selected="false" data-shot="cheat"><b>الأوامر السريعة</b><span>الأمر المناسب لكل مهمة.</span></button></div>
+    <div class="shot-stage" tabindex="0"><img src="screenshots/ar/menu.png" width="1560" height="1100" alt="المرشد"></div>
+    <p class="shot-cap">يظهر عند الدخول ويتذكر أين وصلت.</p>
   </div>
 </div></section>
 
 <section id="lessons-ar"><div class="wrap split">
   <div class="split-head">
-    <h2><!--ar:lesson:lessons-->17 درسا<!--/ar-->، ولكل درس تمرين يُختبر مباشرة.</h2>
-    <p class="lead">ينتهي كل درس بتطبيق عملي على خدمات التدريب يتحقق منه المرشد بنفسه، والدروس مرتّبة من التقاط الحزم إلى التحصين.</p>
+    <h2><!--ar:lesson:lessons-->17 درسا<!--/ar--> في كل منها تحد</h2>
+    <p class="lead">أغلب التحديات تسأل عما لا تراه إلا إذا جربت الأدوات على خدمات المختبر، وعنوان كل درس يفتح نصه على GitHub.</p>
   </div>
   <div class="lessons"><!--lessons:ar-->
-    <div class="lrow" id="l-ar-01"><span class="lid">01</span><span class="lt">طبقات الشبكة والمقابس<span class="ld">تعلّم كيف يتصل جهازك بالشبكة، وكيف تتعرّف على الخدمات التي تستمع على منافذه.</span></span><span class="lmeta">الأساسيات</span></div>
-    <div class="lrow" id="l-ar-02"><span class="lid">02</span><span class="lt">التقاط الحزم وقراءتها باستخدام tcpdump<span class="ld">التقط حركة الشبكة لحظة مرورها، وحدّد بمرشّح ما تريد الاحتفاظ به منها، ثم اقرأ ما يحمله الطلب والاستجابة.</span></span><span class="lmeta">التقاط الحزم</span></div>
-    <div class="lrow" id="l-ar-03"><span class="lid">03</span><span class="lt">مسح المنافذ باستخدام nmap<span class="ld">اكتشف المنافذ المفتوحة على الجهاز، وافهم الفرق بين أنواع المسح ومتى تستخدم كلا منها.</span></span><span class="lmeta">مسح المنافذ</span></div>
-    <div class="lrow" id="l-ar-04"><span class="lid">04</span><span class="lt">تعداد الخدمات وقراءة لافتاتها<span class="ld">تواصل مع الخدمة يدويا، واستخلص من استجاباتها تفاصيل مفيدة.</span></span><span class="lmeta">تعداد الخدمات</span></div>
-    <div class="lrow" id="l-ar-05"><span class="lid">05</span><span class="lt">استطلاع خدمات HTTP ومخاطر النص الصريح<span class="ld">افحص خدمة HTTP، وتبيّن بنفسك خطورة البروتوكولات التي تنقل البيانات بنص صريح.</span></span><span class="lmeta">الويب</span></div>
-    <div class="lrow" id="l-ar-06"><span class="lid">06</span><span class="lt">الاستطلاع عبر نظام أسماء النطاقات<span class="ld">استعلم عن أنواع مختلفة من السجلات، وافهم ما يكشفه نظام أسماء النطاقات من معلومات.</span></span><span class="lmeta">أسماء النطاقات</span></div>
-    <div class="lrow" id="l-ar-07"><span class="lid">07</span><span class="lt">بروتوكول TLS والشهادات الرقمية<span class="ld">افحص خدمة تعمل ببروتوكول TLS واقرأ شهادتها، ثم احكم على مدى جدارتها بالثقة.</span></span><span class="lmeta">الشهادات الرقمية</span></div>
-    <div class="lrow" id="l-ar-08"><span class="lid">08</span><span class="lt">الجدار الناري على مستوى المضيف<span class="ld">اقرأ قواعد الجدار الناري وافهم منطقها، وتعرّف على فكرة المنع الافتراضي.</span></span><span class="lmeta">الجدار الناري</span></div>
-    <div class="lrow" id="l-ar-09"><span class="lid">09</span><span class="lt">تحليل حركة الشبكة ورصد الهجمات<span class="ld">ميّز ملامح النشاط الشائع في حركة الشبكة الملتقطة، ومنها مسح المنافذ.</span></span><span class="lmeta">الكشف</span></div>
-    <div class="lrow" id="l-ar-10"><span class="lid">10</span><span class="lt">الكشف والتحصين<span class="ld">اربط الدروس السابقة بعضها ببعض لتكوّن طريقة تفكير المدافع وخطوات ثابتة تعيدها على أي مضيف.</span></span><span class="lmeta">الدفاع</span></div>
-    <div class="lrow" id="l-ar-11"><span class="lid">11</span><span class="lt">خدمات UDP ولماذا تختبئ<span class="ld">افحص خدمة UDP وخاطبها وافهم لماذا يسهل تفويتها.</span></span><span class="lmeta">بروتوكول UDP</span></div>
-    <div class="lrow" id="l-ar-12"><span class="lid">12</span><span class="lt">ربط النتائج للوصول<span class="ld">اتبع أثرا من تسريب صغير إلى وصول حقيقي كما يجري التقييم الواقعي.</span></span><span class="lmeta">ربط النتائج</span></div>
-    <div class="lrow" id="l-ar-13"><span class="lid">13</span><span class="lt">اقرأ الالتقاط كمحقق<span class="ld">افتح ملف التقاط محفوظا وأعد بناء ما جرى من الحزم وحدها.</span></span><span class="lmeta">التحقيق الجنائي</span></div>
-    <div class="lrow" id="l-ar-14"><span class="lid">14</span><span class="lt">اعثر على الهجوم في السجلات<span class="ld">اقرأ سجل مصادقة والتقط محاولة تخمين شاملة ومصدرها.</span></span><span class="lmeta">السجلات</span></div>
-    <div class="lrow" id="l-ar-15"><span class="lid">15</span><span class="lt">حصّن الباب الذي دخلت منه<span class="ld">افهم الإعدادات التي تجعل خادم SSH صعب المهاجمة وشاهدها مطبقة.</span></span><span class="lmeta">التحصين</span></div>
-    <div class="lrow" id="l-ar-16"><span class="lid">16</span><span class="lt">قراءة ترويسات الأمان<span class="ld">اقرأ ترويسات استجابة HTTP التي تخبر المتصفح كيف يحمي مستخدميه، واكتشف الغائب منها.</span></span><span class="lmeta">ترويسات الأمان</span></div>
-    <div class="lrow" id="l-ar-17"><span class="lid">17</span><span class="lt">الفحص بالبرامج النصية في nmap<span class="ld">استخدم محرّك البرامج النصية في nmap لتستخرج عناوين الصفحات والشهادات ولافتات الخدمات في فحص واحد، واعرف البرامج النصية التي يمكن تشغيلها بأمان.</span></span><span class="lmeta">برامج nmap النصية</span></div>
+    <div class="lrow" id="l-ar-01"><span class="lid">01</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/01-stack-and-sockets.md">طبقات الشبكة والمقابس</a><span class="ld">تعلم كيف يتصل جهازك بالشبكة، وكيف تتعرف على الخدمات التي تستمع على منافذه.</span></span><span class="lmeta">10 دقائق</span></div>
+    <div class="lrow" id="l-ar-02"><span class="lid">02</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/02-tcpdump.md">التقاط الحزم وقراءتها باستخدام tcpdump</a><span class="ld">التقط حركة الشبكة لحظة مرورها، وحدد بمرشح ما تريد الاحتفاظ به منها، ثم اقرأ ما يحمله الطلب والاستجابة.</span></span><span class="lmeta">12 دقيقة</span></div>
+    <div class="lrow" id="l-ar-03"><span class="lid">03</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/03-nmap.md">مسح المنافذ باستخدام nmap</a><span class="ld">اعرف المنافذ المفتوحة على الجهاز، وافهم الفرق بين أنواع المسح ومتى تستخدم كلا منها.</span></span><span class="lmeta">12 دقيقة</span></div>
+    <div class="lrow" id="l-ar-04"><span class="lid">04</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/04-enumeration.md">تعداد الخدمات وقراءة لافتاتها</a><span class="ld">تواصل مع الخدمة يدويا، واستخلص من استجاباتها تفاصيل مفيدة.</span></span><span class="lmeta">10 دقائق</span></div>
+    <div class="lrow" id="l-ar-05"><span class="lid">05</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/05-http-cleartext.md">استطلاع خدمات HTTP ومخاطر النص الصريح</a><span class="ld">افحص خدمة HTTP، وتبين بنفسك خطورة البروتوكولات التي تنقل البيانات بنص صريح.</span></span><span class="lmeta">10 دقائق</span></div>
+    <div class="lrow" id="l-ar-06"><span class="lid">06</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/06-dns.md">الاستطلاع بنظام أسماء النطاقات</a><span class="ld">استعلم عن أنواع مختلفة من السجلات، وافهم ما يكشفه نظام أسماء النطاقات من معلومات.</span></span><span class="lmeta">10 دقائق</span></div>
+    <div class="lrow" id="l-ar-07"><span class="lid">07</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/07-tls.md">بروتوكول TLS والشهادات الرقمية</a><span class="ld">افحص خدمة تعمل ببروتوكول TLS واقرأ شهادتها، ثم احكم على مدى جدارتها بالثقة.</span></span><span class="lmeta">12 دقيقة</span></div>
+    <div class="lrow" id="l-ar-08"><span class="lid">08</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/08-firewall.md">جدار الحماية على الجهاز</a><span class="ld">اقرأ قواعد جدار الحماية وافهم منطقها، وتعرف على فكرة المنع الافتراضي.</span></span><span class="lmeta">12 دقيقة</span></div>
+    <div class="lrow" id="l-ar-09"><span class="lid">09</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/09-traffic-analysis.md">تحليل حركة الشبكة ورصد الهجمات</a><span class="ld">ميز ملامح النشاط الشائع في حركة الشبكة الملتقطة، ومنها مسح المنافذ.</span></span><span class="lmeta">12 دقيقة</span></div>
+    <div class="lrow" id="l-ar-10"><span class="lid">10</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/10-defense.md">الكشف والتحصين</a><span class="ld">اربط الدروس السابقة بعضها ببعض لتخرج منها بطريقة تفكير المدافع وخطوات ثابتة تعيدها على أي جهاز.</span></span><span class="lmeta">10 دقائق</span></div>
+    <div class="lrow" id="l-ar-11"><span class="lid">11</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/11-udp.md">خدمات UDP ولماذا تغيب عن المسح</a><span class="ld">امسح خدمة UDP وخاطبها بنفسك، وافهم لماذا يسهل أن تفوتك.</span></span><span class="lmeta">10 دقائق</span></div>
+    <div class="lrow" id="l-ar-12"><span class="lid">12</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/12-loot-chain.md">من تسريب صغير إلى دخول كامل</a><span class="ld">اتبع أثر تسريب صغير حتى تدخل النظام، كما يجري في التقييم الأمني الحقيقي.</span></span><span class="lmeta">15 دقيقة</span></div>
+    <div class="lrow" id="l-ar-13"><span class="lid">13</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/13-pcap-forensics.md">اقرأ ملف الحزم بعين المحقق</a><span class="ld">افتح ملف حزم محفوظا، واعرف ما جرى من الحزم وحدها.</span></span><span class="lmeta">15 دقيقة</span></div>
+    <div class="lrow" id="l-ar-14"><span class="lid">14</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/14-log-analysis.md">ابحث عن الهجوم في السجلات</a><span class="ld">اقرأ سجل الدخول، واستخرج منه هجوما تخمينيا ومصدره.</span></span><span class="lmeta">12 دقيقة</span></div>
+    <div class="lrow" id="l-ar-15"><span class="lid">15</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/15-ssh-hardening.md">حصن الباب الذي دخلت منه</a><span class="ld">تعرف على الإعدادات التي تصعب مهاجمة خادم SSH، وشاهدها مطبقة في المختبر.</span></span><span class="lmeta">12 دقيقة</span></div>
+    <div class="lrow" id="l-ar-16"><span class="lid">16</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/16-security-headers.md">قراءة ترويسات الأمان</a><span class="ld">اقرأ ترويسات استجابة HTTP التي تخبر المتصفح كيف يحمي مستخدميه، واعرف الغائب منها.</span></span><span class="lmeta">12 دقيقة</span></div>
+    <div class="lrow" id="l-ar-17"><span class="lid">17</span><span class="lt"><a href="https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/ar/17-nmap-scripts.md">المسح بالبرامج النصية في nmap</a><span class="ld">استخدم محرك البرامج النصية في nmap لتستخرج عناوين الصفحات والشهادات ولافتات الخدمات في مسح واحد، واعرف ما يمكنك تشغيله منها بأمان.</span></span><span class="lmeta">15 دقيقة</span></div>
     <!--/lessons-->
   </div>
 </div></section>
 
 <section class="tint" id="ctf-ar"><div class="wrap split">
   <div class="split-head">
-    <h2>ابحث عن <!--ar:code:flags-->6 رموز سرية<!--/ar--> واجمع <!--ar:point:points-->110 نقاط<!--/ar-->.</h2>
-    <p class="lead">التقاط الأعلام أسلوب تدريب معروف في الأمن السيبراني، خبّأنا فيه رموزا سرية داخل المختبر في أماكن يتركها فيها مشرف مهمل، فتكشف كل رمز بأدواتك ثم تسلّمه بالأمر <code>netsec submit flag{...}</code> لتكسب نقاطه، ويأخذك الدرس الثاني عشر في السلسلة كلها خطوة بخطوة.</p>
+    <h2><!--ar:code:flags-->6 رموز سرية<!--/ar--> مجموعها <!--ar:point:points-->110 نقاط<!--/ar--></h2>
+    <p class="lead">الرمز السري سطر قصير مخبأ حيث يتركه مشرف مهمل، ويعرف هذا التدريب بالتقاط الأعلام، فاكشف كل رمز بأدوات المختبر ثم أرسله بالأمر <code>netsec submit flag{...}</code> لتكسب نقاطه.</p>
+    <p class="lead">يأخذك الدرس 12 إلى عدد منها خطوة بخطوة، وإذا أنهيت الدروس وكشفت الرموز كلها طبع لك المرشد شهادة إتمام.</p>
   </div>
-  <div><table class="board"><thead><tr><th>التحدي</th><th>أين تبحث</th><th>النقاط</th></tr></thead><tbody><tr><td><b>مستكشف مبتدئ</b><span>خدمة الويب تُخفي صفحة ما كان ينبغي أن تظهر، يكشفها أول طلب بـ curl.</span></td><td><code>8080</code></td><td class="num">10 نقاط</td></tr><tr><td><b>قارئ المصدر</b><span>الصفحة الرئيسة تُخفي ملاحظة في مصدر HTML لا في النص الذي أمامك.</span></td><td><code>8080</code></td><td class="num">10 نقاط</td></tr><tr><td><b>باب مفتوح</b><span>يدلّك ملف robots.txt على مسارات ما كان يُفترض أن تُنشر، وفي أحدها نسخة احتياطية من ملف الإعداد.</span></td><td><code>8080</code></td><td class="num">20 نقطة</td></tr><tr><td><b>غير موثّق</b><span>إحدى الخدمات تنفّذ أوامر أكثر مما تُعلن عنه، والتعداد الجيّد يكشف الأمر الخفيّ.</span></td><td><code>9000</code></td><td class="num">20 نقطة</td></tr><tr><td><b>تسريب واحد وثلاثة أبواب</b><span>وحدة تحكّم بنص صريح تستخدم كلمة مرور سبق أن رأيتها تمرّ على الشبكة.</span></td><td><code>2323</code></td><td class="num">30 نقطة</td></tr><tr><td><b>مخبأ على مرأى</b><span>شهادة TLS تحمل حقلا زائدا ما كان ينبغي وجوده، فاقرأ حقل الموضوع كاملا.</span></td><td><code>8443</code></td><td class="num">20 نقطة</td></tr><tr class="total"><td colspan="2">المجموع، ومعه شارة الأستاذ</td><td class="num"><!--ar:point:points-->110 نقاط<!--/ar--></td></tr></tbody></table></div>
+  <div><table class="board"><thead><tr><th>الرمز</th><th>المنفذ</th><th>النقاط</th></tr></thead><tbody><tr><td><b>مستكشف مبتدئ</b><span>في خدمة الويب صفحة ما كان ينبغي أن تظهر، ويكشفها أول طلب بأداة curl.</span></td><td class="num">8080</td><td class="num pts">10</td></tr><tr><td><b>قارئ المصدر</b><span>في مصدر HTML للصفحة الرئيسية ملاحظة لا تظهر في النص الذي أمامك.</span></td><td class="num">8080</td><td class="num pts">10</td></tr><tr><td><b>باب لم يغلق</b><span>يدلك ملف robots.txt على مسارات ما كان ينبغي أن تنشر، وفي أحدها نسخة احتياطية من ملف الإعداد.</span></td><td class="num">8080</td><td class="num pts">20</td></tr><tr><td><b>غير موثق</b><span>تنفذ إحدى الخدمات أوامر أكثر مما تعلن، والتعداد الجيد يكشف الأمر الخفي.</span></td><td class="num">9000</td><td class="num pts">20</td></tr><tr><td><b>تسريب واحد وثلاثة أبواب</b><span>وحدة تحكم بنص صريح تستخدم كلمة مرور رأيتها من قبل تمر على الشبكة.</span></td><td class="num">2323</td><td class="num pts">30</td></tr><tr><td><b>مخبأ على مرأى</b><span>في شهادة TLS حقل ما كان ينبغي أن يكون فيها، فاقرأ حقل الموضوع كاملا.</span></td><td class="num">8443</td><td class="num pts">20</td></tr><tr class="total"><td colspan="2">المجموع</td><td class="num"><!--n:points-->110<!--/n--></td></tr></tbody></table></div>
 </div></section>
 
-<section id="features-ar"><div class="wrap split">
+<section id="tools-ar"><div class="wrap">
+  <h2>ما تجده داخل المختبر</h2>
+  <p class="lead">لا تثبت شيئا أثناء الدرس، فالأدوات كلها في الصورة ومعها المرشد.</p>
+  <div class="tools"><div><h3>الأدوات</h3><ul class="toollist"><li>nmap</li><li>tcpdump</li><li>ngrep</li><li>openssl</li><li>dig</li><li>whois</li><li>netcat</li><li>socat</li><li>curl</li><li>wget</li><li>hping3</li><li>nftables</li><li>iptables</li><li>mtr</li><li>traceroute</li></ul></div><div><h3>أوامر المرشد</h3><table class="cmds"><tr><td><code>netsec</code></td><td>افتح المرشد</td></tr><tr><td><code>netsec next</code></td><td>افتح الدرس التالي</td></tr><tr><td><code>netsec lesson 05</code></td><td>اقرأ درسا محددا</td></tr><tr><td><code>netsec check 05 &lt;answer&gt;</code></td><td>تحقق من إجابتك</td></tr><tr><td><code>netsec ctf</code></td><td>اعرض لوحة التحديات</td></tr><tr><td><code>netsec submit flag{...}</code></td><td>أرسل رمزا كشفته</td></tr><tr><td><code>netsec targets</code></td><td>اعرض حالة الخدمات</td></tr><tr><td><code>netsec cert</code></td><td>اطبع شهادتك بعد أن تنهي كل شيء</td></tr><tr><td><code>netsec lang ar</code></td><td>اختر العربية</td></tr></table></div></div>
+</div></section>
+
+<section class="tint" id="start-ar"><div class="wrap split">
   <div class="split-head">
-    <h2>أكثر من دروس تقرؤها.</h2>
-    <p class="lead">مرشد يعلّمك، وخدمات حقيقية تتدرّب عليها، وتحديات تتنافس فيها، كلها في مكان واحد.</p>
+    <h2>التشغيل</h2>
+    <p class="lead">تحتاج إلى Docker وحده، فالمختبر كله في صورة واحدة.</p>
   </div>
-  <dl class="feats"><div><dt>مرشد يصحّح إجابتك</dt><dd>برنامج netsec هو معلّمك داخل الطرفية، يعرض لك هدف كل درس وتمرينه ثم يتأكد من حلّك باختباره مباشرة على الخدمات العاملة، فيُحفظ تقدّمك مع كل إجابة صحيحة ويبقى معك بين الجلسات.</dd></div><div><dt>معزول وآمن</dt><dd>كل الخدمات محبوسة داخل البيئة المعزولة ولا تستقبل إلا اتصالات من داخلها، فتستخدم الأدوات الهجومية بحرّية دون أن تؤذي أحدا، وهذه هي الطريقة الصحيحة لإتقانها.</dd></div><div><dt>أدوات حقيقية</dt><dd>تجد nmap وtcpdump وopenssl وdig وnetcat وhping3 وغيرها جاهزة للعمل، وهي الأدوات ذاتها التي يعتمدها المحترفون في الميدان.</dd></div><div><dt>عربية وإنجليزية</dt><dd>كل درس وتمرين وتلميح متوفّر باللغتين، تنتقل بينهما وقتما تشاء دون أن تفقد تقدّمك.</dd></div><div><dt>شارات وشهادة</dt><dd>سبع شارات تكسبها تباعا مع كل درس تُنهيه وكل رمز تكشفه، ثم شهادة إتمام تطبعها حين تُنهي الدروس والتحديات كلها.</dd></div><div><dt>من الاستطلاع إلى التحصين</dt><dd>تمرّ على التقاط الحزم وفحص المنافذ وتعداد الخدمات، وHTTP وTLS وDNS وUDP، ثم قراءة السجلات وتحصين SSH، فتخرج بجولة أولى شاملة في أمن الشبكات.</dd></div></dl>
-</div></section>
-
-<section class="tint" id="tools-ar"><div class="wrap">
-  <h2>الأدوات جاهزة من البداية.</h2>
-  <p class="lead">لن تحتاج إلى تثبيت أي شيء أثناء الدرس، فالمختبر يأتي بعُدّة أمن شبكات كاملة ومعها المرشد الذي يوجّهك.</p>
-  <div class="tools"><div><h3>داخل المختبر</h3><ul class="toollist"><li>nmap</li><li>tcpdump</li><li>ngrep</li><li>openssl</li><li>dig</li><li>whois</li><li>netcat</li><li>socat</li><li>curl</li><li>wget</li><li>hping3</li><li>nftables</li><li>iptables</li><li>mtr</li><li>traceroute</li></ul></div><div><h3>تحكّم بها عبر netsec</h3><table class="cmds"><tr><td><code>netsec</code></td><td>افتح المرشد التفاعلي</td></tr><tr><td><code>netsec next</code></td><td>انتقل إلى درسك التالي</td></tr><tr><td><code>netsec lesson 05</code></td><td>اقرأ درسا محدّدا</td></tr><tr><td><code>netsec check 05 &lt;answer&gt;</code></td><td>تحقّق من حلّ تمرين</td></tr><tr><td><code>netsec ctf</code></td><td>اعرض لوحة التحديات</td></tr><tr><td><code>netsec submit flag{...}</code></td><td>سلّم رمزا كشفته</td></tr><tr><td><code>netsec targets</code></td><td>اعرض حالة الخدمات</td></tr><tr><td><code>netsec cert</code></td><td>اطبع شهادتك حين تُنهي</td></tr><tr><td><code>netsec lang en</code></td><td>بدّل إلى الإنجليزية</td></tr></table></div></div>
-</div></section>
-
-<section id="start-ar"><div class="wrap split">
-  <div class="split-head">
-    <h2>جاهز في دقيقة.</h2>
-    <p class="lead">كل ما تحتاجه هو Docker، والباقي موجود داخل الصورة.</p>
-  </div>
-  <div class="starts">
-    <h3>من المصدر</h3>
-    <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-ar">نسخ</button><pre id="qs-ar">git clone https://github.com/SiteQ8/Shabakah.git
+  <ol class="starts">
+    <li><h3>شغل المختبر</h3>
+      <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-ar">نسخ</button><pre id="qs-ar">git clone https://github.com/SiteQ8/Shabakah.git
 cd Shabakah
-docker compose up -d --build
-ssh -p 2222 learner@localhost</pre></div>
-    <h3>أو بالصورة الجاهزة من سجل GitHub</h3>
-    <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-ar2">نسخ</button><pre id="qs-ar2">docker run -d --name shabakah --cap-add NET_ADMIN -p 2222:22 ghcr.io/siteq8/shabakah:latest
-ssh -p 2222 learner@localhost</pre></div>
-    <p class="muted">كلمة المرور محدّدة في docker-compose.yml، وقيمتها الافتراضية shabakah.</p>
-  </div>
+docker compose up -d --build</pre></div>
+      <p>أو بالصورة الجاهزة، وهي لأجهزة Intel وARM:</p>
+      <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-ar2">نسخ</button><pre id="qs-ar2">docker run -d --name shabakah --cap-add NET_ADMIN \
+  -p 2222:22 ghcr.io/siteq8/shabakah:latest</pre></div>
+      <p>درس جدار الحماية وحده يحتاج إلى <code>NET_ADMIN</code>.</p></li>
+    <li><h3>ادخل إليه</h3>
+      <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-ar3">نسخ</button><pre id="qs-ar3">ssh -p 2222 learner@localhost</pre></div>
+      <p>تدخل بكلمة المرور <code>shabakah</code> أول مرة، فاختر غيرها في المتغير <code>LEARNER_PASSWORD</code> قبل أن يشاركك أحد المختبر.</p></li>
+    <li><h3>ابدأ أول درس</h3>
+      <div class="copywrap"><button type="button" class="copybtn" data-copy="qs-ar4">نسخ</button><pre id="qs-ar4">netsec lang ar
+netsec next</pre></div></li>
+  </ol>
 </div></section>
 
-<section class="tint" id="faq-ar"><div class="wrap split">
-  <div class="split-head"><h2>أسئلة شائعة.</h2></div>
-  <div class="faq"><details><summary>هل تشغيله خطر على جهازي؟</summary><p>لا، فكل شيء محبوس داخل البيئة المعزولة ولا شيء يخرج إلى شبكتك، فتشغّل nmap وtcpdump وhping3 بأقوى صورها دون أن تُلحق ضررا بأحد، ولهذا فالمختبر المعزول هو المكان الصحيح لتعلّم هذه الأدوات.</p></details><details><summary>هل أحتاج إلى خبرة بسطر الأوامر مسبقا؟</summary><p>تكفي معرفة بسيطة بالطرفية، فالمرشد يعرض لك الأوامر الدقيقة في كل درس، وورقة الأوامر السريعة على بُعد ضغطة، والتكرار كفيل بترسيخ المهارة.</p></details><details><summary>هل يحتاج إلى اتصال بالإنترنت؟</summary><p>يحتاجه مرة واحدة فقط لتنزيل الصورة أو بنائها، ثم يعمل كل شيء بعد ذلك دون إنترنت، حتى خادم الأسماء الخاص بالمختبر.</p></details><details><summary>هل يصلح لتدريس صف أو تنظيم ورشة؟</summary><p>نعم، فهو مفتوح المصدر برخصة MIT وبلغتين، ويكفي كل متعلّم أن يشغّل نسخته الخاصة، فتقدّم كل واحد ونقاطه مستقلّة عن غيره.</p></details><details><summary>أين أُبلّغ عن مشكلة أو أقترح درسا جديدا؟</summary><p>افتح مسألة (Issue) في مستودع المشروع على GitHub، ونرحّب بكل مساهمة بدروس أو خدمات جديدة.</p></details></div>
+<section id="faq-ar"><div class="wrap split">
+  <div class="split-head"><h2>أسئلة</h2></div>
+  <div class="faq"><details><summary>هل في تشغيله خطر؟</summary><p>خدمات التدريب ضعيفة عمدا، لكنها لا تستقبل اتصالا إلا من داخل المختبر، ولا ينشر المختبر غير منفذ SSH، فأبق هذا المنفذ بعيدا عن الشبكات المشتركة، ولا تستخدم الأدوات إلا على المختبر أو على أنظمة تملكها.</p></details><details><summary>هل أحتاج إلى خبرة بسطر الأوامر؟</summary><p>القليل منها يكفي، فكل درس يعرض أوامره كما تكتب، والأمر <code>netsec cheat</code> يجمع أهمها في شاشة واحدة.</p></details><details><summary>هل يحتاج إلى الإنترنت؟</summary><p>مرة واحدة عند تنزيل الصورة أو بنائها، ثم يعمل المختبر دون اتصال، ومعه خادم الأسماء الذي فيه.</p></details><details><summary>هل يصلح لتدريس صف أو ورشة؟</summary><p>نعم، فشغل لكل متدرب مختبره على منفذ خاص به ليبقى تقدمه له وحده، ثم نفذ <code>netsec reset</code> قبل الصف التالي.</p></details><details><summary>أين أبلغ عن مشكلة أو أقترح درسا؟</summary><p>اكتبها في صفحة المشكلات (Issues) على GitHub، ونرحب بالدروس والخدمات الجديدة.</p></details></div>
 </div></section>
 
 <footer><div class="wrap foot">
-  <span>من تطوير علي العنزي، ومفتوح المصدر برخصة MIT.</span>
-  <a href="https://github.com/SiteQ8/Shabakah">github.com/SiteQ8/Shabakah</a>
+  <span>أعده علي العنزي، ورخصته MIT</span>
+  <a href="https://github.com/SiteQ8/Shabakah">الشيفرة على GitHub</a>
 </div></footer>
 </main>
 
 <script>
 (function(){
   "use strict";
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function store(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   function load(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 
@@ -589,66 +558,61 @@ ssh -p 2222 learner@localhost</pre></div>
   }
   langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
 
+  // Arrow keys move along a row of tabs, in the direction the page is read.
+  function byKeys(tabs, choose){
+    tabs.forEach(function(t, i){
+      t.addEventListener('keydown', function(ev){
+        var ahead = document.documentElement.dir==='rtl' ? 'ArrowLeft' : 'ArrowRight';
+        var step = ev.key===ahead || ev.key==='ArrowDown' ? 1
+          : ev.key==='ArrowLeft' || ev.key==='ArrowRight' || ev.key==='ArrowUp' ? -1
+          : ev.key==='Home' ? -i : ev.key==='End' ? tabs.length-1-i : 0;
+        if(!step) return;
+        ev.preventDefault();
+        var next = tabs[(i + step + tabs.length) % tabs.length];
+        choose(next);
+        next.focus();
+      });
+    });
+  }
+  function mark(tabs, tab){
+    tabs.forEach(function(t){
+      var on = t===tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+  }
+
   // The lab map: each port is a tab that shows its service.
   document.querySelectorAll('[data-map]').forEach(function(map){
     var tabs = Array.prototype.slice.call(map.querySelectorAll('.port'));
-    var panels = Array.prototype.slice.call(map.querySelectorAll('.pdetail'));
-    function show(tab, focus){
-      tabs.forEach(function(t){
-        var on = t===tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-      });
-      panels.forEach(function(p){
-        var on = p.id === tab.getAttribute('aria-controls');
-        p.hidden = !on;
-        if(on && !reduce){ p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap'); }
-      });
-      if(focus) tab.focus();
+    var panels = map.querySelectorAll('.pdetail');
+    function show(tab){
+      mark(tabs, tab);
+      panels.forEach(function(p){ p.hidden = p.id !== tab.getAttribute('aria-controls'); });
     }
-    tabs.forEach(function(t, i){
-      t.addEventListener('click', function(){ show(t, false); });
-      t.addEventListener('keydown', function(ev){
-        var step = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[ev.key];
-        if(ev.key==='Home') step = -i; else if(ev.key==='End') step = tabs.length-1-i;
-        if(step===undefined) return;
-        ev.preventDefault();
-        show(tabs[(i + step + tabs.length) % tabs.length], true);
-      });
-    });
-    show(tabs[0], false);
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t); }); });
+    byKeys(tabs, show);
+    show(tabs[0]);
   });
 
-  // Screenshot gallery
-  var CAPS = {
-    en:{menu:"The guide greets you when you SSH in and remembers your progress.",
-        lesson:"Each lesson shows the objective, the material, and a challenge to check.",
-        ctf:"The flag board tracks the flags you have found and your score.",
-        achievements:"Badges unlock as you clear lessons and capture flags.",
-        targets:"See at a glance which practice services are up.",
-        cheat:"A cheat sheet of the exact commands, one keypress away."},
-    ar:{menu:"يستقبلك المرشد فور دخولك ويتذكّر أين وصلت.",
-        lesson:"يعرض كل درس هدفه ومادته وتمرينا يُصحّح لك.",
-        ctf:"تتابع في لوحة التحديات ما كشفته من رموز ومجموع نقاطك.",
-        achievements:"تكسب الشارات كلما أتممت دروسا وكشفت رموزا سرية.",
-        targets:"تعرف بلمحة أي خدمات التدريب تعمل الآن.",
-        cheat:"ورقة بأهم الأوامر على بُعد ضغطة واحدة."}
-  };
+  // Screens of the guide
   ['en','ar'].forEach(function(lang){
     var scope = mains[lang];
-    var tabs = scope.querySelectorAll('.shot-tabs button');
-    var img = scope.querySelector('.shot-stage img');
+    var tabs = Array.prototype.slice.call(scope.querySelectorAll('.shot-tabs button'));
+    var stage = scope.querySelector('.shot-stage');
+    var img = stage.querySelector('img');
     var cap = scope.querySelector('.shot-cap');
-    tabs.forEach(function(tab){
-      tab.addEventListener('click', function(){
-        var key = tab.getAttribute('data-shot');
-        tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t===tab)); });
-        if(!reduce){ img.style.opacity = '0'; img.onload = function(){ img.style.opacity = '1'; }; }
-        img.src = (lang==='ar' ? 'screenshots/ar/' : 'screenshots/') + key + '.png';
-        img.alt = tab.textContent;
-        cap.textContent = CAPS[lang][key];
-      });
-    });
+    function show(tab){
+      mark(tabs, tab);
+      img.src = (lang==='ar' ? 'screenshots/ar/' : 'screenshots/') + tab.getAttribute('data-shot') + '.png';
+      img.alt = tab.querySelector('b').textContent;
+      img.removeAttribute('height');
+      cap.textContent = tab.querySelector('span').textContent;
+      stage.scrollTop = 0;
+    }
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t); }); });
+    byKeys(tabs, show);
+    mark(tabs, tabs[0]);
   });
 
   // Copy buttons
@@ -657,7 +621,7 @@ ssh -p 2222 learner@localhost</pre></div>
       var pre = document.getElementById(btn.getAttribute('data-copy'));
       if(!pre) return;
       var label = btn.textContent;
-      var done = function(){ btn.textContent = document.documentElement.lang==='ar' ? 'نُسخ' : 'Copied'; setTimeout(function(){ btn.textContent = label; }, 1400); };
+      var done = function(){ btn.textContent = document.documentElement.lang==='ar' ? 'في الحافظة' : 'Copied'; setTimeout(function(){ btn.textContent = label; }, 1400); };
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(pre.textContent).then(done, done); }
     });
   });
@@ -665,5 +629,38 @@ ssh -p 2222 learner@localhost</pre></div>
   setLang(pickInitial());
 })();
 </script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذا المختبر عمل مستقل لعلي العنزي ولا يمثل أي جهة، وخدمات التدريب فيه ضعيفة عمدا فلا تنشر منافذها على شبكة حقيقية، ولا تستخدم أدواته إلا عليه أو على أنظمة تملكها أو معك إذن مكتوب بفحصها.</span><span data-l="en" lang="en" dir="ltr">Shabakah is independent work by Ali AlEnezi and speaks for no organisation. Its practice services are weak on purpose, so never publish their ports to a real network. Use its tools only on the lab, on systems you own or where you have written permission to test.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at=".map .ports" hidden><h2><span data-l="ar" lang="ar" dir="rtl">خدمات المختبر</span><span data-l="en" lang="en" dir="ltr">The services in the lab</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر منفذا لترى الخدمة التي تعمل خلفه والدروس التي تستخدمه والرموز المخبأة فيه.</span><span data-l="en" lang="en" dir="ltr">Choose a port to see the service behind it, the lessons that use it and the flags hidden there.</span></p></div>
+      <div class="sq-step" data-at=".shots" hidden><h2><span data-l="ar" lang="ar" dir="rtl">شاشات المرشد</span><span data-l="en" lang="en" dir="ltr">Screens of the guide</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر شاشة لترى ما يعرضه المرشد في الطرفية قبل أن تشغل المختبر.</span><span data-l="en" lang="en" dir="ltr">Choose a screen to see what the guide shows in the terminal, before you run anything.</span></p></div>
+      <div class="sq-step" data-at="#l-01, #l-ar-01" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الدروس</span><span data-l="en" lang="en" dir="ltr">The lessons</span></h2><p><span data-l="ar" lang="ar" dir="rtl">لكل درس هدفه ووقته التقريبي، وعنوانه يفتح نص الدرس كاملا.</span><span data-l="en" lang="en" dir="ltr">Each lesson has its objective and a rough time, and its title opens the full text.</span></p></div>
+      <div class="sq-step" data-at=".board" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الرموز السرية</span><span data-l="en" lang="en" dir="ltr">The flags</span></h2><p><span data-l="ar" lang="ar" dir="rtl">المنفذ الذي يختبئ خلفه كل رمز ونقاطه، والبحث عنه عليك.</span><span data-l="en" lang="en" dir="ltr">The port each flag hides behind and what it is worth. Finding it is up to you.</span></p></div>
+      <div class="sq-step" data-at=".cmds" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أوامر المرشد</span><span data-l="en" lang="en" dir="ltr">Commands of the guide</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هذه الأوامر تكفيك للتنقل بين الدروس والتحديات.</span><span data-l="en" lang="en" dir="ltr">These are enough to move between the lessons and the flags.</span></p></div>
+      <div class="sq-step" data-at=".starts" hidden><h2><span data-l="ar" lang="ar" dir="rtl">التشغيل</span><span data-l="en" lang="en" dir="ltr">Run it</span></h2><p><span data-l="ar" lang="ar" dir="rtl">انسخ الأوامر بترتيبها، وبعد الأمر الأخير يظهر لك أول درس.</span><span data-l="en" lang="en" dir="ltr">Copy the commands in order. After the last one the first lesson opens.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="shabakah-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
