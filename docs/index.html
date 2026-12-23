@@ -33,10 +33,9 @@
 "author":{"@type":"Person","name":"Ali AlEnezi","url":"https://github.com/SiteQ8"}}
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:160 700;font-display:swap;src:url("about/fonts/readex-pro-arabic-wght-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:160 700;font-display:swap;src:url("about/fonts/readex-pro-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --paper:#EEF2F8; --sheet:#FFFFFF; --tint:#E3E9F4;
   --ink:#0A1F4D; --ink-2:#34477A; --ink-3:#51618A;
@@ -74,9 +73,9 @@ p code{white-space:nowrap}
 /* header */
 header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
-.brand svg{height:28px;width:auto;display:block}
-.brand b{font-weight:600;font-size:1.0625rem}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{display:block}
+.brand b{font-weight:600;font-size:1.25rem;line-height:1.4}
 nav{display:flex;align-items:center;gap:24px}
 .navlink,.lang button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:.9375rem;color:var(--ink-2);text-decoration:none;cursor:pointer}
 .navlink:hover,.lang button:hover{color:var(--blue);text-decoration:underline}
@@ -273,15 +272,13 @@ footer{padding:32px 0;border-top:1px solid var(--rule)}
 </head>
 <body>
 <header><div class="wrap bar">
-  <a class="brand" href="./" aria-label="Shabakah">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 90" aria-hidden="true"><path fill="#0033A0" d="M10 0h40v10h-40zM100 0h10v10h-10zM40 10h10v10h-10zM0 20h10v10h-10zM20 20h10v10h-10zM40 20h10v10h-10zM90 20h10v10h-10zM110 20h10v10h-10zM40 30h10v10h-10zM0 40h30v10h-30zM40 40h10v10h-10zM60 40h10v10h-10zM80 40h10v10h-10zM100 40h10v10h-10zM120 40h10v10h-10zM0 50h10v10h-10zM20 50h10v10h-10zM40 50h10v10h-10zM60 50h10v10h-10zM80 50h10v10h-10zM100 50h10v10h-10zM120 50h10v10h-10zM0 60h130v10h-130zM60 80h10v10h-10z"/></svg><b>Shabakah</b>
-  </a>
+  <a class="brand" href="./" aria-label="Shabakah شبكة"><img src="favicon.svg" width="34" height="34" alt=""><b class="sq-l"><span data-l="ar" lang="ar">شبكة</span><span data-l="en" lang="en">Shabakah</span></b></a>
   <nav>
     <a class="navlink part" href="#screens" data-nav="screens" data-en="Screens" data-ar="الشاشات">Screens</a>
     <a class="navlink part" href="#lessons" data-nav="lessons" data-en="Lessons" data-ar="الدروس">Lessons</a>
     <a class="navlink part" href="#ctf" data-nav="ctf" data-en="Flags" data-ar="الرموز السرية">Flags</a>
     <a class="navlink part" href="#start" data-nav="start" data-en="Run it" data-ar="التشغيل">Run it</a>
-    <a class="navlink sq-l" href="about/"><span data-l="ar" lang="ar">عن المختبر</span><span data-l="en" lang="en">About</span></a>
+    <a class="navlink sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل</span><span data-l="en" lang="en">How it works</span></a>
     <button type="button" class="navlink sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button></div>
   </nav>

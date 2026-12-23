@@ -7,10 +7,6 @@ counts, Arabic number agreement), so run build_site.py after this script.
 import html
 import os
 import re
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import logo  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "index.html")
@@ -352,20 +348,17 @@ def build():
     css = open(os.path.join(ROOT, "tools", "page.css"), encoding="utf-8").read()
     js = open(os.path.join(ROOT, "tools", "page.js"), encoding="utf-8").read()
     header = '''<header><div class="wrap bar">
-  <a class="brand" href="./" aria-label="Shabakah">
-    LOGO_WORD<b>Shabakah</b>
-  </a>
+  <a class="brand" href="./" aria-label="Shabakah شبكة"><img src="favicon.svg" width="34" height="34" alt=""><b class="sq-l"><span data-l="ar" lang="ar">شبكة</span><span data-l="en" lang="en">Shabakah</span></b></a>
   <nav>
     <a class="navlink part" href="#screens" data-nav="screens" data-en="Screens" data-ar="الشاشات">Screens</a>
     <a class="navlink part" href="#lessons" data-nav="lessons" data-en="Lessons" data-ar="الدروس">Lessons</a>
     <a class="navlink part" href="#ctf" data-nav="ctf" data-en="Flags" data-ar="الرموز السرية">Flags</a>
     <a class="navlink part" href="#start" data-nav="start" data-en="Run it" data-ar="التشغيل">Run it</a>
-    <a class="navlink sq-l" href="about/"><span data-l="ar" lang="ar">عن المختبر</span><span data-l="en" lang="en">About</span></a>
+    <a class="navlink sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل</span><span data-l="en" lang="en">How it works</span></a>
     <button type="button" class="navlink sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button></div>
   </nav>
 </div></header>'''
-    header = header.replace("LOGO_WORD", logo.svg(logo.WORD, extra=' aria-hidden="true"'))
     page = (head + "<style>\n" + css + "</style>\n<script>document.documentElement.classList.add('js');</script>\n" + guide_css + "</head>\n<body>\n"
             + header + "\n\n" + main_block("en") + "\n\n" + main_block("ar") + "\n\n<script>\n" + js + "</script>\n" + guide + "</body>\n</html>\n")
     open(OUT, "w", encoding="utf-8").write(page)

@@ -18,7 +18,12 @@ All notable changes to Shabakah are recorded here.
 - Every other screen of the guide keeps to 80 columns as well. Only the commands
   of the cheat sheet may run over, so that they can be copied whole.
 - The website is shorter: the screens of the guide, the lessons, the flags and
-  how to run the lab, with an About page and a tour.
+  how to run the lab, with a tour. A page of its own follows lesson 12 from port
+  to port, under a film of a lesson being solved, and the site no longer asks
+  Google for its fonts.
+- The lab has a new sign, two machines and what passes between them, and its name
+  is set in the face of the page. The picture that is shown when the site is
+  shared lists the six services.
 
 ## 1.3.0
 

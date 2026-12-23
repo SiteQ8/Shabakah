@@ -37,8 +37,8 @@ VIEWS = [
     ("targets", ["targets"], b""),
     ("cheat", ["cheat"], b""),
 ]
-PALETTE = {"31": "#FF9B8F", "32": "#7FE0BB", "33": "#F5CB6B", "34": "#8FB2FF",
-           "35": "#D3A6F2", "36": "#7DD3E8"}
+PALETTE = {"31": "#F0914A", "32": "#7FE0BB", "33": "#F5CB6B", "34": "#8FB2FF",
+           "35": "#AEC4D7", "36": "#7DD3E8"}
 
 GREEN = "color:" + PALETTE["32"]
 

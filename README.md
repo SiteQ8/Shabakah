@@ -1,23 +1,18 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Shabakah">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Shabakah | شبكة
 
-# Shabakah | شبكة
+<!-- film -->
+![Ten seconds of Shabakah: the guide gives lesson 5 and its question, one request shows the password a login page gives away, and the guide accepts the answer](docs/about/flow.gif)
 
-A network security lab you SSH into. It runs on your own machine as one Docker image, and a guide in English and Arabic takes you through <!--n:lessons-->17<!--/n--> hands-on lessons against services that run inside it. Each lesson ends with a challenge that the guide checks on the spot, and <!--n:flags-->6<!--/n--> hidden flags worth <!--n:points-->110<!--/n--> points are there for whoever goes looking.
+Learn network security by hand, in a lab on your own machine.
+
+**[Open it](https://shabakah.3li.info/)** | [How it works](https://shabakah.3li.info/about/) | [بالعربية](#شبكة-بالعربية)
+<!-- /film -->
+
+The lab is one Docker image that you enter over SSH. A guide in English and Arabic takes you through <!--n:lessons-->17<!--/n--> hands-on lessons against services that run inside it. Each lesson ends with a challenge that the guide checks on the spot, and <!--n:flags-->6<!--/n--> hidden flags worth <!--n:points-->110<!--/n--> points are there for whoever goes looking.
 
 [![tests](https://github.com/SiteQ8/Shabakah/actions/workflows/docker-image.yml/badge.svg)](https://github.com/SiteQ8/Shabakah/actions/workflows/docker-image.yml)
 [![release](https://img.shields.io/github/v/release/SiteQ8/Shabakah?color=0033a0)](https://github.com/SiteQ8/Shabakah/releases)
 [![licence](https://img.shields.io/badge/licence-MIT-0033a0)](LICENSE)
-
-Website: https://shabakah.3li.info
-
-![The menu of the guide in the terminal](docs/screenshots/menu.png)
 
 ## Quick start
 
@@ -48,6 +43,8 @@ Only the firewall lesson needs `NET_ADMIN`. Everything else works without it.
 The guide is a program called `netsec`, and it opens when you log in. It shows
 the objective and the challenge of each lesson, checks your answer against the
 running services and keeps your progress between sessions.
+
+![The menu of the guide in the terminal](docs/screenshots/menu.png)
 
 ```
 netsec                      open the guide
@@ -93,8 +90,6 @@ shows.
 | 16 | [Reading security headers](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/16-security-headers.md) | Read the HTTP response headers that tell a browser how to protect its users, and spot the ones that are missing. |
 | 17 | [Scripted scanning with nmap](https://github.com/SiteQ8/Shabakah/blob/main/lab/lessons/en/17-nmap-scripts.md) | Use the Nmap Scripting Engine to pull titles, certificates and banners in one pass, and know which scripts are safe to run. |
 <!--/table-->
-
-![A lesson in the terminal](docs/screenshots/lesson.png)
 
 ## The practice services
 
@@ -163,7 +158,15 @@ before it publishes anything. New lessons, services and translations are welcome
 
 ## شبكة بالعربية
 
-مختبر لأمن الشبكات يعمل في بيئة Docker معزولة على جهازك وحده، فتدخل إليه ببروتوكول SSH ويأخذك مرشد بالعربية والإنجليزية في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات تعمل داخله، وينتهي كل درس بتحد يتحقق المرشد من إجابتك عنه في الحال.
+<!-- film-ar -->
+![عشر ثوان من شبكة: يعطيك المرشد الدرس الخامس وسؤاله، فيكشف طلب واحد كلمة المرور في صفحة الدخول، ثم يقبل المرشد الجواب](docs/about/flow-ar.gif)
+
+تعلم أمن الشبكات بالتطبيق في مختبر على جهازك.
+
+**[افتحها](https://shabakah.3li.info/)** | [شرحها](https://shabakah.3li.info/about/ar/)
+<!-- /film-ar -->
+
+يعمل المختبر في بيئة Docker معزولة، فتدخل إليه ببروتوكول SSH ويأخذك مرشد بالعربية والإنجليزية في <!--ar:lesson_applied:lessons-->17 درسا تطبيقيا<!--/ar--> على خدمات تعمل داخله، وينتهي كل درس بتحد يتحقق المرشد من إجابتك عنه في الحال.
 
 وفي المختبر <!--ar:code:flags-->6 رموز سرية<!--/ar--> تكشفها بأدواته ثم ترسلها لتجمع <!--ar:point:points-->110 نقاط<!--/ar-->، وإذا أنهيت الدروس وكشفت الرموز كلها طبع لك المرشد شهادة إتمام بالأمر `netsec certificate`.
 
@@ -214,43 +217,25 @@ netsec lang ar
 </div>
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Shabakah is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The path from one small leak to a console login is walked here first, and then in the chapter on offensive security of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Its chapter on network security has exercises in packet capture, port scanning and firewall rules that were solved in this lab before they went in.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The commands are tried in the lab whenever a lesson is added or one of its tools changes, so an exercise the book takes from it has been solved before it reaches the reader. It adds:
-
-- Exercises in packet capture, port scanning and firewall rules that readers solve on their own machine (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-- A login record with a brute force attack in it, to follow from the first failure to the way in (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- A packet capture of a small incident, from which readers work out who scanned the server (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- The whole path from one small leak to a console login, as an attacker walks it (chapter 20, Offensive Security and Assurance)
-
-The [About page](https://shabakah.3li.info/about/) shows where each of these lands in the book.
+Shabakah is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## في كتابي
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-مختبر «شبكة» يتدرب فيه طالب أمن الشبكات على جهازه، فيدخل إليه ببروتوكول SSH ويتدرج في دروسه مع مرشد يصحح إجاباته.
+الطريق من تسريب صغير إلى وحدة التحكم تمشيه في هذا المختبر ثم تجده في فصل التهديدات والمهاجمين من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، وفي فصل أمن الشبكات تمارين على التقاط الحزم ومسح المنافذ وقواعد جدار الحماية حلت كلها هنا قبل أن تدخل الكتاب.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
-
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
-
-تجرب الأوامر في المختبر كلما أضيف إليه درس أو تغيرت أداة من أدواته، فالتمرين الذي يأخذه الكتاب منه محلول قبل أن يصل إلى القارئ.
-
-- الطريق كله من تسريب صغير إلى الدخول من وحدة تحكم منسية، كما يمشيه المهاجم (الفصل 2، التهديدات والمهاجمون)
-- تمارين على التقاط الحزم ومسح المنافذ وقواعد جدار الحماية يحلها القارئ على جهازه (الفصل 7، أمن الشبكات)
-- سجل دخول فيه هجوم تخميني يتتبعه القارئ من أول محاولة فاشلة إلى الدخول (الفصل 14، مراقبة الأمن والعمليات الأمنية)
-- ملف حزم لحادثة صغيرة يعرف منه القارئ أي جهاز مسح الخادم (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-
-في [صفحة عن الأداة](https://shabakah.3li.info/about/ar/) موضع كل إضافة من فصول الكتاب.
+شبكة من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

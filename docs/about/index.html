@@ -1,82 +1,46 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About Shabakah</title>
-<meta name="description" content="Shabakah is a practice lab for students of network security. It runs on their own machine, they enter it over SSH, and a guide takes them through the lessons and checks their answers.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Shabakah | A network security lab on your own machine</title>
+<meta name="description" content="Learn network security by hand, in a lab on your own machine.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://shabakah.3li.info/about/">
-<link rel="alternate" hreflang="en" href="https://shabakah.3li.info/about/">
 <link rel="alternate" hreflang="ar" href="https://shabakah.3li.info/about/ar/">
+<link rel="alternate" hreflang="en" href="https://shabakah.3li.info/about/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Shabakah">
-<meta property="og:description" content="Shabakah is a practice lab for students of network security. It runs on their own machine, they enter it over SSH, and a guide takes them through the lessons and checks their answers.">
+<meta property="og:title" content="Shabakah | A network security lab on your own machine">
+<meta property="og:description" content="Learn network security by hand, in a lab on your own machine.">
 <meta property="og:url" content="https://shabakah.3li.info/about/">
-<meta property="og:image" content="https://shabakah.3li.info/about/share.jpg">
+<meta property="og:image" content="https://shabakah.3li.info/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="page.css">
+<script src="film.js" defer></script>
+<script src="copy.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../"><img src="mark.svg" width="44" height="44" alt=""><span>Shabakah</span></a>
-    <div class="ends">
-      <a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../">Open the tool</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1>About <span class="name">Shabakah</span></h1>
-        <p class="lead">Shabakah is a practice lab for students of network security. It runs on their own machine, they enter it over SSH, and a guide takes them through the lessons and checks their answers.</p>
-        <p class="lead">Its information is used to update Ali AlEnezi’s textbook, Cybersecurity in the Gulf.</p>
-        <p class="actions"><a class="btn" href="https://cyberingulf.3li.info/">The book’s website</a> <a class="textlink" href="https://gulfcyber.3li.info/">His Arabic reference book</a></p>
-      </div>
-      <div class="stage">
-        <a class="screen" href="../" tabindex="-1" aria-hidden="true"><img src="shot-en.webp" width="1200" height="750" alt=""></a>
-        <a class="books" href="https://cyberingulf.3li.info/"><img src="books-en.webp" width="800" height="674" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-  <section class="adds" aria-labelledby="adds">
-    <div class="wrap">
-      <div class="adds-head"><h2 id="adds">What the tool adds to the book</h2><p>The commands are tried in the lab whenever a lesson is added or one of its tools changes, so an exercise the book takes from it has been solved before it reaches the reader.</p></div>
-      <div class="flow">
-      <p class="flow-h"><a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a></p>
-      <ul class="flow-adds"><li>Exercises in packet capture, port scanning and firewall rules that readers solve on their own machine</li><li>A login record with a brute force attack in it, to follow from the first failure to the way in</li><li>A packet capture of a small incident, from which readers work out who scanned the server</li><li>The whole path from one small leak to a console login, as an attacker walks it</li></ul>
-      <svg class="flow-lines" viewBox="0 0 100 23" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 2.88C48 2.88 52 7.5 100 7.5"/><path d="M0 8.62C48 8.62 52 18.5 100 18.5"/><path d="M0 14.38C48 14.38 52 18.5 100 18.5"/><path d="M0 20.12C48 20.12 52 19.5 100 19.5"/></svg>
-      <ol class="flow-toc n23"><li><span class="n">1</span> <span class="t">The Gulf as a Cyber Theatre</span></li><li><span class="n">2</span> <span class="t">Threat Actors and Landmark Incidents</span></li><li><span class="n">3</span> <span class="t">National Cybersecurity Governance</span></li><li><span class="n">4</span> <span class="t">Laws, Regulations, and Standards</span></li><li><span class="n">5</span> <span class="t">Principles of Security Engineering and Risk</span></li><li><span class="n">6</span> <span class="t">Identity, Access and National Digital Identity</span></li><li><span class="n">7</span> <span class="t">Cryptography and Trust Infrastructure</span></li><li class="on"><span class="n">8</span> <span class="t">Network and Cloud Security, Residency and Sovereignty</span><ul class="own"><li>Exercises in packet capture, port scanning and firewall rules that readers solve on their own machine</li></ul></li><li><span class="n">9</span> <span class="t">Application Security and Open Banking</span></li><li><span class="n">10</span> <span class="t">Data Protection and Privacy Engineering</span></li><li><span class="n">11</span> <span class="t">Security Architecture in Practice</span></li><li><span class="n">12</span> <span class="t">Zero Trust Architecture</span></li><li><span class="n">13</span> <span class="t">Post Quantum Migration</span></li><li><span class="n">14</span> <span class="t">Critical Infrastructure and Operational Technology</span></li><li><span class="n">15</span> <span class="t">Telecommunications and Digital Infrastructure</span></li><li><span class="n">16</span> <span class="t">Healthcare Security</span></li><li><span class="n">17</span> <span class="t">Financial Services Security</span></li><li><span class="n">18</span> <span class="t">Government, Smart Cities and Digital Services</span></li><li class="on"><span class="n">19</span> <span class="t">Security Operations, Threat Intelligence and Incident Response</span><ul class="own"><li>A login record with a brute force attack in it, to follow from the first failure to the way in</li><li>A packet capture of a small incident, from which readers work out who scanned the server</li></ul></li><li class="on"><span class="n">20</span> <span class="t">Offensive Security and Assurance</span><ul class="own"><li>The whole path from one small leak to a console login, as an attacker walks it</li></ul></li><li><span class="n">21</span> <span class="t">People, Culture and Workforce</span></li><li><span class="n">22</span> <span class="t">Emerging Technologies</span></li><li><span class="n">23</span> <span class="t">Cyber Resilience and National Strategy</span></li></ol>
-    </div>
-    </div>
-  </section>
+<body class="f-exchange">
+<a class="skip" href="#services">Skip to the services</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/"><span class="by">Tools by&nbsp;</span>Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/Shabakah">Code</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a class="go" href="../?lang=en">Open Shabakah</a></nav></div></header>
+<main class="wrap manual">
+  <div class="name"><h1>Shabakah</h1><p class="ask">A network security lab on your own machine. You enter it over SSH, and a guide takes you through 17 lessons and checks every answer.</p></div>
+  <figure class="film"><video src="flow.mp4" poster="flow.jpg" data-phone="flow-phone" width="1408" height="992" loop muted playsinline preload="metadata" aria-label="Ten seconds of Shabakah: the guide gives lesson 5 and its question, one request shows the password a login page gives away, and the guide accepts the answer"></video><button type="button" hidden></button><figcaption>Lesson 5 in the terminal. The guide asks which password a login page gives away, one request finds it, and the guide checks the answer.</figcaption></figure>
+  <nav class="toc" aria-label="Contents"><a href="#services">Seven services and what they say</a><a href="#lesson-12">Lesson 12 from end to end</a><a href="#checks">How the guide checks</a><a href="#run">Run it</a><a href="#limits">What it leaves out</a><a href="#book">In the book</a></nav>
+  <section class="part" id="services"><h2>Seven services, and what each says to a stranger</h2><p>You start at the first one. The other six answer only from inside the lab. Beside each stands the command its lesson teaches, and the answer as the service writes it.</p><ol class="seven"><li><p class="port">2222<small>tcp</small></p><div class="said" lang="en"><p class="to"><i></i><span>ssh -p 2222 learner@localhost</span></p><p class="fro"><i></i><span>learner@localhost's password:</span></p></div><div class="gives"><h3>SSH</h3><p>This is where you come in. Lesson 15 shows how such a server is hardened.</p></div></li><li><p class="port">8080<small>tcp</small></p><div class="said" lang="en"><p class="to"><i></i><span>curl -s http://127.0.0.1:8080/robots.txt</span></p><p class="fro"><i></i><span>Disallow: /admin-notes</span></p><p class="fro"><i></i><span>Disallow: /backup/</span></p></div><div class="gives"><h3>Cleartext web</h3><p>It names the paths it wants to hide. Lesson 5.</p></div></li><li><p class="port">8443<small>tcp</small></p><div class="said" lang="en"><p class="to"><i></i><span>openssl s_client -connect 127.0.0.1:8443</span></p><p class="fro"><i></i><span>Verify return code: 18 (self-signed certificate)</span></p></div><div class="gives"><h3>TLS web</h3><p>The same site, encrypted. It signed its own certificate, and lesson 7 reads it with you.</p></div></li><li><p class="port">9000<small>tcp</small></p><div class="said" lang="en"><p class="to"><i></i><span>nc 127.0.0.1 9000</span></p><p class="to"><i></i><span>HELP</span></p><p class="fro"><i></i><span>commands: HELP VERSION WHOAMI TIME QUIT</span></p></div><div class="gives"><h3>Enumeration service</h3><p>It lists its commands and leaves one out. Lesson 4 looks for it.</p></div></li><li><p class="port">2323<small>tcp</small></p><div class="said" lang="en"><p class="to"><i></i><span>nc 127.0.0.1 2323</span></p><p class="fro"><i></i><span>netadmin console (cleartext)</span></p><p class="fro"><i></i><span>login:</span></p></div><div class="gives"><h3>Cleartext console</h3><p>It says what it is before it asks who you are. Lesson 12 ends here.</p></div></li><li><p class="port">5353<small>udp</small></p><div class="said" lang="en"><p class="to"><i></i><span>dig +short @127.0.0.1 -p 5353 db.shabakah.lab</span></p><p class="fro"><i></i><span>10.13.37.30</span></p></div><div class="gives"><h3>Lab DNS resolver</h3><p>It gives the address of any name in the lab. Lesson 6.</p></div></li><li><p class="port">9001<small>udp</small></p><div class="said" lang="en"><p class="to"><i></i><span>printf 'hello' | nc -u -w1 127.0.0.1 9001</span></p><p class="fro"><i></i><span>SHABAKAH-UDP v1 ready (commands: PING TIME)</span></p></div><div class="gives"><h3>UDP service</h3><p>It is silent until you speak, so a quick scan misses it. Lesson 11.</p></div></li></ol></section>
+  <section class="part" id="lesson-12"><h2>Lesson 12, from the first leak to the console</h2><p><span class="wide">Each line joins what a service said to the place where it was used. </span>On its own, none of the three leaks would worry anyone: a file that lists what it hides, a note somebody forgot, a password used twice. Together they let a stranger in.</p><div class="cq"><div class="chain" lang="en"><ol><li class="q">curl -s http://127.0.0.1:8080/robots.txt</li><li class="a">Disallow: <mark>/admin-notes</mark><sup>a</sup></li><li class="q">curl -s http://127.0.0.1:8080<mark>/admin-notes</mark><sup>a</sup></li><li class="a">The netadmin console still listens on tcp/<mark>2323</mark><sup>c</sup>.</li><li class="a">Same password as the <mark>legacy login</mark><sup>b</sup>, we never rotated it.</li><li class="q">curl -s http://127.0.0.1:8080<mark>/login</mark><sup>b</sup></li><li class="a">auth: user=admin password=<mark>lab-P@ss</mark><sup>d</sup> role=operator</li><li class="q">nc 127.0.0.1 <mark>2323</mark><sup>c</sup></li><li class="a">netadmin console (cleartext)</li><li class="a">login: admin</li><li class="a">Password: <mark>lab-P@ss</mark><sup>d</sup></li><li class="a">Welcome admin. Last login from 10.13.37.5</li></ol><span class="wire r xdbbfea" aria-hidden="true"><i></i><b>the path</b></span><span class="wire r xe4ce84" aria-hidden="true"><i></i><b>the page</b></span><span class="wire r x81f80e" aria-hidden="true"><i></i><b>the password</b></span><span class="wire l xccb695" aria-hidden="true"><i></i><b>port</b></span></div></div><p class="key">The same letter marks what a service said and where it was used.</p></section>
+  <section class="part" id="checks"><h2>How the guide checks an answer</h2><p>For 11 of the lessons the guide sends the same request itself, at the moment you answer, and compares your answer with what the service says now. For the other six it compares with an answer kept in the lesson. All of them take about three hours and twenty minutes.</p><div class="seq n3 three"><span class="v c0" aria-hidden="true"></span><span class="v c1" aria-hidden="true"></span><span class="v c2" aria-hidden="true"></span><p class="p c0">You</p><p class="p c1">The guide<small>netsec</small></p><p class="p c2">The service<small>8080</small></p><p class="m a01 r2"><code dir="ltr">netsec check 05 lab-P@ss</code></p><p class="m a12 r3">asks for the same page<br><code dir="ltr">GET /login</code></p><p class="m a12 back r4"><code dir="ltr">password=<wbr><span class="nb">lab-P@ss</span></code><br>the same word</p><p class="m a01 back r5">Correct. Lesson marked complete.</p></div></section>
+  <section class="part" id="run"><h2>Run the lab</h2><p>All you need is Docker and the SSH client your system already has. The password is <kbd>shabakah</kbd>, and only the firewall lesson needs <kbd>NET_ADMIN</kbd>.</p><div class="cmd has" data-done="Copied"><pre tabindex="0">docker run -d --name shabakah \
+  --cap-add NET_ADMIN -p 2222:22 \
+  ghcr.io/siteq8/shabakah:latest
+ssh -p 2222 learner@localhost</pre><button type="button" hidden>Copy</button></div><div class="cmd has" data-done="Copied"><pre tabindex="0">netsec next</pre><button type="button" hidden>Copy</button></div></section>
+  <section class="part" id="limits"><h2>What it leaves out</h2><ul class="limits"><li>Switches, Wi-Fi and routing between sites. The lab is a single machine.</li><li>Safe services. They are weak on purpose, so never publish their ports to a real network.</li><li>Permission to test anything else. Use its tools on the lab, on systems you own or where you have it in writing.</li></ul></section>
+  <section class="part" id="book"><h2>In the book</h2><p>The path from one small leak to a console login is walked here first, and then in the chapter on offensive security of my textbook, <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>. Its chapter on network security has exercises in packet capture, port scanning and firewall rules that were solved in this lab before they went in.</p></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>Shabakah is independent work by Ali AlEnezi and speaks for no organisation. Its practice services are weak on purpose, so never publish their ports to a real network. Use its tools only on the lab, on systems you own or where you have written permission to test.</p></div>
-    <ul>
-      <li><a href="../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/Shabakah">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>Shabakah is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait.</p><p>Independent work that speaks for no organisation.</p></div><ul><li><a href="https://github.com/SiteQ8/Shabakah">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>
